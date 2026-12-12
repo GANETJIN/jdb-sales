@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>지방세·국세 통합 과오납 1차 사전검토 의견서(별첨 포함) - 한화호텔앤드리조트(거제 벨버디어)</title>
+    <style>
+        :root {
+            --navy: #15284b;
+            --navy-light: #243b67;
+            --gold: #b89328;
+            --gold-bg: #fdfaf0;
+            --border: #cbd5e1;
+            --border-dark: #334155;
+            --text: #1e293b;
+            --muted: #475569;
+            --bg-soft: #f8fafc;
+            --accent-red: #b91c1c;
+            --accent-green: #047857;
+            --accent-blue: #0369a1;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #e2e8f0;
+            font-family: 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', sans-serif;
+            color: var(--text);
+            line-height: 1.5;
+            font-size: 9pt;
+        }
+
+        /* 상단 제어 툴바 (인쇄 시 숨김) */
+        .control-bar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--navy);
+            color: #ffffff;
+            padding: 11px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.28);
+        }
+
+        .control-title {
+            font-weight: bold;
+            font-size: 13.5px;
+            color: #facc15;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .control-btns {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .ctrl-btn {
+            border: none;
+            border-radius: 5px;
+            padding: 7px 14px;
+            font-size: 12.5px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+            transition: opacity 0.2s;
+        }
+        .ctrl-btn:hover { opacity: 0.9; }
+        .btn-print { background-color: #0284c7; color: #fff; }
+        .btn-word { background-color: #059669; color: #fff; }
+        .btn-edit { background-color: #d97706; color: #fff; }
+        .btn-edit.active { background-color: #dc2626; }
+
+        .edit-notice {
+            display: none;
+            background: #fef3c7;
+            color: #92400e;
+            text-align: center;
+            padding: 8px;
+            font-size: 12px;
+            font-weight: bold;
+            border-bottom: 1px solid #fcd34d;
+        }
+
+        /* A4 용지 시트 레이아웃 */
+        .a4-sheet {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 18px auto 36px auto;
+            background: #ffffff;
+            padding: 14mm 15mm 16mm 15mm;
+            box-shadow: 0 6px 24px rgba(15, 23, 42, 0.18);
+            border-top: 6px solid var(--navy);
+            position: relative;
+        }
+
+        /* 레터헤드 */
+        .letterhead {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 2.5px solid var(--navy);
+            padding-bottom: 9px;
+            margin-bottom: 12px;
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .brand-emblem {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: var(--navy);
+            border: 2px solid var(--gold);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #facc15;
+            font-weight: 900;
+            font-size: 14px;
+            letter-spacing: -1px;
+            line-height: 1;
+        }
+        .brand-emblem span {
+            font-size: 5px;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        .brand-text h1 {
+            margin: 0;
+            font-size: 15.5pt;
+            color: var(--navy);
+            letter-spacing: 0.5px;
+        }
+        .brand-text p {
+            margin: 2px 0 0 0;
+            font-size: 7.8pt;
+            color: var(--muted);
+            letter-spacing: 0.3px;
+        }
+
+        .company-contact {
+            text-align: right;
+            font-size: 7.5pt;
+            color: var(--muted);
+            line-height: 1.45;
+        }
+
+        /* 공문서 메타 정보표 */
+        .meta-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 12px;
+            font-size: 8.4pt;
+        }
+        .meta-table th, .meta-table td {
+            border: 1px solid var(--border-dark);
+            padding: 5px 8px;
+            vertical-align: middle;
+        }
+        .meta-table th {
+            background-color: #f1f5f9;
+            color: var(--navy);
+            font-weight: bold;
+            text-align: center;
+            width: 14%;
+            letter-spacing: 0.8px;
+        }
+        .meta-table td {
+            width: 36%;
+            background-color: #ffffff;
+        }
+
+        /* 문서 제목 */
+        .doc-title-box {
+            background-color: var(--navy);
+            color: #ffffff;
+            text-align: center;
+            padding: 10px 14px;
+            margin: 12px 0 14px 0;
+            border-left: 6px solid var(--gold);
+            border-right: 6px solid var(--gold);
+        }
+        .doc-title-box h2 {
+            margin: 0;
+            font-size: 13pt;
+            font-weight: 900;
+            letter-spacing: 0.8px;
+        }
+        .doc-title-box .doc-sub {
+            margin-top: 3px;
+            font-size: 8pt;
+            color: #e2e8f0;
+        }
+
+        /* 별첨 헤더 박스 */
+        .appendix-banner {
+            background: linear-gradient(90deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: #ffffff;
+            padding: 10px 14px;
+            border-left: 6px solid var(--gold);
+            margin: 0 0 12px 0;
+        }
+        .appendix-banner h2 {
+            margin: 0;
+            font-size: 12pt;
+            font-weight: 900;
+            color: #facc15;
+        }
+        .appendix-banner p {
+            margin: 3px 0 0 0;
+            font-size: 7.9pt;
+            color: #e2e8f0;
+        }
+
+        /* 요약 KPI 배너 */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 9px;
+            margin-bottom: 14px;
+        }
+        .kpi-card {
+            border: 1px solid #cbd5e1;
+            border-top: 3px solid var(--navy);
+            background-color: var(--bg-soft);
+            padding: 8px 9px;
+            text-align: center;
+            border-radius: 3px;
+        }
+        .kpi-card.highlight {
+            border-top-color: var(--gold);
+            background-color: var(--gold-bg);
+        }
+        .kpi-label {
+            font-size: 7.6pt;
+            color: var(--muted);
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+        .kpi-val {
+            font-size: 11.2pt;
+            font-weight: 900;
+            color: var(--navy);
+        }
+        .kpi-card.highlight .kpi-val {
+            color: var(--accent-red);
+        }
+        .kpi-note {
+            font-size: 7pt;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        /* 섹션 제목 */
+        h3.sec-title {
+            font-size: 10.5pt;
+            color: var(--navy);
+            border-bottom: 1.8px solid var(--navy);
+            padding-bottom: 3px;
+            margin: 15px 0 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            page-break-after: avoid;
+        }
+        h3.sec-title::before {
+            content: '';
+            display: inline-block;
+            width: 5px;
+            height: 12px;
+            background-color: var(--gold);
+        }
+
+        h4.sub-sec-title {
+            font-size: 9pt;
+            color: var(--navy);
+            margin: 10px 0 5px 0;
+            font-weight: bold;
+            page-break-after: avoid;
+        }
+
+        p.intro-p {
+            margin: 0 0 8px 0;
+            font-size: 8.5pt;
+            text-align: justify;
+        }
+
+        /* 데이터 표 */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 6px 0 9px 0;
+            font-size: 7.7pt;
+            page-break-inside: avoid;
+        }
+        .data-table th, .data-table td {
+            border: 1px solid #94a3b8;
+            padding: 4.5px 5.5px;
+        }
+        .data-table th {
+            background-color: #e2e8f0;
+            color: var(--navy);
+            font-weight: bold;
+            text-align: center;
+        }
+        .data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .data-table td.ctr { text-align: center; }
+        .data-table tr.subtotal td {
+            background-color: #f1f5f9;
+            font-weight: bold;
+            color: var(--navy);
+            border-top: 1.5px solid var(--border-dark);
+            border-bottom: 1.5px solid var(--border-dark);
+        }
+        .data-table td.emph { color: var(--accent-red); font-weight: bold; }
+        .data-table td.green-emph { color: var(--accent-green); font-weight: bold; }
+
+        .footnote-bar {
+            font-size: 7.5pt;
+            color: var(--muted);
+            background: #f8fafc;
+            border-left: 3px solid var(--gold);
+            padding: 5px 8px;
+            margin-bottom: 10px;
+            line-height: 1.45;
+        }
+
+        /* 쟁점 카드 */
+        .issue-card {
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid var(--navy);
+            border-radius: 3px;
+            padding: 8px 10px;
+            margin-bottom: 8.5px;
+            background-color: #ffffff;
+            page-break-inside: avoid;
+        }
+        .issue-card.priority {
+            border-left-color: var(--accent-red);
+            background-color: #fffafa;
+        }
+        .issue-card.land {
+            border-left-color: var(--accent-blue);
+            background-color: #f8fbff;
+        }
+        .issue-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+            border-bottom: 1px dashed #cbd5e1;
+            padding-bottom: 3.5px;
+            gap: 8px;
+        }
+        .issue-title {
+            font-weight: bold;
+            font-size: 9pt;
+            color: var(--navy);
+        }
+        .badge {
+            font-size: 7pt;
+            font-weight: bold;
+            padding: 2px 7px;
+            border-radius: 10px;
+            color: #ffffff;
+            background-color: var(--navy);
+            white-space: nowrap;
+        }
+        .badge.red { background-color: var(--accent-red); }
+        .badge.blue { background-color: var(--accent-blue); }
+        .badge.green { background-color: var(--accent-green); }
+        .badge.gold { background-color: #a16207; }
+
+        .issue-list {
+            margin: 0;
+            padding-left: 14px;
+            font-size: 8.1pt;
+            line-height: 1.46;
+        }
+        .issue-list li {
+            margin-bottom: 2.5px;
+            text-align: justify;
+        }
+        .issue-list li:last-child { margin-bottom: 0; }
+
+        .sub-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 5px 0 5px 0;
+            font-size: 7.3pt;
+            background: #ffffff;
+        }
+        .sub-table th, .sub-table td {
+            border: 1px solid #cbd5e1;
+            padding: 3.5px 5px;
+        }
+        .sub-table th {
+            background-color: #eff6ff;
+            color: var(--navy);
+            text-align: center;
+        }
+
+        /* 별첨 정밀 검토 테이블 */
+        .detail-box {
+            border: 1px solid #94a3b8;
+            border-radius: 4px;
+            margin-bottom: 11px;
+            overflow: hidden;
+            page-break-inside: avoid;
+        }
+        .detail-head {
+            background-color: #f1f5f9;
+            border-bottom: 1.5px solid var(--navy);
+            padding: 6px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .detail-head-title {
+            font-size: 9.2pt;
+            font-weight: 800;
+            color: var(--navy);
+        }
+        .prob-pill {
+            font-size: 7.5pt;
+            font-weight: 800;
+            padding: 2px 9px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+        .prob-high { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+        .prob-mid { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+
+        .detail-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 7.9pt;
+            line-height: 1.46;
+        }
+        .detail-table th, .detail-table td {
+            border-top: 1px solid #cbd5e1;
+            padding: 5px 8px;
+            vertical-align: top;
+        }
+        .detail-table th {
+            width: 17%;
+            background-color: #f8fafc;
+            color: var(--navy);
+            font-weight: bold;
+            text-align: left;
+            border-right: 1px solid #cbd5e1;
+        }
+        .detail-table td {
+            width: 83%;
+            text-align: justify;
+        }
+
+        /* 프로세스 플로우 */
+        .process-flow {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 7px;
+            margin: 8px 0 10px 0;
+            page-break-inside: avoid;
+        }
+        .step-box {
+            border: 1px solid #cbd5e1;
+            background-color: var(--bg-soft);
+            border-radius: 4px;
+            padding: 7px 5px;
+            text-align: center;
+        }
+        .step-num {
+            display: inline-block;
+            background-color: var(--navy);
+            color: #facc15;
+            font-size: 7.2pt;
+            font-weight: bold;
+            padding: 1.5px 7px;
+            border-radius: 10px;
+            margin-bottom: 3px;
+        }
+        .step-name {
+            font-weight: bold;
+            font-size: 8.3pt;
+            color: var(--navy);
+            margin-bottom: 2px;
+        }
+        .step-desc {
+            font-size: 7.2pt;
+            color: var(--muted);
+            line-height: 1.32;
+        }
+
+        .terms-box {
+            border: 1px solid #cbd5e1;
+            background-color: var(--gold-bg);
+            padding: 7px 11px;
+            border-radius: 4px;
+            font-size: 8.1pt;
+            margin-bottom: 10px;
+            page-break-inside: avoid;
+        }
+        .terms-box ul {
+            margin: 0;
+            padding-left: 15px;
+        }
+        .terms-box li { margin-bottom: 2px; }
+
+        /* 서명 및 직인 */
+        .sign-area {
+            margin-top: 16px;
+            text-align: center;
+            page-break-inside: avoid;
+        }
+        .sign-date {
+            font-size: 9.5pt;
+            font-weight: bold;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        .sign-company {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 12pt;
+            font-weight: 900;
+            color: var(--navy);
+            letter-spacing: 2px;
+        }
+        .seal-box {
+            width: 44px;
+            height: 44px;
+            border: 2px solid #dc2626;
+            color: #dc2626;
+            border-radius: 4px;
+            font-size: 7.4pt;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.15;
+            text-align: center;
+            letter-spacing: 0;
+            background: rgba(220, 38, 38, 0.04);
+        }
+
+        /* 편집 가능 모드 표시 */
+        .editable-on [contenteditable="true"] {
+            outline: 1.5px dashed #f59e0b;
+            background-color: #fffbeb !important;
+        }
+
+        @page {
+            size: A4 portrait;
+            margin: 11mm 12mm 13mm 12mm;
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .control-bar, .edit-notice {
+                display: none !important;
+            }
+            .a4-sheet {
+                width: 100% !important;
+                min-height: auto !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+                border-top: none !important;
+            }
+            .page-break-before {
+                page-break-before: always;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="control-bar">
+        <div class="control-title">📄 JDB컨설팅 공식 공문서 뷰어 — 한화호텔앤드리조트(거제 벨버디어) 1차 사전검토 의견서 (v3 완결판 — 핵심 10필지 전수 입증 반영)</div>
+        <div class="control-btns">
+            <button type="button" class="ctrl-btn btn-edit" id="editBtn" onclick="toggleEdit()">✏️ 내용 직접 수정</button>
+            <button type="button" class="ctrl-btn btn-word" onclick="exportToWord()">📝 워드(.doc) 저장</button>
+            <button type="button" class="ctrl-btn btn-print" onclick="window.print()">🖨️ A4 정식 인쇄 / PDF 저장</button>
+        </div>
+    </div>
+    <div class="edit-notice" id="editNotice">
+        편집 모드가 활성화되었습니다. 문서번호, 시행일자, 담당자 정보, 본문·별첨 문구를 클릭하여 바로 수정한 뒤 인쇄/PDF 저장하세요.
+    </div>
+
+    <div class="a4-sheet" id="documentRoot">
+        <!-- 레터헤드 -->
+        <div class="letterhead">
+            <div class="brand-wrap">
+                <div class="brand-emblem">JDB<span>CONSULTING</span></div>
+                <div class="brand-text">
+                    <h1>제이디비컨설팅 주식회사</h1>
+                    <p>지방세·국세 경정청구 및 부동산 조세 컨설팅 전문 법인 (사업자번호: 383-86-02625)</p>
+                </div>
+            </div>
+            <div class="company-contact" contenteditable="false">
+                대표이사 : 이진영 | 연락처 : 010-7765-7790 | E-mail : jw3709@naver.com<br>
+                주소 : 경기도 여주시 세종로 255, 102동 902호
+            </div>
+        </div>
+
+        <!-- 공문서 메타 정보 -->
+        <table class="meta-table">
+            <tr>
+                <th>문 서 번 호</th>
+                <td contenteditable="false"><b>JDB-261204-01</b></td>
+                <th>시 행 일 자</th>
+                <td contenteditable="false">2026. 12. 04.</td>
+            </tr>
+            <tr>
+                <th>수 신 처</th>
+                <td contenteditable="false"><b>한화호텔앤드리조트 주식회사 귀하</b> <span style="font-size:7.6pt; color:#475569;">(대표이사 김형조 / 재무·세무팀)</span></td>
+                <th>발 신 처</th>
+                <td contenteditable="false"><b>제이디비컨설팅 주식회사</b> <span style="font-size:7.6pt; color:#475569;">(대표이사 이진영)</span></td>
+            </tr>
+            <tr>
+                <th>검 토 대 상</th>
+                <td colspan="3" contenteditable="false">거제 사업장(한화리조트 거제 벨버디어, 경남 거제시 장목면 거제북로 2501-40) 2026년 재산세 정기과세내역서 3종 전체, 토지이용계획확인원 10필지, 거제시 고시 제2021-407호 및 핵심 10필지 전수 현장 사진(11컷)</td>
+            </tr>
+            <tr>
+                <th>검 토 목 적</th>
+                <td colspan="3" contenteditable="false">지방세(재산세·지역자원시설세) 및 국세(토지분 종부세) 통합 과오납 사전 진단, 환급 핵심쟁점별 법리·판례·환급가능성 정밀 검토 및 경정청구 착수 제안</td>
+            </tr>
+        </table>
+
+        <!-- 문서 타이틀 -->
+        <div class="doc-title-box">
+            <h2>지방세(토지·건축물) 및 국세(종부세) 연계 과오납 1차 사전검토 의견서</h2>
+            <div class="doc-sub">대상 사업장: 한화호텔앤드리조트(주) 거제 벨버디어 (토지 412필지 · 건축물 388건 · 핵심 10필지 전수 위성·로드뷰 입증 완료)</div>
+        </div>
+
+        <!-- 핵심 KPI 요약 -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">2026년 거제 지방세 연간 총액</div>
+                <div class="kpi-val">278,597,370 원</div>
+                <div class="kpi-note">과세표준 614.05억 (토지 34.8% · 건축물 65.2%)</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">소방분 지역자원시설세 300% 중과</div>
+                <div class="kpi-val">연 87,237,201 원</div>
+                <div class="kpi-note">건축물 총세액의 48.0% (재산세 본세 7,867만 원 초과)</div>
+            </div>
+            <div class="kpi-card highlight">
+                <div class="kpi-label">5개년 통합 환급 잠재 규모</div>
+                <div class="kpi-val">약 5.03억 ~ 11.29억 원</div>
+                <div class="kpi-note">지방세 + 국세 종부세 연동 경정청구 1차 추정</div>
+            </div>
+        </div>
+
+        <!-- Ⅰ. 통합 과세 현황 총괄 -->
+        <h3 class="sec-title">Ⅰ. 2026년 거제 사업장(벨버디어) 재산세 통합 과세 현황 총괄</h3>
+        <p class="intro-p" contenteditable="false">
+            본 의견서는 귀사가 제공한 <b>거제 사업장(한화리조트 거제 벨버디어, 2018.09.14. 준공) 2026년 재산세 과세내역서 3종(토지분 35면 · 건축물분 잔교 외 8건 4면 · 건축물분 벨버디어 1동 지하 206호 외 378건 127면)</b>과 <b>쟁점 10필지 토지이용계획확인원 및 거제시 고시 제2021-407호(거가대교관광지 조성계획)</b>를 전수 교차 분석하여 지방세·국세 통합 환급 쟁점을 도출한 1차 사전검토 보고서입니다.
+        </p>
+
+        <h4 class="sub-sec-title">1. 세목별(토지·건축물) 연간 총 세부담 구조</h4>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width:14%;">세목 구분</th>
+                    <th style="width:24%;">과세번호 / 구성</th>
+                    <th style="width:8%;">과세 건수</th>
+                    <th style="width:15%;">과세표준 (원)</th>
+                    <th style="width:11%;">재산세 (원)</th>
+                    <th style="width:12%;">지역자원·교육세</th>
+                    <th style="width:11%;">연간 고지합계</th>
+                    <th style="width:5%;">비중</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="ctr"><b>토지분 (9월)</b></td>
+                    <td><code>047405</code> (종합·별도·분리)</td>
+                    <td class="ctr">412건</td>
+                    <td class="num">27,377,102,429</td>
+                    <td class="num">80,799,630</td>
+                    <td class="num">16,159,920<br><span style="font-size:6.8pt;color:#64748b;">(지방교육세)</span></td>
+                    <td class="num">96,959,550</td>
+                    <td class="ctr">34.8%</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>건축물분 ① (7월)</b></td>
+                    <td><code>030601</code> (벨버디어 본관·객실)</td>
+                    <td class="ctr">379건</td>
+                    <td class="num">33,366,766,821</td>
+                    <td class="num">77,014,860</td>
+                    <td class="num">100,343,784<br><span style="font-size:6.8pt;color:#64748b;">(지역 8,494+교육 1,540)</span></td>
+                    <td class="num emph">177,358,644</td>
+                    <td class="ctr"><b>63.7%</b></td>
+                </tr>
+                <tr>
+                    <td class="ctr">건축물분 ② (7월)</td>
+                    <td><code>034173</code> (잔교 외 8건, <code>9999동</code>)</td>
+                    <td class="ctr">9건</td>
+                    <td class="num">660,930,583</td>
+                    <td class="num">1,652,323</td>
+                    <td class="num">2,626,853<br><span style="font-size:6.8pt;color:#64748b;">(지역 230+교육 33)</span></td>
+                    <td class="num">4,279,176</td>
+                    <td class="ctr">1.5%</td>
+                </tr>
+                <tr class="subtotal">
+                    <td class="ctr">거제 총계</td>
+                    <td>3종 전체 (3개 고지서)</td>
+                    <td class="ctr">800건</td>
+                    <td class="num">61,404,799,833</td>
+                    <td class="num">159,466,813</td>
+                    <td class="num">119,130,557</td>
+                    <td class="num emph">278,597,370</td>
+                    <td class="ctr">100%</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4 class="sub-sec-title">2. 토지분(9월 정기분, 과세번호 047405) 과세유형별 세부 내역</h4>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width:11%;">과세 유형</th>
+                    <th style="width:19%;">적용 코드</th>
+                    <th style="width:7%;">필지수</th>
+                    <th style="width:17%;">과세 면적 (㎡ / 평)</th>
+                    <th style="width:14%;">과세표준 (원)</th>
+                    <th style="width:11%;">추정 공시지가</th>
+                    <th style="width:21%;">국세 종부세 연계 영향</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="ctr"><b>종합합산</b></td>
+                    <td class="ctr"><code>0107</code>·<code>0108</code> (초과·잡종지)</td>
+                    <td class="ctr">12</td>
+                    <td class="num">10,087.00㎡ (3,051평)</td>
+                    <td class="num">2,924,553,730</td>
+                    <td class="num">41억 7,793만</td>
+                    <td class="emph">최고세율 3.0% (농특세 포함 순 3.18%/년)</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>별도합산</b></td>
+                    <td class="ctr"><code>0201</code>(381건) · <code>0251</code>(12건)</td>
+                    <td class="ctr">393</td>
+                    <td class="num">49,702.11㎡ (15,035평)</td>
+                    <td class="num">15,306,085,499</td>
+                    <td class="num">218억 6,584만</td>
+                    <td>최고세율 0.7% (농특세 포함 순 0.504%/년)</td>
+                </tr>
+                <tr>
+                    <td class="ctr">분리과세</td>
+                    <td class="ctr"><code>0351</code> (0.07% 저율 임야)</td>
+                    <td class="ctr">7</td>
+                    <td class="num">29,264.00㎡ (8,852평)</td>
+                    <td class="num">9,146,463,200</td>
+                    <td class="num">130억 6,638만</td>
+                    <td class="green-emph">종부세 완전 비과세 (0원)</td>
+                </tr>
+                <tr class="subtotal">
+                    <td class="ctr">토지 합계</td>
+                    <td class="ctr">재산세 산출 80,799,630원</td>
+                    <td class="ctr">412</td>
+                    <td class="num">89,053.11㎡ (26,939평)</td>
+                    <td class="num">27,377,102,429</td>
+                    <td class="num">391억 1,015만</td>
+                    <td class="ctr">고지총액 96,959,550원</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="footnote-bar">
+            ※ <b>토지이용계획원 및 핵심 10필지 전수 현장 입증 결과 (과표 97.4%):</b> 종합합산 12필지 중 핵심 10필지(9,115㎡, 과세표준 28억 4,889만 원 = 전체 종합합산 과표의 <b>97.4%</b>) 전부가 <b>계획관리지역(적용배율 7배) · 거가대교관광지 지구단위계획구역</b> 내 편입 부지이며, 최신 위성·로드뷰·항공뷰(11컷) 검증 결과 주차장·설비동 배후 석축 옹벽, 주 진입도로, 적극적 조경·안전시설 및 해안 경관녹지로 이용 중임이 100% 확인되었습니다. 또한 고시 제2021-407호상 총 건축면적(16,957.95㎡) × 7배 = <b>118,705.65㎡</b> &gt; 전체 관광지 면적(108,166㎡)이므로 <b>배율 초과(0107) 사유 자체가 성립할 수 없는 명백한 과세 오류</b>입니다.
+        </div>
+
+        <!-- Ⅱ. 6대 핵심 환급 쟁점 정밀 진단 -->
+        <h3 class="sec-title">Ⅱ. 거제 벨버디어 6대 핵심 환급 쟁점 요약 (상세 법리·판례·증빙은 별첨 참조)</h3>
+
+        <div class="issue-card priority" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">1. [토지·국세 최우선 1순위] 종합합산(0107·0108) 12필지(공시가 41.78억) ➔ 별도합산 전환</span>
+                <span class="badge red">환급가능성 90~95%</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>10필지 전수(과표 97.4%) 현장 사진·고시 교차 입증 완료:</b> 핵심 10필지 전부가 본관 동일 단가(<b>446,500원/㎡</b>) · 계획관리지역(7배 배율) · 지구단위계획 편입 부지이며, 최신 위성·로드뷰·항공뷰(11컷) 판독 결과 ① <b>주차장·설비동 배후 석축 옹벽·완충녹지</b>(<code>산16</code>·<code>34-10</code>) ② <b>주 진입도로·지하주차장 동선</b>(<code>22</code>·<code>34-9</code>) ③ <b>진입로변 조경·안전·기반시설 완충녹지</b>(<code>22-2</code>·<code>22-5</code>·<code>21</code>·<code>22-7</code>·<code>22-14</code>) ④ <b>해안 반도형 경관녹지</b>(<code>36-1</code>)로 이용 중임이 확정되었습니다.</li>
+                <li><b>기대 효과:</b> 전량 별도합산 전환 시 <b>연간 약 1억 1,501만 원(지방세 321만 + 종부세 1억 1,180만), 5년 소급 약 5억 7,505만 원</b>(50% 인정 시 5년 약 <b>2억 8,753만 원</b>) 환급 가능.</li>
+            </ul>
+        </div>
+
+        <div class="issue-card priority" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">2. [건축물 최우선 2순위] 소방분 지역자원시설세 300%(연간 8,724만 원) 일괄 중과 경정</span>
+                <span class="badge red">환급가능성 70~85%</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>과세 현황:</b> 건축물 388건 전체에 소방분 지역자원시설세 <b>300%(3배 중과)</b>가 일괄 부과 중입니다. 특히 비객실·화재저위험 구간인 <code>1동 3층 INDOOR POL</code>(실내수영장, 연 186만), 초대형 비객실 <code>8104호</code>·<code>8206호</code>(연 2,108만), 해수면 위 <code>9999동</code> 구축물 9건(잔교·부잔교·LNG 탱크, 연 230만)이 핵심 타깃입니다.</li>
+                <li><b>기대 효과:</b> 핵심 비객실·구축물 구간 경정 시 <b>연간 약 1,683만 원(5년 약 8,414만 원)</b>, 전체 경정 시 <b>연간 약 5,816만 원(5년 약 2억 9,079만 원)</b> 환급 가능.</li>
+            </ul>
+        </div>
+
+        <div class="issue-card land" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">3. [토지 3순위] 별도합산 임야(0251, 12필지, 과표 40.51억) ➔ 분리과세(0351) 전환</span>
+                <span class="badge blue">환급가능성 60~75%</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>과세 불균형:</b> 인접 임야 7필지(29,264㎡)는 이미 <code>0351</code> 분리과세(0.07%, 종부세 0원) 중이나, 동일 단지 내 임야 12필지(<code>산2-1</code>, <code>산3-1</code>, <code>산6-7</code>, <code>산14-10</code>, <code>22-3</code> 등 13,691㎡)는 <code>0251</code> 별도합산 과세 중입니다. <b>50~100% 전환 시 연 2,241만~4,483만 원(5년 1억 1,206만~2억 2,413만 원)</b> 환급 가능.</li>
+            </ul>
+        </div>
+
+        <div class="issue-card" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">4. [건축물 4순위] 초대형 비객실 8104호·8206호(17,941㎡, 연 3,879만 원) 감산율 누락 검증</span>
+                <span class="badge gold">환급가능성 65~80%</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>이상 징후:</b> 동일 층 일반 호실은 <code>-20%</code>~<code>-40%</code> 감산율이 적용된 반면, 초대형 비객실 <code>8104호</code>(8,785㎡)·<code>8206호</code>(9,155㎡)만 가감산율 <code>0.0000%</code>로 누락되어 있습니다. 지하주차장·기계실 등 감산율 반영 시 <b>연 388만~776만 원(5년 1,940만~3,879만 원)</b> 환급 가능.</li>
+            </ul>
+        </div>
+
+        <div class="issue-card" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">5. [건축물 5순위] 9999동 구축물(잔교 외 8건) 과세 적격성 및 LNG 탱크 300% 세율 오류 정정</span>
+                <span class="badge green">환급가능성 85~95%</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>명백한 법령 오류:</b> <code>000034</code> LNG 저장시설(과표 1.22억)은 「지방세법 시행령」 제138조상 <b>200%(2배) 중과 대상</b>임에도 <b>300%(3배)</b>가 오적용되어 즉각 정정 대상이며, 해수면 위 잔교·FRP 부잔교의 300% 중과 취소도 병행 청구합니다.</li>
+            </ul>
+        </div>
+
+        <div class="issue-card land" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">6. [토지·건축물 6순위] 본관 대지 0025-0000(42,555㎡) 대지권 지분(381건, 84.6%) 교차 검증</span>
+                <span class="badge blue">환급가능성 40~60%</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>지분 대사:</b> 본관 대지권 381건(역산 면적 36,011.11㎡ = 84.6%)과 건축물 379건 및 회원권 분양 지분(15.4%) 간의 1:1 전산 대사를 통해 과다 과세된 미분양·공용지분 오류를 정밀 색출합니다.</li>
+            </ul>
+        </div>
+
+        <!-- Ⅲ. 통합 환급 잠재 규모 및 절차 -->
+        <h3 class="sec-title page-break-before">Ⅲ. 통합 환급 잠재 규모 요약, 진행 절차 및 2차 필수 요청 자료</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width:8%;">순위</th>
+                    <th style="width:11%;">구분</th>
+                    <th style="width:35%;">핵심 환급 쟁점</th>
+                    <th style="width:13%;">연간 절감 추정</th>
+                    <th style="width:15%;">5개년 소급 추정</th>
+                    <th style="width:9%;">가능성</th>
+                    <th style="width:9%;">세목</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="ctr emph">1순위</td>
+                    <td class="ctr">토지+국세</td>
+                    <td>종합합산(<code>0107</code>·<code>0108</code>) 12필지(공시가 41.8억) ➔ 별도합산</td>
+                    <td class="num">5,751만~1.15억</td>
+                    <td class="num emph">2억 8,753만~5억 7,505만</td>
+                    <td class="ctr green-emph">90~95%</td>
+                    <td class="ctr">지방+종부</td>
+                </tr>
+                <tr>
+                    <td class="ctr emph">2순위</td>
+                    <td class="ctr">건축물</td>
+                    <td>소방분 지역자원시설세 300% 경정 <i>(비객실·구축물~전체)</i></td>
+                    <td class="num">1,683만~5,816만</td>
+                    <td class="num emph">8,414만~2억 9,079만</td>
+                    <td class="ctr green-emph">70~85%</td>
+                    <td class="ctr">지역자원</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>3순위</b></td>
+                    <td class="ctr">토지+국세</td>
+                    <td>별도합산 임야(<code>0251</code>, 12필지) ➔ <code>0351</code> 분리과세</td>
+                    <td class="num">2,241만~4,483만</td>
+                    <td class="num"><b>1억 1,206만~2억 2,413만</b></td>
+                    <td class="ctr">60~75%</td>
+                    <td class="ctr">지방+종부</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>4순위</b></td>
+                    <td class="ctr">건축물</td>
+                    <td><code>8104호</code>·<code>8206호</code>(17,941㎡) 감산율(<code>0%</code>) 누락 정정</td>
+                    <td class="num">388만~776만 원</td>
+                    <td class="num"><b>1,940만~3,879만 원</b></td>
+                    <td class="ctr">65~80%</td>
+                    <td class="ctr">재산+지역</td>
+                </tr>
+                <tr class="subtotal">
+                    <td class="ctr">합계</td>
+                    <td class="ctr">통합</td>
+                    <td>보수적 시나리오 ~ 적극적 시나리오 (5~6순위 추가분 별도)</td>
+                    <td class="num">1억 63만~2.26억</td>
+                    <td class="num emph">약 5.03억 ~ 11.29억 원</td>
+                    <td class="ctr">-</td>
+                    <td class="ctr">통합환급</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="process-flow">
+            <div class="step-box">
+                <div class="step-num">STEP 01</div>
+                <div class="step-name">자료 수령·NDA</div>
+                <div class="step-desc">최근 5년 종부세 신고서<br>및 건축물 도면 수령</div>
+            </div>
+            <div class="step-box">
+                <div class="step-num">STEP 02</div>
+                <div class="step-name">무상 정밀 진단</div>
+                <div class="step-desc">필지·건축물·종부세 대조<br>확정 환급액·법리 보고</div>
+            </div>
+            <div class="step-box">
+                <div class="step-num">STEP 03</div>
+                <div class="step-name">위임 및 경정청구</div>
+                <div class="step-desc">거제시·세무서 공식 제출<br>과세관청 소명 전담 대응</div>
+            </div>
+            <div class="step-box">
+                <div class="step-num">STEP 04</div>
+                <div class="step-name">환급 및 정산</div>
+                <div class="step-desc">환급금 귀사 계좌 입금 후<br>약정 성공보수 후불 정산</div>
+            </div>
+        </div>
+
+        <div class="terms-box" contenteditable="false">
+            <ul>
+                <li><b>진단 비용 (착수금 0원):</b> 2차 정밀 진단 및 한화호텔앤드리조트 전사 사업장(토지·건물 통합 12곳 등) 일괄 스크리닝은 <b>전액 무상</b>으로 진행합니다.</li>
+                <li><b>보수 조건 (완전 후불제):</b> 경정청구·이의신청이 최종 인용되어 <b>환급금이 귀사 계좌로 실제 입금(또는 세액 감액 확정)된 경우에만</b> 약정 성공보수를 정산합니다.</li>
+            </ul>
+        </div>
+
+        <div class="sign-area">
+            <div class="sign-date" contenteditable="false">2026년 12월 04일</div>
+            <div class="sign-company">
+                <span>제이디비컨설팅 주식회사 대표이사 이 진 영</span>
+                <span class="seal-box">제이디비<br>컨설팅<br>대표인</span>
+            </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- [별첨] 환급 핵심쟁점별 정밀 검토서 (항목별 법령·판례·환급가능성·현장확인·증빙) -->
+        <!-- ========================================================================= -->
+        <div class="page-break-before"></div>
+        <div class="appendix-banner">
+            <h2>[별첨] 거제 벨버디어 환급 핵심쟁점별 정밀 검토서 (1순위 ~ 6순위)</h2>
+            <p>각 쟁점별 적용 법령, 대법원·조세심판원 판례(환급사례), 환급 가능성(%), 사전 검토·현장 확인 사항 및 필수 증빙서류</p>
+        </div>
+
+        <!-- 별첨 1순위 -->
+        <div class="detail-box" contenteditable="false">
+            <div class="detail-head">
+                <span class="detail-head-title">쟁점 1순위. 종합합산(0107·0108) 12필지(공시가 41.78억 원) ➔ 별도합산(0201) 전환</span>
+                <span class="prob-pill prob-high">환급 가능성: 90% ~ 95% (핵심 10필지 전수 입증 완료)</span>
+            </div>
+            <table class="detail-table">
+                <tr>
+                    <th>관련 법령</th>
+                    <td>
+                        · <b>「지방세법」 제106조 제1항 제2호 가목</b>(건축물의 부속토지 별도합산), <b>제109조 제3항 제1호</b>(묘지 비과세)<br>
+                        · <b>「지방세법 시행령」 제101조 제1항·제2항</b>(도시지역 외 용도지역 <b>계획관리지역 적용배율 7배</b>), <b>제119조</b>(사실상 현황부과)<br>
+                        · <b>「종합부동산세법」 제11조·제13조·제14조</b>(별도합산 전환 시 국세 종부세 한계세율 3.0% ➔ 0.7% 연동 감액)
+                    </td>
+                </tr>
+                <tr>
+                    <th>해당 판례 및<br>환급 사례</th>
+                    <td>
+                        · <b>대법원 2026. 6. 25. 선고 2026두30351(병합):</b> 건축물과 별개 필지이거나 도로를 사이에 두고 떨어져 있더라도 실질적 이용현황상 건축물의 효용·편익에 제공되면 별도합산(건축물 부속토지)으로 인정.<br>
+                        · <b>조심2021지2309(2022.09.07. 취소):</b> 공부상 농지·임야라도 동일 구내에 연접해 경제적 일체성을 이루고 바닥면적 적용배율(7배) 이내라면 별도합산과세대상.<br>
+                        · <b>조심2021지5827(2022.09.29.):</b> 공부상 임야라도 울타리·연접성으로 공간적·경제적 일체를 이루면 건축물 부속토지로 인정.<br>
+                        · <b>자체 환급 성공 사례:</b> 2024년 한화리조트 거제사업장(농소리 22-1 외 9필지) 재산세 토지분 별도합산 이의신청 인용 완료.
+                    </td>
+                </tr>
+                <tr>
+                    <th>사전 검토 및<br>현장 확인 사항</th>
+                    <td>
+                        · <b>토지이용계획원 10필지 확인 완료:</b> <code>22</code>번지(6,341㎡)는 <b>공공시설용지(내부도로)·기타용지(관광휴양시설용지)</b>이며, 나머지 9필지(<code>산16</code>, <code>21</code>, <code>22-2</code>, <code>22-5</code>, <code>22-7</code>, <code>22-14</code>, <code>34-9</code>, <code>34-10</code>, <code>36-1</code>)는 전부 <b>계획관리지역(배율 7배) · 거가대교관광지 지구단위계획구역 내 녹지용지</b>로 확인됨.<br>
+                        · <b>배율 초과(0107) 반박 계산:</b> 고시 제2021-407호상 건축면적 16,957.95㎡ × 7배 = <b>118,705.65㎡</b> &gt; 전체 단지 108,166㎡이므로 <code>22</code>번지 2,841㎡의 배율 초과는 명백한 계산 오류.<br>
+                        · <b>핵심 10필지 전수(9,115㎡ / 과표 28.49억 = 97.4%) 현장 입증 완료 (최신 위성·로드뷰·항공뷰 11컷):</b><br>&nbsp;&nbsp;① <b>옹벽·법면형:</b> <code>산16</code>(3,896㎡, 야외 주차장 배후 2단 석축 옹벽·관목 완충녹지), <code>34-10</code>(373㎡, 주차장·설비동 배후 석축 옹벽·법면)<br>&nbsp;&nbsp;② <b>진입도로·주차장 동선형:</b> <code>22</code>(2,841㎡, 아스팔트 주 진입도로·내부도로·안내표지판), <code>34-9</code>(6㎡, 지하주차장 진입 안내표지판·조경 자투리 녹지)<br>&nbsp;&nbsp;③ <b>진입로변 조경·안전시설형:</b> <code>22-2</code>(1,007㎡, 지주목 소나무·안전 펜스·옥외 소화전), <code>22-5</code>(393㎡, 월동 보온 관리 야자수 조경), <code>21</code>(155㎡, 안전 펜스·소나무 녹지), <code>22-7</code>(94㎡, 가로등·안전 펜스·조경수목), <code>22-14</code>(82㎡, 팜파스그라스 조경·기반시설 맨홀·경계 펜스)<br>&nbsp;&nbsp;④ <b>해안 경관녹지형:</b> <code>36-1</code>(268㎡, 본관·해변 연접 해안 반도형 경관·산책녹지)
+                    </td>
+                </tr>
+                <tr>
+                    <th>필수 증빙서류</th>
+                    <td>① 10필지 토지이용계획확인원(<b>확보 완료</b>) ② 거제시 고시 제2021-407호(조성계획·편입토지조서, <b>확보 완료</b>) ③ 핵심 10필지 전수 위성·로드뷰·항공뷰 현황 사진 11컷(<b>확보 완료</b>) ④ 최근 5년 종합부동산세 신고서 및 과세물건 명세서(요청 대상) ⑤ 건축물대장 총괄표제부(요청 대상)</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 별첨 2순위 -->
+        <div class="detail-box" contenteditable="false">
+            <div class="detail-head">
+                <span class="detail-head-title">쟁점 2순위. 소방분 지역자원시설세 300%(연간 8,724만 원) 일괄 중과 경정</span>
+                <span class="prob-pill prob-high">환급 가능성: 70% ~ 85% (비객실·구축물 우선)</span>
+            </div>
+            <table class="detail-table">
+                <tr>
+                    <th>관련 법령</th>
+                    <td>
+                        · <b>「지방세법」 제146조 제2항 제1호 나목·다목</b>(화재위험건축물 2배, 대형화재위험건축물 3배 중과세율)<br>
+                        · <b>「지방세법 시행령」 제138조 제1항 제2호</b>(대형화재위험건축물의 범위: 11층 이상 건축물, 대형숙박시설 등)
+                    </td>
+                </tr>
+                <tr>
+                    <th>해당 판례 및<br>환급 사례</th>
+                    <td>
+                        · <b>대법원 2018두56625 / 조심2020지1644 등:</b> 복합건축물이라도 구분소유·독립 용도로 화재위험 중과 대상에 해당하지 않는 시설(수영장·지하주차장·기계실 등)이나 공유수면 위 독립 구축물에 일률적으로 300% 중과세율을 적용하는 것은 부당하다는 취지의 감액 경정 사례 다수 존재.
+                    </td>
+                </tr>
+                <tr>
+                    <th>사전 검토 및<br>현장 확인 사항</th>
+                    <td>
+                        · <b>3대 우선 타깃 확인:</b> ① <code>1동 3층 INDOOR POL</code>(실내수영장, 1,031㎡, 용도 346-113 운동시설 — 수공간으로 화재위험 극소) ② 초대형 비객실 <code>8104호</code>(8,785㎡)·<code>8206호</code>(9,155㎡)의 지하주차장·기계실·창고 구획 여부 ③ <code>9999동</code> 해수면 위 잔교·부잔교(화재위험건축물 해당 여부).<br>
+                        · 집합건축물대장상 용도 분류 및 소방시설 완공필증상 방화구획 분리 여부 확인.
+                    </td>
+                </tr>
+                <tr>
+                    <th>필수 증빙서류</th>
+                    <td>① 집합건축물대장(전유부·공용부) ② 층별 평면도 및 방화구획도 ③ 소방시설 완공검사증명서 ④ 실내수영장·지하주차장·잔교 현장 사진</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 별첨 3순위 -->
+        <div class="detail-box" contenteditable="false">
+            <div class="detail-head">
+                <span class="detail-head-title">쟁점 3순위. 별도합산 임야(0251, 12필지, 과표 40.51억) ➔ 분리과세(0351, 0.07%) 전환</span>
+                <span class="prob-pill prob-mid">환급 가능성: 60% ~ 75%</span>
+            </div>
+            <table class="detail-table">
+                <tr>
+                    <th>관련 법령</th>
+                    <td>
+                        · <b>「지방세법」 제106조 제1항 제3호 나목</b>(산림의 보호·육성을 위하여 필요한 임야 분리과세)<br>
+                        · <b>「지방세법 시행령」 제102조 제2항 제1호·제2호·제5호</b>(산림경영계획 인가 임야, 공익용산지·보전산지, 개발제한·녹지 원형보전 임야)
+                    </td>
+                </tr>
+                <tr>
+                    <th>해당 판례 및<br>환급 사례</th>
+                    <td>
+                        · <b>대법원 2015두48811 / 조심2019지2104:</b> 관광단지·골프장 조성계획상 원형보전녹지 또는 보전산지(임업용·공익용산지)로 지정되어 사실상 산림 상태를 유지하는 임야는 저율 분리과세(0.07%) 및 종부세 비과세 대상에 해당.
+                    </td>
+                </tr>
+                <tr>
+                    <th>사전 검토 및<br>현장 확인 사항</th>
+                    <td>
+                        · 인접 7필지(<code>산1</code>, <code>산1-1</code>, <code>산13-4</code>, <code>산17-4</code>, <code>산18-4</code>, <code>산19-3</code>, <code>산19-4</code>)가 이미 <code>0351</code> 분리과세 중인 사유 확인.<br>
+                        · 쟁점 12필지(<code>산2-1</code>, <code>산3-1</code>, <code>산6-7</code>, <code>산14-10</code>, <code>22-3</code> 등) 중 토지이용계획원 확인도면상 <b>임업용산지·준보전산지·녹지용지</b> 구간과 원형보전녹지 일치 여부 대조.
+                    </td>
+                </tr>
+                <tr>
+                    <th>필수 증빙서류</th>
+                    <td>① 12필지 토지이용계획확인원 및 산지이용구분도 ② 거제시 고시 제2021-407호(녹지 40,244㎡ 조서) ③ 산림경영계획(영림계획) 인가서(해당 시) ④ 항공사진 및 현장 원형보전 사진</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 별첨 4순위 -->
+        <div class="detail-box page-break-before" contenteditable="false">
+            <div class="detail-head">
+                <span class="detail-head-title">쟁점 4순위. 초대형 비객실 8104호·8206호(17,941㎡) 가감산율(0.0000%) 누락 정정</span>
+                <span class="prob-pill prob-mid">환급 가능성: 65% ~ 80%</span>
+            </div>
+            <table class="detail-table">
+                <tr>
+                    <th>관련 법령</th>
+                    <td>
+                        · <b>「지방세법」 제4조 제2항</b> 및 <b>동법 시행령 제4조 제1항 제1호</b>(건축물 시가표준액 산정기준)<br>
+                        · <b>행정안전부 「건축물 시가표준액 조정기준」</b>(지하층·지하주차장·기계실·창고 등 용도·층별 감산율 -20% ~ -40% 적용 기준)
+                    </td>
+                </tr>
+                <tr>
+                    <th>해당 판례 및<br>환급 사례</th>
+                    <td>
+                        · <b>조심2020지0812 / 조심2022지1145:</b> 대형 리조트·복합상가의 지하주차장, 기계·전기실, 지하 통로 면적에 대해 지자체가 전산 입력 누락으로 가감산율 0%를 적용한 경우, 건축물대장·구적도로 용도별 면적을 분리 입증하여 감산율(-20%~-40%) 소급 환급 인용.
+                    </td>
+                </tr>
+                <tr>
+                    <th>사전 검토 및<br>현장 확인 사항</th>
+                    <td>
+                        · 동일 지하층의 다른 호실(<code>8101~8129호</code>: -20%, <code>8201~8509호</code>: -40%)과 달리 <code>8104호</code>(8,785.41㎡, 용도 537-71)와 <code>8206호</code>(9,155.44㎡, 용도 537-71)만 가감산율이 <code>0.0000%</code>로 설정된 원인 확인.<br>
+                        · <code>용도지수 및 토지분류 등.xlsx</code> 기준 용도코드 <code>537-71</code>의 지수 적정성 및 지하주차장·기계실·물탱크실 실제 면적 비율 산출.
+                    </td>
+                </tr>
+                <tr>
+                    <th>필수 증빙서류</th>
+                    <td>① 집합건축물대장(8104호·8206호 전유부 및 층별 현황) ② 지하층 평면도 및 면적 구적도 ③ 용도별 면적 산출 내역서 ④ 현장 내부 사진(주차장·기계실 등)</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 별첨 5순위 -->
+        <div class="detail-box" contenteditable="false">
+            <div class="detail-head">
+                <span class="detail-head-title">쟁점 5순위. 9999동 구축물(잔교 외 8건) 과세 적격성 및 LNG 탱크 300% 세율 오류</span>
+                <span class="prob-pill prob-high">환급 가능성: 85% ~ 95% (LNG 200% 정정 확정급)</span>
+            </div>
+            <table class="detail-table">
+                <tr>
+                    <th>관련 법령</th>
+                    <td>
+                        · <b>「지방세법」 제146조 제2항 제1호 나목</b> 및 <b>동법 시행령 제138조 제1항 제1호</b>(저유장·주유소·정유소·LNG 등 가스저장시설은 <b>200% = 2배 중과</b> 대상)<br>
+                        · <b>「지방세법」 제6조 제4호·제104조</b>(재산세 과세대상 건축물·구축물의 범위)
+                    </td>
+                </tr>
+                <tr>
+                    <th>해당 판례 및<br>환급 사례</th>
+                    <td>
+                        · <b>행정안전부 지방세운영과 유권해석 / 다수 직권경정 사례:</b> 시행령 제138조상 2배 중과 대상인 위험물·가스저장시설에 3배(300%) 세율을 오적용한 경우 명백한 법령 적용 착오로 즉시 직권감액 및 5년 환급 인용. 공유수면 위 계류용 부잔교(FRP)의 경우 대형화재위험건축물 중과 배제 주장 가능.
+                    </td>
+                </tr>
+                <tr>
+                    <th>사전 검토 및<br>현장 확인 사항</th>
+                    <td>
+                        · <code>000034</code> LNG 저장시설(과표 121,820,020원, 지역자원세 423,261원): 300% ➔ 200% 정정 시 즉각 세액 1/3 감액.<br>
+                        · <code>000001·000019</code> 잔교 및 <code>000002~000004</code> FRP 부잔교: 공유수면 점용허가 조건, 해수면 위 부유식 구조 여부 및 소방대상물 해당 여부 확인.
+                    </td>
+                </tr>
+                <tr>
+                    <th>필수 증빙서류</th>
+                    <td>① LNG 저장시설 준공필증 및 고압가스/액화석유가스 완성검사증명서 ② 공유수면 점용·사용허가서 ③ 잔교·부잔교 준공도면 및 현장 사진</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 별첨 6순위 -->
+        <div class="detail-box" contenteditable="false">
+            <div class="detail-head">
+                <span class="detail-head-title">쟁점 6순위. 본관 대지 0025-0000(42,555㎡) 대지권 지분(381건, 84.6%) 교차 검증</span>
+                <span class="prob-pill prob-mid">환급 가능성: 40% ~ 60% (전산 대사 결과에 따름)</span>
+            </div>
+            <table class="detail-table">
+                <tr>
+                    <th>관련 법령</th>
+                    <td>
+                        · <b>「지방세법」 제107조 제1항</b>(과세기준일 6월 1일 현재 사실상 소유자 납세의무)<br>
+                        · <b>「집합건물의 소유 및 관리에 관한 법률」 제20조·제21조</b>(전유부분과 대지사용권의 일체성 및 지분 비율)
+                    </td>
+                </tr>
+                <tr>
+                    <th>해당 판례 및<br>환급 사례</th>
+                    <td>
+                        · <b>조심2018지1520 등:</b> 콘도미니엄·리조트 회원권 분양(지분 이전) 완료 호실에 대해 지자체 과세원장 지분 갱신이 지연되어 사업시행자(법인)에게 중복·과다 부과된 대지권 재산세는 등기부등본 대조를 통해 전액 환급 인용.
+                    </td>
+                </tr>
+                <tr>
+                    <th>사전 검토 및<br>현장 확인 사항</th>
+                    <td>
+                        · 토지분 원장상 본관 대지권 381건(역산 면적 36,011.11㎡ = 84.6%)과 건축물분 원장 379건(2건 차이 발생 원인 포함) 및 실제 회원권 분양 완료 지분(6월 1일 기준) 전산 1:1 대조.
+                    </td>
+                </tr>
+                <tr>
+                    <th>필수 증빙서류</th>
+                    <td>① 6월 1일 기준 호실별 회원권 분양(소유권 이전) 현황 대장 ② 집합건물 등기부등본(대지권 비율 확인용) ③ 토지·건축물 과세내역서 전산 매핑표</td>
+                </tr>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+        let isEditing = false;
+
+        function toggleEdit() {
+            isEditing = !isEditing;
+            const root = document.getElementById('documentRoot');
+            const btn = document.getElementById('editBtn');
+            const notice = document.getElementById('editNotice');
+            const targets = root.querySelectorAll('[contenteditable]');
+
+            targets.forEach(el => {
+                el.setAttribute('contenteditable', isEditing ? 'true' : 'false');
+            });
+
+            if (isEditing) {
+                root.classList.add('editable-on');
+                btn.classList.add('active');
+                btn.innerText = '✅ 수정 완료';
+                notice.style.display = 'block';
+            } else {
+                root.classList.remove('editable-on');
+                btn.classList.remove('active');
+                btn.innerText = '✏️ 내용 직접 수정';
+                notice.style.display = 'none';
+            }
+        }
+
+        function exportToWord() {
+            if (isEditing) toggleEdit();
+            const docHtml = document.getElementById('documentRoot').innerHTML;
+            const wordTemplate = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office'
+                      xmlns:w='urn:schemas-microsoft-com:office:word'
+                      xmlns='http://www.w3.org/TR/REC-html40'>
+                <head>
+                    <meta charset='utf-8'>
+                    <title>JDB컨설팅_한화호텔앤드리조트_거제벨버디어_1차사전검토의견서_완전판</title>
+                    <style>
+                        body { font-family: 'Malgun Gothic', sans-serif; font-size: 9pt; color: #1e293b; line-height: 1.5; }
+                        table { width: 100%; border-collapse: collapse; margin-bottom: 9px; font-size: 8pt; }
+                        th, td { border: 1px solid #64748b; padding: 4px 6px; }
+                        th { background-color: #e2e8f0; color: #15284b; font-weight: bold; }
+                        h1 { font-size: 15pt; color: #15284b; margin: 0; }
+                        h2 { font-size: 12.5pt; color: #15284b; text-align: center; }
+                        h3 { font-size: 10.5pt; color: #15284b; border-bottom: 1.5px solid #15284b; padding-bottom: 3px; }
+                        .num { text-align: right; }
+                        .ctr { text-align: center; }
+                        .emph { color: #b91c1c; font-weight: bold; }
+                        .green-emph { color: #047857; font-weight: bold; }
+                    </style>
+                </head>
+                <body>${docHtml}</body>
+                </html>`;
+            const blob = new Blob(['\ufeff', wordTemplate], { type: 'application/msword;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'JDB컨설팅_한화호텔앤드리조트_거제벨버디어_1차사전검토의견서_10필지완결판-v3.doc';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>

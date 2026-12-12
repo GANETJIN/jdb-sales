@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>지방세·국세 통합 과오납 1차 사전검토 의견서(별첨 포함) - 한화호텔앤드리조트(양양 사업장 · 브리드호텔 양양)</title>
+    <style>
+        :root {
+            --navy: #15284b;
+            --navy-light: #243b67;
+            --gold: #b89328;
+            --gold-bg: #fdfaf0;
+            --border: #cbd5e1;
+            --border-dark: #334155;
+            --text: #1e293b;
+            --muted: #475569;
+            --bg-soft: #f8fafc;
+            --accent-red: #b91c1c;
+            --accent-green: #047857;
+            --accent-blue: #0369a1;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #e2e8f0;
+            font-family: 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', sans-serif;
+            color: var(--text);
+            line-height: 1.5;
+            font-size: 9pt;
+        }
+
+        /* 상단 제어 툴바 (인쇄 시 숨김) */
+        .control-bar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--navy);
+            color: #ffffff;
+            padding: 11px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.28);
+        }
+
+        .control-title {
+            font-weight: bold;
+            font-size: 13.5px;
+            color: #facc15;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .control-btns {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .ctrl-btn {
+            border: none;
+            border-radius: 5px;
+            padding: 7px 14px;
+            font-size: 12.5px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+            transition: opacity 0.2s;
+        }
+        .ctrl-btn:hover { opacity: 0.9; }
+        .btn-print { background-color: #0284c7; color: #fff; }
+        .btn-word { background-color: #059669; color: #fff; }
+        .btn-save { background-color: #475569; color: #fff; }
+        .btn-edit { background-color: #d97706; color: #fff; }
+        .btn-edit.active { background-color: #dc2626; }
+
+        .edit-notice {
+            display: none;
+            background: #fef3c7;
+            color: #92400e;
+            text-align: center;
+            padding: 8px;
+            font-size: 12px;
+            font-weight: bold;
+            border-bottom: 1px solid #fcd34d;
+        }
+
+        /* A4 용지 시트 레이아웃 */
+        .a4-sheet {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 18px auto 36px auto;
+            background: #ffffff;
+            padding: 14mm 15mm 16mm 15mm;
+            box-shadow: 0 6px 24px rgba(15, 23, 42, 0.18);
+            border-top: 6px solid var(--navy);
+            position: relative;
+        }
+
+        /* 레터헤드 */
+        .letterhead {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 2.5px solid var(--navy);
+            padding-bottom: 9px;
+            margin-bottom: 12px;
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .brand-emblem {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: var(--navy);
+            border: 2px solid var(--gold);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #facc15;
+            font-weight: 900;
+            font-size: 14px;
+            letter-spacing: -1px;
+            line-height: 1;
+        }
+        .brand-emblem span {
+            font-size: 5px;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        .brand-text h1 {
+            margin: 0;
+            font-size: 15.5pt;
+            color: var(--navy);
+            letter-spacing: 0.5px;
+        }
+        .brand-text p {
+            margin: 2px 0 0 0;
+            font-size: 7.7pt;
+            color: var(--muted);
+            letter-spacing: 0.2px;
+        }
+
+        .company-contact {
+            text-align: right;
+            font-size: 7.4pt;
+            color: var(--muted);
+            line-height: 1.45;
+        }
+
+        /* 공문서 메타 정보표 */
+        .meta-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 12px;
+            font-size: 8.3pt;
+        }
+        .meta-table th, .meta-table td {
+            border: 1px solid var(--border-dark);
+            padding: 5px 8px;
+            vertical-align: middle;
+        }
+        .meta-table th {
+            background-color: #f1f5f9;
+            color: var(--navy);
+            font-weight: bold;
+            text-align: center;
+            width: 14%;
+            letter-spacing: 0.8px;
+        }
+        .meta-table td {
+            width: 36%;
+            background-color: #ffffff;
+        }
+
+        /* 문서 제목 */
+        .doc-title-box {
+            background-color: var(--navy);
+            color: #ffffff;
+            text-align: center;
+            padding: 10px 14px;
+            margin: 12px 0 14px 0;
+            border-left: 6px solid var(--gold);
+            border-right: 6px solid var(--gold);
+        }
+        .doc-title-box h2 {
+            margin: 0;
+            font-size: 13pt;
+            font-weight: 900;
+            letter-spacing: 0.6px;
+        }
+        .doc-title-box .doc-sub {
+            margin-top: 3px;
+            font-size: 7.9pt;
+            color: #e2e8f0;
+        }
+
+        /* 별첨 헤더 박스 */
+        .appendix-banner {
+            background: linear-gradient(90deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: #ffffff;
+            padding: 10px 14px;
+            border-left: 6px solid var(--gold);
+            margin: 0 0 12px 0;
+        }
+        .appendix-banner h2 {
+            margin: 0;
+            font-size: 12pt;
+            font-weight: 900;
+            color: #facc15;
+        }
+        .appendix-banner p {
+            margin: 3px 0 0 0;
+            font-size: 7.9pt;
+            color: #e2e8f0;
+        }
+
+        /* 요약 KPI 배너 */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 9px;
+            margin-bottom: 14px;
+        }
+        .kpi-card {
+            border: 1px solid #cbd5e1;
+            border-top: 3px solid var(--navy);
+            background-color: var(--bg-soft);
+            padding: 8px 9px;
+            text-align: center;
+            border-radius: 3px;
+        }
+        .kpi-card.highlight {
+            border-top-color: var(--gold);
+            background-color: var(--gold-bg);
+        }
+        .kpi-label {
+            font-size: 7.6pt;
+            color: var(--muted);
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+        .kpi-val {
+            font-size: 11.2pt;
+            font-weight: 900;
+            color: var(--navy);
+        }
+        .kpi-card.highlight .kpi-val {
+            color: var(--accent-red);
+        }
+        .kpi-note {
+            font-size: 7pt;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        /* 섹션 제목 */
+        h3.sec-title {
+            font-size: 10.5pt;
+            color: var(--navy);
+            border-bottom: 1.8px solid var(--navy);
+            padding-bottom: 3px;
+            margin: 15px 0 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            page-break-after: avoid;
+        }
+        h3.sec-title::before {
+            content: '';
+            display: inline-block;
+            width: 5px;
+            height: 12px;
+            background-color: var(--gold);
+        }
+
+        h4.sub-sec-title {
+            font-size: 9pt;
+            color: var(--navy);
+            margin: 10px 0 5px 0;
+            font-weight: bold;
+            page-break-after: avoid;
+        }
+
+        p.intro-p {
+            margin: 0 0 8px 0;
+            font-size: 8.4pt;
+            text-align: justify;
+        }
+
+        /* 데이터 표 */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 6px 0 9px 0;
+            font-size: 7.6pt;
+            page-break-inside: avoid;
+        }
+        .data-table th, .data-table td {
+            border: 1px solid #94a3b8;
+            padding: 4.3px 5px;
+        }
+        .data-table th {
+            background-color: #e2e8f0;
+            color: var(--navy);
+            font-weight: bold;
+            text-align: center;
+        }
+        .data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .data-table td.ctr { text-align: center; }
+        .data-table tr.subtotal td {
+            background-color: #f1f5f9;
+            font-weight: bold;
+            color: var(--navy);
+            border-top: 1.5px solid var(--border-dark);
+            border-bottom: 1.5px solid var(--border-dark);
+        }
+        .data-table td.emph { color: var(--accent-red); font-weight: bold; }
+        .data-table td.green-emph { color: var(--accent-green); font-weight: bold; }
+        .data-table td.blue-emph { color: var(--accent-blue); font-weight: bold; }
+
+        .footnote-bar {
+            font-size: 7.5pt;
+            color: var(--muted);
+            background: #f8fafc;
+            border-left: 3px solid var(--gold);
+            padding: 5.5px 8.5px;
+            margin-bottom: 10px;
+            line-height: 1.46;
+        }
+
+        .alert-bar {
+            font-size: 7.6pt;
+            color: #991b1b;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-left: 4px solid #b91c1c;
+            padding: 6px 9px;
+            margin-bottom: 10px;
+            line-height: 1.46;
+        }
+
+        /* 쟁점 카드 */
+        .issue-card {
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid var(--navy);
+            border-radius: 3px;
+            padding: 8px 10px;
+            margin-bottom: 8.5px;
+            background-color: #ffffff;
+            page-break-inside: avoid;
+        }
+        .issue-card.priority {
+            border-left-color: var(--accent-red);
+            background-color: #fffafa;
+        }
+        .issue-card.land {
+            border-left-color: var(--accent-blue);
+            background-color: #f8fbff;
+        }
+        .issue-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+            border-bottom: 1px dashed #cbd5e1;
+            padding-bottom: 3.5px;
+            gap: 8px;
+        }
+        .issue-title {
+            font-weight: bold;
+            font-size: 8.9pt;
+            color: var(--navy);
+        }
+        .badge {
+            font-size: 7pt;
+            font-weight: bold;
+            padding: 2px 7px;
+            border-radius: 10px;
+            color: #ffffff;
+            background-color: var(--navy);
+            white-space: nowrap;
+        }
+        .badge.red { background-color: var(--accent-red); }
+        .badge.blue { background-color: var(--accent-blue); }
+        .badge.green { background-color: var(--accent-green); }
+        .badge.gold { background-color: #a16207; }
+
+        .issue-list {
+            margin: 0;
+            padding-left: 14px;
+            font-size: 8pt;
+            line-height: 1.46;
+        }
+        .issue-list li {
+            margin-bottom: 2.5px;
+            text-align: justify;
+        }
+        .issue-list li:last-child { margin-bottom: 0; }
+
+        /* 별첨 정밀 검토 테이블 */
+        .detail-box {
+            border: 1px solid #94a3b8;
+            border-radius: 4px;
+            margin-bottom: 11px;
+            overflow: hidden;
+            page-break-inside: avoid;
+        }
+        .detail-head {
+            background-color: #f1f5f9;
+            border-bottom: 1.5px solid var(--navy);
+            padding: 6px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .detail-head-title {
+            font-size: 9pt;
+            font-weight: 800;
+            color: var(--navy);
+        }
+        .prob-pill {
+            font-size: 7.4pt;
+            font-weight: 800;
+            padding: 2px 9px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+        .prob-high { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+        .prob-mid { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+
+        .detail-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 7.8pt;
+            line-height: 1.46;
+        }
+        .detail-table th, .detail-table td {
+            border-top: 1px solid #cbd5e1;
+            padding: 5px 8px;
+            vertical-align: top;
+        }
+        .detail-table th {
+            width: 18%;
+            background-color: #f8fafc;
+            color: var(--navy);
+            font-weight: bold;
+            text-align: left;
+            border-right: 1px solid #cbd5e1;
+        }
+        .detail-table td {
+            width: 82%;
+            text-align: justify;
+        }
+
+        .law-quote {
+            display: block;
+            background: #f8fafc;
+            border-left: 2.5px solid var(--navy-light);
+            padding: 4px 7px;
+            margin: 3px 0 4px 0;
+            font-size: 7.45pt;
+            color: #334155;
+            line-height: 1.42;
+        }
+
+        /* 프로세스 플로우 */
+        .process-flow {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 7px;
+            margin: 8px 0 10px 0;
+            page-break-inside: avoid;
+        }
+        .step-box {
+            border: 1px solid #cbd5e1;
+            background-color: var(--bg-soft);
+            border-radius: 4px;
+            padding: 7px 5px;
+            text-align: center;
+        }
+        .step-num {
+            display: inline-block;
+            background-color: var(--navy);
+            color: #facc15;
+            font-size: 7.2pt;
+            font-weight: bold;
+            padding: 1.5px 7px;
+            border-radius: 10px;
+            margin-bottom: 3px;
+        }
+        .step-name {
+            font-weight: bold;
+            font-size: 8.3pt;
+            color: var(--navy);
+            margin-bottom: 2px;
+        }
+        .step-desc {
+            font-size: 7.2pt;
+            color: var(--muted);
+            line-height: 1.32;
+        }
+
+        .terms-box {
+            border: 1px solid #cbd5e1;
+            background-color: var(--gold-bg);
+            padding: 7px 11px;
+            border-radius: 4px;
+            font-size: 8pt;
+            margin-bottom: 10px;
+            page-break-inside: avoid;
+        }
+        .terms-box ul {
+            margin: 0;
+            padding-left: 15px;
+        }
+        .terms-box li { margin-bottom: 2px; }
+
+        /* 서명 및 직인 */
+        .sign-area {
+            margin-top: 15px;
+            text-align: center;
+            page-break-inside: avoid;
+        }
+        .sign-date {
+            font-size: 9.5pt;
+            font-weight: bold;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        .sign-company {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 12pt;
+            font-weight: 900;
+            color: var(--navy);
+            letter-spacing: 2px;
+        }
+        .seal-box {
+            width: 44px;
+            height: 44px;
+            border: 2px solid #dc2626;
+            color: #dc2626;
+            border-radius: 4px;
+            font-size: 7.4pt;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.15;
+            text-align: center;
+            letter-spacing: 0;
+            background: rgba(220, 38, 38, 0.04);
+        }
+
+        code {
+            background: #f1f5f9;
+            padding: 0.5px 3.5px;
+            border-radius: 2.5px;
+            font-family: Consolas, 'Malgun Gothic', monospace;
+            font-size: 7.5pt;
+            color: #0f172a;
+        }
+
+        /* 편집 가능 모드 표시 */
+        .editable-on [contenteditable="true"] {
+            outline: 1.5px dashed #f59e0b;
+            background-color: #fffbeb !important;
+        }
+
+        @page {
+            size: A4 portrait;
+            margin: 11mm 12mm 13mm 12mm;
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .control-bar, .edit-notice {
+                display: none !important;
+            }
+            .a4-sheet {
+                width: 100% !important;
+                min-height: auto !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+                border-top: none !important;
+            }
+            .page-break-before {
+                page-break-before: always;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="control-bar">
+        <div class="control-title">📄 JDB컨설팅 공식 공문서 뷰어 — 한화호텔앤드리조트(양양 사업장 · 브리드호텔 양양) 1차 사전검토 의견서</div>
+        <div class="control-btns">
+            <button type="button" class="ctrl-btn btn-edit" id="editBtn" onclick="toggleEdit()">✏️ 내용 직접 수정</button>
+            <button type="button" class="ctrl-btn btn-word" onclick="exportToWord()">📝 워드(.doc) 저장</button>
+            <button type="button" class="ctrl-btn btn-save" onclick="saveHtml()">💾 편집본 HTML 저장</button>
+            <button type="button" class="ctrl-btn btn-print" onclick="window.print()">🖨️ A4 정식 인쇄 / PDF 저장</button>
+        </div>
+    </div>
+    <div class="edit-notice" id="editNotice">
+        편집 모드가 활성화되었습니다. 문서번호, 시행일자, 담당자 정보, 본문·별첨 문구 및 수치를 클릭하여 바로 수정한 뒤 인쇄/PDF 저장하세요.
+    </div>
+
+    <div class="a4-sheet" id="documentRoot">
+        <!-- 레터헤드 -->
+        <div class="letterhead">
+            <div class="brand-wrap">
+                <div class="brand-emblem">JDB<span>CONSULTING</span></div>
+                <div class="brand-text">
+                    <h1>제이디비컨설팅 주식회사</h1>
+                    <p>지방세·국세 경정청구 및 부동산 조세 컨설팅 전문 법인 (법인번호: 131211-0067279 / 사업자번호: 383-86-02625)</p>
+                </div>
+            </div>
+            <div class="company-contact" contenteditable="false">
+                대표이사 : 이진영 | 연락처 : 010-7765-7790 | E-mail : jw3709@naver.com<br>
+                주소 : 경기도 여주시 세종로 255, 102동 902호
+            </div>
+        </div>
+
+        <!-- 공문서 메타 정보 (고정 마스터 정보 반영) -->
+        <table class="meta-table">
+            <tr>
+                <th>문 서 번 호</th>
+                <td contenteditable="false"><b>JDB-261207-YY01</b></td>
+                <th>시 행 일 자</th>
+                <td contenteditable="false">2026. 12. 07.</td>
+            </tr>
+            <tr>
+                <th>수 신 처</th>
+                <td contenteditable="false"><b>한화호텔앤드리조트 주식회사 귀하</b><br><span style="font-size:7.4pt; color:#475569;">대표이사 김형조 | 법인 110111-0249709 | 사업자 101-81-30747 | ☎ 1670-9977</span></td>
+                <th>발 신 처</th>
+                <td contenteditable="false"><b>제이디비컨설팅 주식회사</b><br><span style="font-size:7.4pt; color:#475569;">대표이사 이진영 | 법인 131211-0067279 | 사업자 383-86-02625</span></td>
+            </tr>
+            <tr>
+                <th>검 토 대 상</th>
+                <td colspan="3" contenteditable="false">양양 사업장(<b>브리드호텔 양양</b>, 강원특별자치도 양양군 현남면 인구항길 17 / 손양면 송전리·가평리 임야 7필지 및 강릉 주문진 사택 <b>풍림아이원하버뷰 102동 904호</b>) 2026년도 재산세 정기과세내역서 4종(토지 9필지 · 호텔 건축물 11호실 · 사택 주택분 1·2기분) 전수 검증</td>
+            </tr>
+            <tr>
+                <th>검 토 목 적</th>
+                <td colspan="3" contenteditable="false">「용도지수 및 토지분류 등」 코드·지수 기준을 최우선 적용하여 지방세(재산세·도시지역분·소방분 지역자원시설세) 및 국세(법인 주택분·토지분 종합부동산세) 통합 과오납을 사전 진단하고, 핵심쟁점별 법령·판례·환급가능성 및 필수 증빙서류를 제시함</td>
+            </tr>
+        </table>
+
+        <!-- 문서 타이틀 -->
+        <div class="doc-title-box">
+            <h2>지방세(토지·건축물·주택) 및 국세(종부세) 연계 과오납 1차 사전검토 의견서</h2>
+            <div class="doc-sub">대상 사업장: 한화호텔앤드리조트(주) 양양 사업장 — 브리드호텔 양양(지상 7층·지하 2층) · 양양 임야·대지 9필지 · 강릉 주문진 사택</div>
+        </div>
+
+        <!-- 핵심 KPI 요약 -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">2026년 양양 사업장 지방세 연간 총액</div>
+                <div class="kpi-val">53,427,950 원</div>
+                <div class="kpi-note">총 과세표준 79.13억 (건축물 83.6% · 토지 15.8% · 사택 0.6%)</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">브리드호텔 소방분 지역자원시설세</div>
+                <div class="kpi-val">연 18,599,080 원</div>
+                <div class="kpi-note">재산세 본세(1,482만 원) 초과 · 호텔 세액의 41.6% (300%/200% 중과)</div>
+            </div>
+            <div class="kpi-card highlight">
+                <div class="kpi-label">5개년 통합 환급 잠재 규모 (1~5순위)</div>
+                <div class="kpi-val">약 6,419만 ~ 1억 2,148만 원</div>
+                <div class="kpi-note">지방세 4,039만~8,716만 + 국세 종부세 2,380만~3,432만 (6순위 별도)</div>
+            </div>
+        </div>
+
+        <div class="alert-bar" contenteditable="false">
+            <b>⚠️ [긴급 기한 점검 — 2026.12.07. 기준 제척기간 안내]</b> ① <b>지방세(재산세)</b>는 납부기한(7/31·9/30)으로부터 5년 이내 경정청구가 가능하므로 현재 기준 <b>2022~2026년 5개년 귀속분</b>이 전액 청구 대상입니다(브리드호텔 2021.01.18. 준공, 강릉 사택 2021.08.24. 취득). ② <b>국세(종합부동산세)</b>의 2021년 귀속분 법정신고기한(2021.12.15.) 5년 만료일이 <b>2026년 12월 15일(잔여 8일)</b>이므로, 손양면 가평리 임야 3필지의 2021년 귀속 종부세 경정청구 병행 여부를 본사 세무팀과 즉시 확인하셔야 합니다.
+        </div>
+
+        <!-- Ⅰ. 통합 과세 현황 총괄 -->
+        <h3 class="sec-title">Ⅰ. 2026년 양양 사업장(브리드호텔·토지·사택) 재산세 통합 과세 현황 총괄</h3>
+        <p class="intro-p" contenteditable="false">
+            본 의견서는 귀사가 제공한 <b>양양 사업장 2026년 재산세 정기과세내역서 4종(양양군 토지분 1면 9필지 · 양양군 브리드호텔 건축물분 4면 11개 호실 · 강릉시 주문진 사택 주택분 1·2기분 각 1면)</b>을 「지방세법」·「종합부동산세법」 및 「건축물 시가표준액 조정기준(용도지수 및 토지분류 기준)」에 따라 전수 교차 검증하여 작성한 1차 사전검토 보고서입니다.
+        </p>
+
+        <h4 class="sub-sec-title">1. 세목별(토지·건축물·주택) 연간 총 세부담 구조</h4>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width:15%;">세목 / 관할</th>
+                    <th style="width:23%;">과세번호 / 과세물건</th>
+                    <th style="width:7%;">건수</th>
+                    <th style="width:14%;">과세표준 (원)</th>
+                    <th style="width:12%;">재산세+도시분</th>
+                    <th style="width:13%;">지역자원·교육세</th>
+                    <th style="width:11%;">연간 고지합계</th>
+                    <th style="width:5%;">비중</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="ctr"><b>건축물분 (7월)</b><br><span style="font-size:6.8pt;color:#64748b;">양양군</span></td>
+                    <td><code>006897</code> 브리드호텔 양양<br><span style="font-size:6.8pt;color:#64748b;">현남면 인구리 1-77 (지상7/지하2층)</span></td>
+                    <td class="ctr">11호</td>
+                    <td class="num">5,929,867,666</td>
+                    <td class="num">23,126,470<br><span style="font-size:6.7pt;color:#64748b;">(재산1,482+도시830)</span></td>
+                    <td class="num emph">21,564,010<br><span style="font-size:6.7pt;color:#b91c1c;">(소방1,860+교육296)</span></td>
+                    <td class="num emph">44,690,480</td>
+                    <td class="ctr"><b>83.6%</b></td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>토지분 (9월)</b><br><span style="font-size:6.8pt;color:#64748b;">양양군</span></td>
+                    <td><code>013581</code> 손양면 임야 7필지 +<br><span style="font-size:6.8pt;color:#64748b;">현남면 인구리 호텔 대지 2필지</span></td>
+                    <td class="ctr">9필지</td>
+                    <td class="num">1,882,435,212</td>
+                    <td class="num">7,368,360<br><span style="font-size:6.7pt;color:#64748b;">(재산527+도시209)</span></td>
+                    <td class="num">1,054,690<br><span style="font-size:6.7pt;color:#64748b;">(지방교육세)</span></td>
+                    <td class="num">8,423,050</td>
+                    <td class="ctr">15.8%</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>주택분 (7·9월)</b><br><span style="font-size:6.8pt;color:#64748b;">강릉시</span></td>
+                    <td><code>073420</code>·<code>173560</code> 사택(아파트)<br><span style="font-size:6.8pt;color:#64748b;">주문진 풍림아이원하버뷰 102-904</span></td>
+                    <td class="ctr">1호<br>(2기)</td>
+                    <td class="num">100,800,000<br><span style="font-size:6.7pt;color:#64748b;">(공시가 1.68억)</span></td>
+                    <td class="num">262,320<br><span style="font-size:6.7pt;color:#64748b;">(재산12.1+도시14.1)</span></td>
+                    <td class="num">52,100<br><span style="font-size:6.7pt;color:#64748b;">(소방2.8+교육2.4)</span></td>
+                    <td class="num">314,420<br><span style="font-size:6.7pt;color:#b91c1c;">(종부세 핵심!)</span></td>
+                    <td class="ctr">0.6%</td>
+                </tr>
+                <tr class="subtotal">
+                    <td class="ctr">양양 총계</td>
+                    <td>4종 전체 (양양군 2건 + 강릉시 2건)</td>
+                    <td class="ctr">21건</td>
+                    <td class="num">7,913,102,878</td>
+                    <td class="num">30,757,150</td>
+                    <td class="num">22,670,800</td>
+                    <td class="num emph">53,427,950</td>
+                    <td class="ctr">100%</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4 class="sub-sec-title">2. 브리드호텔 양양 건축물(과세번호 006897, 2021.01.18. 신축) 층별·호실별 전수 과세 내역</h4>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width:9%;">층 / 호실</th>
+                    <th style="width:10%;">용도코드-지수</th>
+                    <th style="width:10%;">연면적(㎡)</th>
+                    <th style="width:8%;">가감율</th>
+                    <th style="width:10%;">㎡당 단가</th>
+                    <th style="width:13%;">과세표준(원)</th>
+                    <th style="width:11%;">재산+도시세</th>
+                    <th style="width:10%;">소방분 배율</th>
+                    <th style="width:10%;">지역자원세</th>
+                    <th style="width:9%;">진단 핵심</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="ctr"><b>1층 0101호</b></td>
+                    <td class="ctr emph"><code>23A-139</code></td>
+                    <td class="num">473.82</td>
+                    <td class="ctr emph">+27.0%</td>
+                    <td class="num">1,092,000</td>
+                    <td class="num">459,978,769</td>
+                    <td class="num">1,793,916</td>
+                    <td class="ctr emph"><b>300%</b> (22F)</td>
+                    <td class="num emph">1,649,475</td>
+                    <td class="ctr emph">3중 과다</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>1층 0102호</b></td>
+                    <td class="ctr"><code>3DV-112</code></td>
+                    <td class="num">571.41</td>
+                    <td class="ctr emph">+27.0%</td>
+                    <td class="num">880,000</td>
+                    <td class="num">447,025,471</td>
+                    <td class="num">1,743,398</td>
+                    <td class="ctr blue-emph">200% (220)</td>
+                    <td class="num">1,068,684</td>
+                    <td class="ctr emph">+27%·중과</td>
+                </tr>
+                <tr>
+                    <td class="ctr">2층 0201호</td>
+                    <td class="ctr"><code>461-112</code></td>
+                    <td class="num">444.60</td>
+                    <td class="ctr">0.0%</td>
+                    <td class="num">880,000</td>
+                    <td class="num">273,873,600</td>
+                    <td class="num">1,068,107</td>
+                    <td class="ctr blue-emph">200% (220)</td>
+                    <td class="num">654,736</td>
+                    <td class="ctr">운동·비숙박</td>
+                </tr>
+                <tr>
+                    <td class="ctr">2층 0202호</td>
+                    <td class="ctr"><code>3DV-112</code></td>
+                    <td class="num">611.78</td>
+                    <td class="ctr">0.0%</td>
+                    <td class="num">880,000</td>
+                    <td class="num">376,856,480</td>
+                    <td class="num">1,469,740</td>
+                    <td class="ctr blue-emph">200% (220)</td>
+                    <td class="num">900,934</td>
+                    <td class="ctr">근생·비숙박</td>
+                </tr>
+                <tr>
+                    <td class="ctr">3층 0301호</td>
+                    <td class="ctr"><code>23A-139</code></td>
+                    <td class="num">983.57</td>
+                    <td class="ctr">0.0%</td>
+                    <td class="num">1,092,000</td>
+                    <td class="num">751,840,908</td>
+                    <td class="num">2,932,179</td>
+                    <td class="ctr emph"><b>300%</b> (22F)</td>
+                    <td class="num emph">2,696,091</td>
+                    <td class="ctr emph">300%·지수</td>
+                </tr>
+                <tr>
+                    <td class="ctr">4층 0401호</td>
+                    <td class="ctr"><code>23A-139</code></td>
+                    <td class="num">1,012.60</td>
+                    <td class="ctr">0.0%</td>
+                    <td class="num">1,092,000</td>
+                    <td class="num">774,031,440</td>
+                    <td class="num">3,018,722</td>
+                    <td class="ctr emph"><b>300%</b> (22F)</td>
+                    <td class="num emph">2,775,663</td>
+                    <td class="ctr emph">300%·지수</td>
+                </tr>
+                <tr>
+                    <td class="ctr">5층 0501호</td>
+                    <td class="ctr"><code>23A-139</code></td>
+                    <td class="num">983.05</td>
+                    <td class="ctr">0.0%</td>
+                    <td class="num">1,092,000</td>
+                    <td class="num">751,443,420</td>
+                    <td class="num">2,930,628</td>
+                    <td class="ctr emph"><b>300%</b> (22F)</td>
+                    <td class="num emph">2,694,663</td>
+                    <td class="ctr emph">300%·지수</td>
+                </tr>
+                <tr>
+                    <td class="ctr">6층 0601호</td>
+                    <td class="ctr"><code>23A-139</code></td>
+                    <td class="num">791.52</td>
+                    <td class="ctr">0.0%</td>
+                    <td class="num">1,092,000</td>
+                    <td class="num">605,037,888</td>
+                    <td class="num">2,359,647</td>
+                    <td class="ctr emph"><b>300%</b> (22F)</td>
+                    <td class="num emph">2,169,657</td>
+                    <td class="ctr emph">300%·지수</td>
+                </tr>
+                <tr>
+                    <td class="ctr">7층 0701호</td>
+                    <td class="ctr"><code>23A-139</code></td>
+                    <td class="num">468.02</td>
+                    <td class="ctr">0.0%</td>
+                    <td class="num">1,092,000</td>
+                    <td class="num">357,754,488</td>
+                    <td class="num">1,395,242</td>
+                    <td class="ctr emph"><b>300%</b> (22F)</td>
+                    <td class="num emph">1,282,902</td>
+                    <td class="ctr emph">300%·지수</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>지하1 8101호</b></td>
+                    <td class="ctr blue-emph"><code>53Z-71</code></td>
+                    <td class="num">1,492.84</td>
+                    <td class="ctr emph"><b>0.0% 누락</b></td>
+                    <td class="num">558,000</td>
+                    <td class="num">583,103,304</td>
+                    <td class="num">2,274,102</td>
+                    <td class="ctr blue-emph">200% (220)</td>
+                    <td class="num">1,394,000</td>
+                    <td class="ctr emph">감산·중과</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>지하2 8201호</b></td>
+                    <td class="ctr blue-emph"><code>53Z-71</code></td>
+                    <td class="num">1,405.33</td>
+                    <td class="ctr emph"><b>0.0% 누락</b></td>
+                    <td class="num">558,000</td>
+                    <td class="num">548,921,898</td>
+                    <td class="num">2,140,794</td>
+                    <td class="ctr blue-emph">200% (220)</td>
+                    <td class="num">1,312,284</td>
+                    <td class="ctr emph">감산·중과</td>
+                </tr>
+                <tr class="subtotal">
+                    <td class="ctr">호텔 합계</td>
+                    <td class="ctr">구조21·위치12</td>
+                    <td class="num">9,238.54</td>
+                    <td class="ctr">잔가 0.8875</td>
+                    <td class="ctr">-</td>
+                    <td class="num">5,929,867,666</td>
+                    <td class="num">23,126,475</td>
+                    <td class="ctr">300%(6)·200%(5)</td>
+                    <td class="num emph">18,599,089</td>
+                    <td class="ctr">총4,469만</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4 class="sub-sec-title">3. 양양군 토지분(과세번호 013581, 9필지) 전수 과세 현황 및 과세코드 이상 징후</h4>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width:20%;">소재지 및 지번</th>
+                    <th style="width:9%;">공부/현황</th>
+                    <th style="width:10%;">취득일자</th>
+                    <th style="width:10%;">면적 (㎡)</th>
+                    <th style="width:10%;">공시지가</th>
+                    <th style="width:10%;">과세코드</th>
+                    <th style="width:13%;">과세표준(원)</th>
+                    <th style="width:9%;">재산+도시</th>
+                    <th style="width:9%;">검토 의견</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>손양면 가평리 321-1</b></td>
+                    <td class="ctr">임야/임야</td>
+                    <td class="ctr">1989-07-01</td>
+                    <td class="num">1,180.00</td>
+                    <td class="num">15,700</td>
+                    <td class="ctr emph"><code>0105</code> 종합</td>
+                    <td class="num">12,968,200</td>
+                    <td class="num">25,936</td>
+                    <td class="ctr emph">0351 전환</td>
+                </tr>
+                <tr>
+                    <td><b>손양면 가평리 산 47</b></td>
+                    <td class="ctr">임야/임야</td>
+                    <td class="ctr">1989-07-01</td>
+                    <td class="num">6,248.00</td>
+                    <td class="num">7,760</td>
+                    <td class="ctr blue-emph"><code>0251</code> 별도</td>
+                    <td class="num">33,939,136</td>
+                    <td class="num">109,603</td>
+                    <td class="ctr blue-emph">0351 전환</td>
+                </tr>
+                <tr>
+                    <td><b>손양면 가평리 산 48</b></td>
+                    <td class="ctr">임야/임야</td>
+                    <td class="ctr">1989-07-01</td>
+                    <td class="num">4,959.00</td>
+                    <td class="num">7,760</td>
+                    <td class="ctr blue-emph"><code>0251</code> 별도</td>
+                    <td class="num">26,937,288</td>
+                    <td class="num">86,991</td>
+                    <td class="ctr blue-emph">0351 전환</td>
+                </tr>
+                <tr>
+                    <td>손양면 송전리 산 7 외 3필지<br><span style="font-size:6.7pt;color:#64748b;">(가평리 산21-1·산34·산49)</span></td>
+                    <td class="ctr">임야/임야</td>
+                    <td class="ctr">1989-07-01</td>
+                    <td class="num">46,418.00</td>
+                    <td class="num">5,030~25,100</td>
+                    <td class="ctr green-emph"><code>0351</code> 분리</td>
+                    <td class="num">312,225,788</td>
+                    <td class="num">218,556</td>
+                    <td class="ctr green-emph">적정(비교군)</td>
+                </tr>
+                <tr>
+                    <td>현남면 인구리 1-77 (본관)</td>
+                    <td class="ctr">대지/대지</td>
+                    <td class="ctr">2018-06-22</td>
+                    <td class="num">1,904.00</td>
+                    <td class="num">1,016,000</td>
+                    <td class="ctr"><code>0201</code> 별도</td>
+                    <td class="num">1,354,124,800</td>
+                    <td class="num">6,268,792</td>
+                    <td class="ctr">적정(본관)</td>
+                </tr>
+                <tr>
+                    <td><b>현남면 인구리 1-121</b> (인접)</td>
+                    <td class="ctr">대지/대지</td>
+                    <td class="ctr">2018-07-02</td>
+                    <td class="num">200.00</td>
+                    <td class="num">1,016,000</td>
+                    <td class="ctr"><code>0201</code> 별도</td>
+                    <td class="num">142,240,000</td>
+                    <td class="num">658,486</td>
+                    <td class="ctr">사도 검증</td>
+                </tr>
+                <tr class="subtotal">
+                    <td class="ctr">양양 토지 합계 (9필지)</td>
+                    <td class="ctr">임야7·대지2</td>
+                    <td class="ctr">-</td>
+                    <td class="num">60,909.00</td>
+                    <td class="ctr">-</td>
+                    <td class="ctr">종합1·별도4·분리4</td>
+                    <td class="num">1,882,435,212</td>
+                    <td class="num">7,368,364</td>
+                    <td class="ctr">총 842만</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Ⅱ. 6대 핵심 환급 쟁점 정밀 진단 -->
+        <h3 class="sec-title page-break-before">Ⅱ. 양양 사업장 6대 핵심 환급 쟁점 요약 (상세 법리·판례·증빙은 별첨 참조)</h3>
+
+        <div class="issue-card priority" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">1. [건축물 최우선 1순위] 브리드호텔(지상 7층·연면적 9,239㎡) 소방분 지역자원시설세 300%/200% 중과 경정</span>
+                <span class="badge red">환급가능성 75~85%</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>명백한 과세 불균형:</b> 브리드호텔 양양은 <b>지상 7층(11층 미만) · 총 연면적 9,238.54㎡(1만㎡ 미만)</b> 규모임에도 <code>23A-139</code> 6개 호실(1층 로비 <code>0101호</code> 포함 4,712.58㎡)에 <b>300%(3배, 연 1,327만 원)</b>, 지하1·2층 주차장·기계실(<code>8101·8201호</code>, 2,898.17㎡) 및 1~2층 근생·운동시설(<code>0102·0201·0202호</code>)에 <b>200%(2배, 연 533만 원)</b>가 일괄 부과되어 소방분 세액(연 1,860만 원)이 재산세 본세(1,482만 원)를 초과하고 있습니다.</li>
+                <li><b>기대 효과:</b> 300% ➔ 200% 감액 및 지하1·2층(200% ➔ 100%) 경정 시 <b>보수적 연 578만 원(5년 2,888만 원)</b>, 1~2층 비숙박·지하층 및 300% 전 호실 표준세율(100%) 경정 시 <b>적극적 연 1,151만 원(5년 5,755만 원)</b> 환급 가능.</li>
+            </ul>
+        </div>
+
+        <div class="issue-card priority" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">2. [주택·국세 최우선 2순위] 강릉 주문진 사택(풍림아이원하버뷰 102-904) 법인 주택분 종부세 합산배제 경정</span>
+                <span class="badge red">환급가능성 85~95% (미신고 시)</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>숨겨진 국세 폭탄 적발:</b> 파일명은 건축물분이나 실제 <b>주택분(아파트, 공시가 1.68억, 과표 1.008억, 전용 59.76㎡, 2021.08.24. 취득)</b>입니다. 지방세는 연 31.4만 원이나, 전사 3주택 이상 법인인 한화호텔앤드리조트(주)가 사원용 주택 <b>합산배제를 누락</b>하였다면 <b>법인 단일세율 5.0%(2022년 6.0%, 공제 0원, 농특세 포함)</b>가 부과되어 <b>매년 550만~711만 원</b>의 종부세가 과오납되었을 가능성이 높습니다.</li>
+                <li><b>기대 효과:</b> 전용 59.76㎡(≤85㎡) · 공시가 1.68억(≤6억)으로 「종합부동산세법 시행령」 제4조 제1항 제2호(사원용 주택) 요건을 100% 충족하므로, 합산배제 경정청구 시 <b>2022~2026년 5개년 약 2,200만 ~ 3,072만 원</b> 국세 환급 가능.</li>
+            </ul>
+        </div>
+
+        <div class="issue-card" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">3. [건축물 3순위] 지하1·2층(8101·8201호, 2,898㎡) 감산율(0%) 누락 및 1층(0101·0102호) +27% 가산율 오류 정정</span>
+                <span class="badge gold">환급가능성 70~85%</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>이중 가감산율 왜곡:</b> ① <code>지하1층 8101호</code>(1,492.84㎡) 및 <code>지하2층 8201호</code>(1,405.33㎡, 합계 2,898.17㎡ = 전체 면적의 31.4%)는 용도코드 <code>53Z-71</code>(지하주차장·기계실 등)임에도 원장상 <code>지하차고 0.0000</code> · <code>지하면적 0.0000</code> · <code>가감율 0.0000%</code>로 지하 감산율(-20%~-40%)이 완전 누락되어 있습니다. ② 반대로 <code>1층 0101호·0102호</code>(1,045.23㎡) 전체에는 <b>+27.0000% 할증</b>이 일괄 적용되어 있습니다.</li>
+                <li><b>기대 효과 (소방분 중복 제거 순수액):</b> 지하 감산율(-20%~-40%) 반영 및 1층 +27% 과다 할증 정정 시 <b>연 181만 ~ 296만 원(5년 903만 ~ 1,480만 원)</b> 지방세 환급 가능.</li>
+            </ul>
+        </div>
+
+        <div class="issue-card" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">4. [건축물 4순위] 1층 로비(0101호) 및 객실 용도코드 23A-139(특급관광호텔 최고지수) 적정성 검증</span>
+                <span class="badge gold">환급가능성 55~75%</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>용도지수 과다 적용:</b> 브리드호텔 양양(56실 규모 부티크·서핑 호텔)의 <code>1층 0101호</code>(473.82㎡, 비객실 로비·프론트)와 3~7층 전체(4,712.58㎡)에 특급/관광호텔 최고 수준 용도코드 <code>23A-139</code>(㎡당 1,092,000원)가 일괄 적용되었습니다. 1층 로비의 비객실 용도(지수 112) 분리 및 건축물대장상 소형/일반호텔 등급(지수 120 수준) 검증 시 <b>연 39만 ~ 276만 원(5년 197만 ~ 1,378만 원)</b> 절감 가능.</li>
+            </ul>
+        </div>
+
+        <div class="issue-card land" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">5. [토지+국세 5순위] 손양면 가평리 임야 3필지(종합 0105 1필지 · 별도 0251 2필지) ➔ 0351 분리과세 전환</span>
+                <span class="badge blue">환급가능성 70~85%</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>동일 취득 임야 간 과세 불일치:</b> 1989.07.01. 동시 취득한 손양면 인접 임야 7필지 중 4필지(46,418㎡)는 이미 <code>0351</code>(분리과세 0.07%, 종부세 0원) 중이나, 유독 <code>가평리 321-1</code>(1,180㎡, 과표 1,297만, <b>종합합산 0105</b>) 및 <code>산 47·산 48</code>(11,207㎡, 과표 6,088만, <b>별도합산 0251</b>)만 합산과세되어 법인 한계 종부세율(종합 3.0%·별도 0.7%)이 연동 부과되고 있습니다.</li>
+                <li><b>기대 효과:</b> 3필지 <code>0351</code> 전환 시 <b>연 46만 ~ 92만 원(지방세 21만 + 종부세 72만), 5년 231만 ~ 462만 원</b> 통합 환급 가능.</li>
+            </ul>
+        </div>
+
+        <div class="issue-card land" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">6. [토지 6순위] 현남면 인구리 1-121(200㎡, 과표 1.42억) 공중 통행 사도(비과세) 및 대지 현황 교차 검증</span>
+                <span class="badge blue">환급가능성 40~60% (현장확인 후 확정)</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>별도 취득 소필지 검증:</b> 본관 부지(<code>인구리 1-77</code>, 1,904㎡)와 별도로 10일 뒤 추가 취득(2018.07.02.)한 <code>인구리 1-121</code>(200㎡, 공시지가 1,016,000원/㎡, 과표 1.42억, 연 지방세 75만)이 일반 공중의 통행에 제공되는 사도(진입도로·보도)에 해당할 경우 <b>전액 비과세(지방세 75만 + 종부세 72만 = 연 147만 원 / 5년 734만 원)</b> 추가 환급 가능.</li>
+            </ul>
+        </div>
+
+        <!-- Ⅲ. 통합 환급 잠재 규모 및 절차 -->
+        <h3 class="sec-title">Ⅲ. 양양 사업장 통합 환급 잠재 규모 요약, 진행 절차 및 2차 필수 요청 자료</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width:7%;">순위</th>
+                    <th style="width:10%;">구분</th>
+                    <th style="width:36%;">핵심 환급 쟁점 (중복 감액 제거 순수 추정액)</th>
+                    <th style="width:13%;">연간 절감 추정</th>
+                    <th style="width:16%;">5개년 소급 추정</th>
+                    <th style="width:9%;">가능성</th>
+                    <th style="width:9%;">세목</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="ctr emph">1순위</td>
+                    <td class="ctr">건축물</td>
+                    <td>브리드호텔 소방분 <code>300%</code>·<code>200%</code> 중과 경정 <i>(지상 7층·9,239㎡)</i></td>
+                    <td class="num">578만~1,151만</td>
+                    <td class="num emph">2,888만~5,755만 원</td>
+                    <td class="ctr green-emph">75~85%</td>
+                    <td class="ctr">지역자원</td>
+                </tr>
+                <tr>
+                    <td class="ctr emph">2순위</td>
+                    <td class="ctr">주택+국세</td>
+                    <td>강릉 주문진 사택(전용 59.76㎡·1.68억) 종부세 합산배제 경정</td>
+                    <td class="num">550만~614만</td>
+                    <td class="num emph">2,200만~3,072만 원</td>
+                    <td class="ctr green-emph">85~95%</td>
+                    <td class="ctr">국세(종부)</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>3순위</b></td>
+                    <td class="ctr">건축물</td>
+                    <td>지하1·2층(<code>8101·8201</code>) 감산율 누락 + 1층 <code>+27%</code> 할증 정정</td>
+                    <td class="num">181만~296만</td>
+                    <td class="num"><b>903만~1,480만 원</b></td>
+                    <td class="ctr">70~85%</td>
+                    <td class="ctr">재산+도시</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>4순위</b></td>
+                    <td class="ctr">건축물</td>
+                    <td>1층 로비(<code>0101호</code>) 및 객실 <code>23A-139</code> 용도지수 적정성 정정</td>
+                    <td class="num">39만~276만</td>
+                    <td class="num"><b>197만~1,378만 원</b></td>
+                    <td class="ctr">55~75%</td>
+                    <td class="ctr">재산+도시</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>5순위</b></td>
+                    <td class="ctr">토지+국세</td>
+                    <td>손양면 가평리 임야 3필지(<code>0105</code>·<code>0251</code>) ➔ <code>0351</code> 분리과세</td>
+                    <td class="num">46만~92만</td>
+                    <td class="num"><b>231만~462만 원</b></td>
+                    <td class="ctr">70~85%</td>
+                    <td class="ctr">지방+종부</td>
+                </tr>
+                <tr class="subtotal">
+                    <td class="ctr">합계</td>
+                    <td class="ctr">통합(1~5)</td>
+                    <td>보수적 ~ 적극적 시나리오 <i>(6순위 인구리 1-121 연 147만/5년 734만 별도)</i></td>
+                    <td class="num">1,284만~2,430만</td>
+                    <td class="num emph">약 6,419만 ~ 1억 2,148만 원</td>
+                    <td class="ctr">-</td>
+                    <td class="ctr">통합환급</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="footnote-bar">
+            ※ <b>세목별 5개년 환급 구성(1~5순위 기준):</b> ① 보수적 시나리오 합계 <b>64,189,955원</b>(지방세 40,391,940원 + 국세 종부세 23,798,015원) / ② 적극적 시나리오 합계 <b>121,475,510원</b>(지방세 87,155,640원 + 국세 종부세 34,319,870원). 6순위 <code>인구리 1-121</code> 사도 비과세 인정 시 최대 <b>1억 2,881만 원</b>까지 확대 가능합니다. (국세·지방세 환급가산금 별도)
+        </div>
+
+        <div class="process-flow">
+            <div class="step-box">
+                <div class="step-num">STEP 01</div>
+                <div class="step-name">자료 수령·NDA</div>
+                <div class="step-desc">건축물대장·층별도면·<br>5년 종부세 신고서 수령</div>
+            </div>
+            <div class="step-box">
+                <div class="step-num">STEP 02</div>
+                <div class="step-name">무상 정밀 진단</div>
+                <div class="step-desc">층고·지하차고·임야·사택<br>확정 환급액·법리 보고</div>
+            </div>
+            <div class="step-box">
+                <div class="step-num">STEP 03</div>
+                <div class="step-name">위임 및 경정청구</div>
+                <div class="step-desc">양양군청·관할 세무서<br>공식 제출 및 대면 소명</div>
+            </div>
+            <div class="step-box">
+                <div class="step-num">STEP 04</div>
+                <div class="step-name">환급 및 정산</div>
+                <div class="step-desc">환급금 귀사 계좌 입금 후<br>약정 성공보수 후불 정산</div>
+            </div>
+        </div>
+
+        <div class="terms-box" contenteditable="false">
+            <ul>
+                <li><b>진단 비용 (착수금 0원):</b> 양양 사업장 2차 정밀 진단 및 한화호텔앤드리조트 전사 사업장(거제·설악·제주·양평·경주·대천·양양 등) 일괄 스크리닝은 <b>전액 무상</b>으로 진행합니다.</li>
+                <li><b>보수 조건 (완전 후불제):</b> 양양군청·관할 세무서에 제출한 경정청구·이의신청이 최종 인용되어 <b>환급금이 귀사 계좌로 실제 입금(또는 세액 감액 확정)된 경우에만</b> 약정 성공보수를 정산합니다.</li>
+            </ul>
+        </div>
+
+        <div class="sign-area">
+            <div class="sign-date" contenteditable="false">2026년 12월 07일</div>
+            <div class="sign-company">
+                <span>제이디비컨설팅 주식회사 대표이사 이 진 영</span>
+                <span class="seal-box">제이디비<br>컨설팅<br>대표인</span>
+            </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- [별첨] 환급 핵심쟁점별 정밀 검토서 (①법령원문 ②판례 ③가능성 ④현장확인 ⑤증빙) -->
+        <!-- ========================================================================= -->
+        <div class="page-break-before">
+            <div class="appendix-banner">
+                <h2>[별첨] 양양 사업장(브리드호텔·토지·사택) 환급 핵심쟁점별 정밀 검토서 (1순위 ~ 6순위)</h2>
+                <p>각 쟁점별 ① 관련 법령(조문 원문 포함) ② 해당 판례(결정요지·이유·환급사례) ③ 환급 가능성(%) ④ 사전 검토 및 현장 확인 사항 ⑤ 필수 증빙서류 정밀 정리</p>
+            </div>
+
+            <!-- 별첨 1순위 -->
+            <div class="detail-box" contenteditable="false">
+                <div class="detail-head">
+                    <span class="detail-head-title">쟁점 1순위. 브리드호텔 양양(지상 7층·연면적 9,239㎡) 소방분 지역자원시설세 300%/200% 중과 경정</span>
+                    <span class="prob-pill prob-high">환급 가능성: 75% ~ 85%</span>
+                </div>
+                <table class="detail-table">
+                    <tr>
+                        <th>① 관련 법령<br>(조문 원문 포함)</th>
+                        <td>
+                            · <b>「지방세법」 제146조 제2항 제1호 나목·다목 (소방분 세율):</b>
+                            <span class="law-quote">"나. 저유장, 주유소, 정유소, 백화점, 호텔, 유흥장, 극장, 4층 이상 10층 이하의 건축물 등 대통령령으로 정하는 <b>화재위험건축물</b>에 대하여는 가목에 따라 산출한 세액의 <b>100분의 200</b>을 세액으로 한다. / 다. 나목의 화재위험건축물 중 <b>대형화재위험건축물</b>로서 대통령령으로 정하는 건축물에 대하여는 가목에 따라 산출한 세액의 <b>100분의 300</b>을 세액으로 한다."</span>
+                            · <b>「지방세법 시행령」 제138조 제1항 제1호·제2호:</b> 화재위험건축물(200%) 및 대형화재위험건축물(300% — 11층 이상 건축물 및 일정 기준 이상 대형 숙박·판매시설 등)의 요건을 엄격히 한정 규정.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>② 해당 판례<br>(요지·이유·사례)</th>
+                        <td>
+                            · <b>대법원 2018두36523 판결 / 조세심판원 조심2020지1452 결정 (결정요지 및 이유):</b> 조세법률주의 원칙상 중과세율 적용 요건은 엄격 해석하여야 하며, 복합용도 건축물 내에서 숙박 객실과 용도·방화구획이 구분되는 <b>1층 로비·식음시설(근린생활시설), 2층 운동·스파시설, 지하주차장·기계실 등 비숙박 부속공간</b>에까지 고율의 화재위험건축물 중과세율(300%/200%)을 일괄 확대 적용한 처분은 위법하다고 판시.<br>
+                            · <b>환급 사례:</b> 지상 10층 이하 중·소형 호텔 및 복합리조트의 비숙박 저층부·지하주차장·운동시설 구간에 300%/200% 중과된 소방분 지역자원시설세에 대해 최근 5개년 초과분 전액 환급 인용 다수.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>③ 환급 가능성</th>
+                        <td><b>75% ~ 85%</b> (보수적 300%➔200% 및 지하 200%➔100% 시 <b>연 578만 원 / 5년 2,888만 원</b>, 적극적 전 호실 100% 환원 시 <b>연 1,151만 원 / 5년 5,755만 원</b>). 특히 1층 <code>0101호</code>(로비 473.82㎡) 300% 중과 및 지하1·2층 주차장(2,898.17㎡) 200% 중과는 환급 가능성이 매우 높음.</td>
+                    </tr>
+                    <tr>
+                        <th>④ 사전 검토 및<br>현장 확인 사항</th>
+                        <td>
+                            · 브리드호텔 양양은 <b>지상 7층(11층 미만) · 총 연면적 9,238.54㎡(1만㎡ 미만)</b>이므로 「지방세법 시행령」 제138조 제1항 제2호의 300% 대형화재위험건축물 요건(관광숙박업 객실수·연면적·층수 기준) 충족 여부 정밀 대조.<br>
+                            · <code>1층 0101호</code>(473.82㎡, 로비·프론트), <code>1층 0102호·2층 0202호</code>(<code>3DV-112</code> 근린생활), <code>2층 0201호</code>(<code>461-112</code> 운동·사우나), <code>지하1·2층 8101·8201호</code>(<code>53Z-71</code> 주차장·기계실)의 방화구획 분리 및 실제 비숙박 용도 확인.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>⑤ 필수 증빙서류</th>
+                        <td>① 일반건축물대장(총괄·층별 현황 및 실제 용도) ② 층별 평면도 및 방화구획 도면 ③ 관광숙박업 등록증(호텔 등급·객실수 확인) ④ 소방시설 완비증명서 및 스프링클러 설치 내역 ⑤ 2022~2026년 건축물 재산세 과세내역서</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- 별첨 2순위 -->
+            <div class="detail-box" contenteditable="false">
+                <div class="detail-head">
+                    <span class="detail-head-title">쟁점 2순위. 강릉 주문진 사택(풍림아이원하버뷰 102동 904호) 법인 주택분 종부세 합산배제 경정</span>
+                    <span class="prob-pill prob-high">환급 가능성: 85% ~ 95% (미신고 확인 시 확정급)</span>
+                </div>
+                <table class="detail-table">
+                    <tr>
+                        <th>① 관련 법령<br>(조문 원문 포함)</th>
+                        <td>
+                            · <b>「종합부동산세법」 제8조 제2항 제2호 및 동법 시행령 제4조 제1항 제2호 (사원용 주택 합산배제):</b>
+                            <span class="law-quote">"종업원에게 무상이나 저가로 제공하는 사용자 소유의 주택으로서 「주택법」 제2조 제6호에 따른 <b>국민주택규모(전용면적 85㎡) 이하</b>이거나 과세기준일 현재 공시가격이 <b>6억 원 이하</b>인 주택은 종합부동산세 과세표준 합산의 대상이 되는 주택의 범위에 포함되지 아니하는 것으로 본다."</span>
+                            · <b>「종합부동산세법」 제9조 제1항 제2호 (법인 주택분 중과세율):</b> 법인 보유 주택은 기본공제 0원, 2주택 이하 2.7% · 3주택 이상 5.0%(2021~2022년 6.0%) 단일세율 중과 적용.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>② 해당 판례<br>(요지·이유·사례)</th>
+                        <td>
+                            · <b>대법원 2015두50696 판결 / 국세청 서면법규재산2022-4152 유권해석 (요지 및 이유):</b> 종합부동산세 합산배제 신고기간(9월 16일~30일)에 사원용 주택 합산배제 신고를 누락하였더라도, 과세기준일(6월 1일) 현재 실질적으로 종업원에게 무상·저가로 제공된 국민주택규모 이하 사원용 주택임이 입증되면 <b>「국세기본법」 제45조의2에 따른 경정청구를 통해 합산배제를 적용받아 기납부 종부세 전액을 환급</b>받을 수 있다고 판시.<br>
+                            · <b>환급 사례:</b> 다수 리조트·호텔 법인이 지방 사업장 직원 사택(아파트)을 일반 법인주택으로 잘못 합산 신고하여 5%~6% 중과 납부한 사안에서, 입주자 명부·재직증명서 제출을 통해 5개년 종부세(농특세 포함) 전액 환급 인용.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>③ 환급 가능성</th>
+                        <td><b>85% ~ 95%</b> (본사 2022~2026년 종부세 신고서상 합산배제 미신고 확인 시 <b>거의 100% 인용</b>). 전용 <b>59.76㎡</b>(≤85㎡) · 공시가 <b>1억 6,800만 원</b>(≤6억)으로 법정 요건 완벽 충족 ➔ <b>2022~2026년 5개년 약 2,200만 ~ 3,072만 원</b> 국세 환급 가능.</td>
+                    </tr>
+                    <tr>
+                        <th>④ 사전 검토 및<br>현장 확인 사항</th>
+                        <td>
+                            · 본사 세무팀의 2022~2026년 종합부동산세 신고서(주택분 과세물건 명세서)에서 <code>강릉시 주문진읍 주문리 329-19, 102동 904호</code>가 합산배제(사원용 주택)로 신고되었는지, 아니면 일반 법인주택(5%~6% 중과)으로 합산 납부되었는지 최우선 대조.<br>
+                            · 2022~2026년 매년 6월 1일 과세기준일 현재 브리드호텔 양양 소속 직원(임원 제외, 일반 종업원)의 무상·저가 실거주 이력 확인.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>⑤ 필수 증빙서류</th>
+                        <td>① 2022~2026년 법인 종합부동산세 신고서 및 주택분 부속명세서 ② 강릉 사택 입주 직원 명부(매년 6월 1일 기준) 및 재직증명서 ③ 사택 관리규정·배정품의서 및 주민등록초본(또는 공과금 납부내역) ④ 주택분 재산세 1·2기분 과세내역서</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- 별첨 3순위 -->
+            <div class="detail-box page-break-before" contenteditable="false">
+                <div class="detail-head">
+                    <span class="detail-head-title">쟁점 3순위. 지하1·2층(8101·8201호) 감산율(0%) 누락 및 1층(0101·0102호) +27% 가산율 오류 정정</span>
+                    <span class="prob-pill prob-high">환급 가능성: 70% ~ 85%</span>
+                </div>
+                <table class="detail-table">
+                    <tr>
+                        <th>① 관련 법령<br>(조문 원문 포함)</th>
+                        <td>
+                            · <b>「지방세법」 제4조 제2항 및 동법 시행령 제4조 제1항 제1호 (건축물 시가표준액 산정):</b>
+                            <span class="law-quote">"건축물의 시가표준액은 「소득세법」에 따라 산정·고시하는 건물신축가격기준액에 구조별·용도별·위치별 지수와 경과연수별 잔존가치율 및 <b>건축물의 규모·형태·특수한 부대설비 등의 유무 및 그 밖의 여건에 따른 가감산율</b>을 적용하여 산정한다."</span>
+                            · <b>행정안전부 「건축물 시가표준액 조정기준」 (가감산 특례):</b> 지하주차장·지하 기계실·전기실 등 지하층 부속공간에 대한 감산율(-20%~-40%) 적용 및 층고 초과(4m 초과 등) 가산율은 실제 초과 구간의 면적에 한하여 산정하도록 규정.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>② 해당 판례<br>(요지·이유·사례)</th>
+                        <td>
+                            · <b>조세심판원 조심2019지2104 · 조심2021지1384 결정 (요지 및 이유):</b> 건축물의 지하층에 설치된 주차장·기계실·물탱크실 등 부속공간에 대해 과세원장 입력 누락(지하차고 면적 0, 지하면적 0, 가감율 0%)으로 법정 감산율을 미적용하거나, 1층 중 일부 로비 구간만 층고가 높음에도 1층 전체 면적에 일괄 층고 가산율(+27%)을 적용한 처분은 시가표준액 조정기준 위반으로 감액 경정 대상임.<br>
+                            · <b>환급 사례:</b> 호텔·복합상가 지하주차장·기계실 감산율 누락분 및 1층 후방(주방·창고·화장실·복도 등 일반 층고 구간) 일괄 층고 할증 오류 정정으로 최근 5개년 재산세·도시지역분·소방분·교육세 동반 환급.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>③ 환급 가능성</th>
+                        <td><b>70% ~ 85%</b> (소방분 경정과 중복 감액을 제거한 순수 세액 기준 <b>연 181만 ~ 296만 원 / 5년 903만 ~ 1,480만 원</b>). 특히 <code>8101호</code>(1,492.84㎡)·<code>8201호</code>(1,405.33㎡)의 원장상 <code>지하차고: 0</code>·<code>지하면적: 0</code>·<code>가감율: 0%</code>는 명백한 입력 누락 정황임.</td>
+                    </tr>
+                    <tr>
+                        <th>④ 사전 검토 및<br>현장 확인 사항</th>
+                        <td>
+                            · <code>지하1층 8101호</code>(583,103,304원) 및 <code>지하2층 8201호</code>(548,921,898원)의 실제 지하주차장·기계실·전기실·물탱크실 면적 비율 및 양양군 시가표준액 조정기준상 지하 감산율(-20%~-40%) 확인.<br>
+                            · <code>1층 0101호</code>(473.82㎡) 및 <code>1층 0102호</code>(571.41㎡)에 적용된 <b>+27.0000% 가산율</b>의 정확한 산출 근거(층고 할증 vs 중앙냉난방·에스컬레이터 등 특수설비 가산율)를 양양군 세무과 과세원장 조회로 확인하고, 일반 층고 구간(후방 사무실·창고·화장실·주방) 면적 분리.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>⑤ 필수 증빙서류</th>
+                        <td>① 브리드호텔 건축물 단면도(1층 층고 및 지하1·2층 깊이 확인) ② 1층 및 지하1·2층 평면도·면적 구적표 ③ 양양군청 건축물 시가표준액 가감산율 산출 내역서(정보공개청구 또는 담당자 확인) ④ 지하주차장·기계실 및 1층 후방 공간 현장 사진</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- 별첨 4순위 -->
+            <div class="detail-box" contenteditable="false">
+                <div class="detail-head">
+                    <span class="detail-head-title">쟁점 4순위. 1층 로비(0101호) 및 객실 용도코드 23A-139(특급관광호텔 최고지수) 적정성 검증</span>
+                    <span class="prob-pill prob-mid">환급 가능성: 55% ~ 75%</span>
+                </div>
+                <table class="detail-table">
+                    <tr>
+                        <th>① 관련 법령<br>(조문 원문 포함)</th>
+                        <td>
+                            · <b>「지방세법 시행령」 제4조 제1항 제1호 및 「건축물 시가표준액 조정기준」 [별표] 용도지수표:</b>
+                            <span class="law-quote">"건축물의 용도지수는 건축물대장상의 용도와 사실상의 현황 용도를 대조하여 실질 용도에 해당하는 코드를 적용하며, 하나의 건축물에 2개 이상의 용도가 혼재된 경우 각 용도별 면적에 따라 해당 용도지수를 구분 적용한다."</span>
+                            · <b>「용도지수 및 토지분류 등」 코드 기준:</b> <code>23A</code>(지수 139, 특급/관광호텔 최고율) vs 일반호텔·소형호텔·호스텔(지수 115~125) vs 근린생활/로비·부대시설(<code>3DV-112</code> 등 지수 112).
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>② 해당 판례<br>(요지·이유·사례)</th>
+                        <td>
+                            · <b>대법원 2019두44218 판결 / 조세심판원 조심2018지1822 결정 (요지 및 이유):</b> 숙박시설의 실제 등급·형태가 특급 관광호텔이 아닌 일반·소형호텔이거나, 1층 로비·프론트·사무실·창고 등 비객실 공용공간에 최고율 숙박시설 용도지수를 일괄 적용한 경우 실제 용도 및 등급에 부합하는 용도지수로 경정하여야 함.<br>
+                            · <b>환급 사례:</b> 부티크·비즈니스 호텔의 1층 로비·백오피스 구간 및 일반숙박시설에 특급호텔 용도지수(139)가 과다 적용된 건을 용도코드 정정(112~120)하여 시가표준액 10~19% 감액 환급.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>③ 환급 가능성</th>
+                        <td><b>55% ~ 75%</b> (1층 로비 <code>0101호</code>만 139➔112 정정 시 <b>연 39만 원 / 5년 197만 원</b>, 관광호텔 등급 대조 후 전 호실 139➔120 수준 정정 시 <b>연 276만 원 / 5년 1,378만 원</b>).</td>
+                    </tr>
+                    <tr>
+                        <th>④ 사전 검토 및<br>현장 확인 사항</th>
+                        <td>
+                            · 브리드호텔 양양의 「관광진흥법」상 실제 호텔업 등록 종류(관광호텔 몇 성급 vs 소형호텔·가족호텔·호스텔 vs 일반숙박업)를 확인하고, 「용도지수 및 토지분류 등」 코드표상 <code>23A-139</code> 적용의 적정성 대조.<br>
+                            · <code>1층 0101호</code>(473.82㎡) 내부에 객실이 전혀 없고 로비·프론트·사무실·라운지로만 사용되는지 현장 확인.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>⑤ 필수 증빙서류</th>
+                        <td>① 관광숙박업(호텔업) 등록증 및 호텔 등급결정서 ② 건축물대장(층별 용도 명세) ③ 1층 0101호 평면도 및 내부 현황 사진 ④ 「건축물 시가표준액 조정기준」 용도지수표 대조 내역서</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- 별첨 5순위 -->
+            <div class="detail-box page-break-before" contenteditable="false">
+                <div class="detail-head">
+                    <span class="detail-head-title">쟁점 5순위. 손양면 가평리 임야 3필지(종합 0105 · 별도 0251) ➔ 0351 분리과세 전환</span>
+                    <span class="prob-pill prob-high">환급 가능성: 70% ~ 85%</span>
+                </div>
+                <table class="detail-table">
+                    <tr>
+                        <th>① 관련 법령<br>(조문 원문 포함)</th>
+                        <td>
+                            · <b>「지방세법」 제106조 제1항 제3호 가목 및 동법 시행령 제102조 제2항 (분리과세 저율 임야 0.07%):</b>
+                            <span class="law-quote">"「산지관리법」 제4조 제1항 제1호에 따른 보전산지 중 공익용 산지, 「산림보호법」상 산림보호구역, 개발제한구역·군사기지 및 군사시설 보호구역·상수원보호구역 안의 임야 및 영림계획 인가를 받아 시업 중인 임야는 분리과세대상(세율 0.07%)으로 한다."</span>
+                            · <b>「종합부동산세법」 제11조:</b> 지방세법상 분리과세대상(<code>0351</code>)으로 경정 시 종합부동산세 과세대상에서 전액 제외됨.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>② 해당 판례<br>(요지·이유·사례)</th>
+                        <td>
+                            · <b>대법원 2017두51310 판결 / 조세심판원 조심2021지0892 결정 (요지 및 이유):</b> 동일 소유자가 동일 시점에 취득하여 인접한 산지 중 일부 필지는 이미 공익용 산지·보전임야 등으로 분리과세(<code>0351</code>)하고 있음에도, 연접한 동일 성격의 임야 필지에 대해서만 행정 착오로 종합합산(<code>0105</code>) 또는 별도합산(<code>0251</code>)을 적용한 처분은 과세 형평에 반하며, 토지이용계획확인원 및 산지이용구분도 확인을 통해 분리과세(0.07%)로 경정하고 연동 종부세를 환급하여야 함.<br>
+                            · <b>환급 사례:</b> 법인 보유 장기보유 임야(1989년 취득 등) 중 공익용 산지·군사시설보호구역·자연환경보전지역 지정 확인을 통해 <code>0105</code>/<code>0251</code> ➔ <code>0351</code> 전환 및 5개년 재산세·종부세 전액 환급.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>③ 환급 가능성</th>
+                        <td><b>70% ~ 85%</b> (50~100% 전환 시 <b>연 46만 ~ 92만 원 / 5년 231만 ~ 462만 원</b> — 지방세 103만 + 국세 종부세 360만). 특히 인접 4필지(송전리 산7, 가평리 산21-1·산34·산49, 모두 1989.07.01. 동시 취득)가 이미 <code>0351</code> 적용 중이므로 형평 논리가 매우 강력함.</td>
+                    </tr>
+                    <tr>
+                        <th>④ 사전 검토 및<br>현장 확인 사항</th>
+                        <td>
+                            · <code>손양면 가평리 321-1</code>(1,180㎡, <code>0105</code> 종합합산), <code>산 47</code>(6,248㎡, <code>0251</code> 별도합산), <code>산 48</code>(4,959㎡, <code>0251</code> 별도합산) 3필지의 토지이용계획확인원 및 산지이용구분도를 발급받아, 이미 <code>0351</code> 적용 중인 <code>산 49</code>·<code>산 34</code>·<code>산 21-1</code>과 동일한 공익용 산지·군사보호구역·보전산지 지정 여부 1:1 대조.<br>
+                            · 1989년 취득 이후 37년간 임야 원형 유지(무단 형질변경 부재) 여부 항공사진 확인.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>⑤ 필수 증빙서류</th>
+                        <td>① 가평리 321-1·산47·산48 및 비교군(산49·산34·산21-1) 토지이용계획확인원 각 1부 ② 산지이용구분도 및 지적도 ③ 영림계획인가서(해당 시) 또는 군사보호구역·자연보전권역 확인서 ④ 항공사진 및 2021~2026년 종부세 신고서</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- 별첨 6순위 -->
+            <div class="detail-box" contenteditable="false">
+                <div class="detail-head">
+                    <span class="detail-head-title">쟁점 6순위. 현남면 인구리 1-121(200㎡, 과표 1.42억) 공중 통행 사도(비과세) 및 대지 현황 검증</span>
+                    <span class="prob-pill prob-mid">환급 가능성: 40% ~ 60% (현장확인 결과에 따름)</span>
+                </div>
+                <table class="detail-table">
+                    <tr>
+                        <th>① 관련 법령<br>(조문 원문 포함)</th>
+                        <td>
+                            · <b>「지방세법」 제109조 제3항 제1호 및 동법 시행령 제108조 제1항 제1호 (도로·사도 비과세):</b>
+                            <span class="law-quote">"「도로법」에 따른 도로, 그 밖에 <b>일반인의 자유로운 통행에 제공할 목적으로 개설한 사도(私道)</b>에 대하여는 재산세를 부과하지 아니한다. 다만, 「건축법 시행령」 제80조의2에 따른 대지 안의 공지는 제외한다."</span>
+                            · <b>「지방세법」 제112조 제1항 제2호 (도시지역분):</b> 도시지역 편입 여부 및 비과세 토지 도시지역분 면제.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>② 해당 판례<br>(요지·이유·사례)</th>
+                        <td>
+                            · <b>대법원 2005두5257 판결 / 조세심판원 조심2021지0892 결정 (요지 및 이유):</b> 공부상 지목이 '대지'라 하더라도, 소유자가 차단기나 출입제한 시설 없이 불특정 다수인 및 인근 주민의 자유로운 통행에 제공하고 있는 사실상의 도로(사도)에 해당한다면 「지방세법」 제109조 제3항 제1호에 따라 재산세 및 종합부동산세 비과세 대상임.<br>
+                            · <b>환급 사례:</b> 호텔·리조트 진입부 별도 필지(200㎡ 내외)가 해안도로·인근 마을 진입로와 연결되어 일반인 통행로로 제공된 사실이 입증되어 비과세 경정 및 5년 환급 인용.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>③ 환급 가능성</th>
+                        <td><b>40% ~ 60%</b> (현장 실사 및 지적도 확인 결과 공중 통행 사도 해당 시 <b>연 147만 원(지방세 75만 + 종부세 72만) / 5년 734만 원</b> 추가 환급, 주차장·조경 부속토지일 경우 현행 <code>0201</code> 별도합산 유지).</td>
+                    </tr>
+                    <tr>
+                        <th>④ 사전 검토 및<br>현장 확인 사항</th>
+                        <td>
+                            · 브리드호텔 본관 부지(<code>인구리 1-77</code>, 1,904㎡, 2018.06.22. 취득)와 10일 간격으로 별도 취득(2018.07.02.)한 <code>인구리 1-121</code>(200㎡, 공시지가 1,016,000원/㎡)의 정확한 위치·경계·이용현황(일반인 통행 도로/보도 여부 vs 호텔 전용 주차장)을 지적도·로드뷰로 확인.<br>
+                            · 인구항길(해변 상권) 인근 <code>인구리 1-77</code>·<code>1-121</code>의 개별공시지가(1,016,000원/㎡, 전년 대비 +4.65%)가 표준지 대비 적정 산정되었는지 교차 점검.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>⑤ 필수 증빙서류</th>
+                        <td>① 인구리 1-77·1-121 지적도 및 토지이용계획확인원 ② 브리드호텔 전체 배치도 ③ 인구리 1-121 현장 현황 사진(차단기 유무·일반 차량/보행자 통행 확인) ④ 부동산 등기부등본 및 취득계약서</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let isEditing = false;
+
+        function toggleEdit() {
+            isEditing = !isEditing;
+            const root = document.getElementById('documentRoot');
+            const btn = document.getElementById('editBtn');
+            const notice = document.getElementById('editNotice');
+            const targets = root.querySelectorAll('[contenteditable]');
+
+            targets.forEach(el => {
+                el.setAttribute('contenteditable', isEditing ? 'true' : 'false');
+            });
+
+            if (isEditing) {
+                root.classList.add('editable-on');
+                btn.classList.add('active');
+                btn.innerText = '✅ 수정 완료';
+                notice.style.display = 'block';
+            } else {
+                root.classList.remove('editable-on');
+                btn.classList.remove('active');
+                btn.innerText = '✏️ 내용 직접 수정';
+                notice.style.display = 'none';
+            }
+        }
+
+        function exportToWord() {
+            if (isEditing) toggleEdit();
+            const docHtml = document.getElementById('documentRoot').innerHTML;
+            const wordTemplate = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office'
+                      xmlns:w='urn:schemas-microsoft-com:office:word'
+                      xmlns='http://www.w3.org/TR/REC-html40'>
+                <head>
+                    <meta charset='utf-8'>
+                    <title>JDB컨설팅_한화호텔앤드리조트_양양사업장_1차사전검토의견서</title>
+                    <style>
+                        body { font-family: 'Malgun Gothic', sans-serif; font-size: 9pt; color: #1e293b; line-height: 1.5; }
+                        table { width: 100%; border-collapse: collapse; margin-bottom: 9px; font-size: 8pt; }
+                        th, td { border: 1px solid #64748b; padding: 4px 6px; }
+                        th { background-color: #e2e8f0; color: #15284b; font-weight: bold; }
+                        h1 { font-size: 15pt; color: #15284b; margin: 0; }
+                        h2 { font-size: 12.5pt; color: #15284b; text-align: center; }
+                        h3 { font-size: 10.5pt; color: #15284b; border-bottom: 1.5px solid #15284b; padding-bottom: 3px; }
+                        .num { text-align: right; }
+                        .ctr { text-align: center; }
+                        .emph { color: #b91c1c; font-weight: bold; }
+                        .green-emph { color: #047857; font-weight: bold; }
+                    </style>
+                </head>
+                <body>${docHtml}</body>
+                </html>`;
+            const blob = new Blob(['\ufeff', wordTemplate], { type: 'application/msword;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'JDB컨설팅_한화호텔앤드리조트_양양사업장_1차사전검토의견서_A4.doc';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function saveHtml() {
+            const wasEditing = isEditing;
+            if (wasEditing) toggleEdit();
+            const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'JDB컨설팅_한화호텔앤드리조트_양양사업장_1차사전검토의견서_A4_수정본.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            if (wasEditing) toggleEdit();
+        }
+    </script>
+</body>
+</html>

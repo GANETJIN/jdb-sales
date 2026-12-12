@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[고성군수 제출용] 한화호텔앤드리조트(주) 재산세 과세유형 경정청구 및 이의신청서</title>
+<style>
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #E2E8F0;
+    font-family: 'Malgun Gothic', '맑은 고딕', 'Pretendard', 'Noto Sans KR', AppleGothic, sans-serif;
+    color: #1E293B;
+    line-height: 1.5;
+    font-size: 9.2pt;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: #0F172A;
+    color: #FFFFFF;
+    padding: 10px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+  .toolbar-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .toolbar-badge {
+    background-color: #2563EB;
+    color: #FFFFFF;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .toolbar-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    border: none;
+    border-radius: 5px;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-edit {
+    background-color: #334155;
+    color: #F8FAFC;
+    border: 1px solid #475569;
+  }
+  .btn-edit.active {
+    background-color: #D97706;
+    border-color: #F59E0B;
+    color: #FFFFFF;
+  }
+  .btn-print { background-color: #2563EB; color: #FFFFFF; }
+  .btn-print:hover { background-color: #1D4ED8; }
+  .btn-word { background-color: #0D9488; color: #FFFFFF; }
+  .btn-word:hover { background-color: #0F766E; }
+  .btn-save { background-color: #475569; color: #FFFFFF; }
+  .btn-save:hover { background-color: #334155; }
+
+  .edit-notice {
+    display: none;
+    background-color: #FEF3C7;
+    color: #92400E;
+    text-align: center;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    border-bottom: 1px solid #F59E0B;
+  }
+  .edit-notice.show { display: block; }
+
+  .document-wrapper { padding: 24px 0 48px; }
+  .a4-page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto 24px auto;
+    background-color: #FFFFFF;
+    padding: 15mm 15mm 18mm 15mm;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.15);
+    position: relative;
+  }
+  .editable-active .a4-page { outline: 2px dashed #F59E0B; }
+
+  .doc-top-bar {
+    border-top: 3.5px solid #1B365D;
+    border-bottom: 1px solid #1B365D;
+    padding: 7px 0 5px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .org-name { font-size: 10.5pt; font-weight: 800; color: #1B365D; letter-spacing: 0.3px; }
+  .doc-class { font-size: 8.3pt; color: #475569; font-weight: 600; }
+
+  .header-center { text-align: center; margin-bottom: 14px; }
+  .doc-main-title {
+    font-size: 15.5pt;
+    font-weight: 800;
+    color: #0F172A;
+    margin: 4px 0 5px 0;
+    letter-spacing: -0.4px;
+    line-height: 1.28;
+  }
+  .doc-subtitle { font-size: 9pt; color: #475569; margin: 0; font-weight: 600; }
+
+  .annex-header {
+    background-color: #1B365D;
+    color: #FFFFFF;
+    padding: 9px 14px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .annex-tag {
+    background-color: #F59E0B;
+    color: #0F172A;
+    font-weight: 800;
+    font-size: 8.5pt;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-right: 8px;
+  }
+  .annex-title-text { font-size: 11.2pt; font-weight: 800; letter-spacing: -0.2px; }
+  .annex-priority {
+    font-size: 8.3pt;
+    font-weight: 700;
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+
+  .meta-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12px;
+    font-size: 8.5pt;
+    border-top: 2px solid #1B365D;
+    border-bottom: 1.5px solid #1B365D;
+  }
+  .meta-table th, .meta-table td {
+    border: 1px solid #CBD5E1;
+    padding: 5px 8px;
+    vertical-align: middle;
+    line-height: 1.4;
+  }
+  .meta-table th {
+    background-color: #F1F5F9;
+    color: #1B365D;
+    font-weight: 700;
+    width: 17%;
+    text-align: left;
+  }
+  .meta-table td { width: 33%; color: #0F172A; }
+
+  .section-title {
+    font-size: 10.6pt;
+    font-weight: 800;
+    color: #1B365D;
+    border-left: 4px solid #1B365D;
+    padding: 3px 0 3px 9px;
+    margin: 13px 0 7px 0;
+    background: linear-gradient(90deg, #F1F5F9 0%, rgba(241, 245, 249, 0) 100%);
+    page-break-after: avoid;
+  }
+  .subsection-title {
+    font-size: 9.4pt;
+    font-weight: 700;
+    color: #1E293B;
+    margin: 9px 0 4px 0;
+    padding-bottom: 2px;
+    border-bottom: 1px dashed #CBD5E1;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 7px 0; text-align: justify; }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 11px 0;
+    font-size: 8.2pt;
+    page-break-inside: auto;
+  }
+  .data-table thead { display: table-header-group; }
+  .data-table tr { page-break-inside: avoid; }
+  .data-table th, .data-table td {
+    border: 1px solid #CBD5E1;
+    padding: 5px 6px;
+    vertical-align: middle;
+    line-height: 1.38;
+  }
+  .data-table th {
+    background-color: #1B365D;
+    color: #FFFFFF;
+    font-weight: 700;
+    text-align: center;
+  }
+  .data-table tbody tr:nth-child(even) { background-color: #F8FAFC; }
+  .data-table tr.total-row td {
+    background-color: #DBEAFE !important;
+    font-weight: 800;
+    color: #1B365D;
+    border-top: 1.5px solid #1B365D;
+    border-bottom: 1.5px solid #1B365D;
+  }
+
+  .text-center { text-align: center !important; }
+  .text-right { text-align: right !important; }
+  .font-bold { font-weight: 700; }
+
+  .badge {
+    display: inline-block;
+    padding: 1.5px 6px;
+    border-radius: 3px;
+    font-size: 7.5pt;
+    font-weight: 700;
+    text-align: center;
+  }
+  .badge-blue { background-color: #DBEAFE; color: #1D4ED8; border: 1px solid #93C5FD; }
+  .badge-green { background-color: #DCFCE7; color: #15803D; border: 1px solid #86EFAC; }
+  .badge-red { background-color: #FEE2E2; color: #B91C1C; border: 1px solid #FCA5A5; }
+  .badge-amber { background-color: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+
+  .callout-box {
+    background-color: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-left: 4px solid #2563EB;
+    padding: 7px 11px;
+    margin: 6px 0 9px 0;
+    font-size: 8.5pt;
+    page-break-inside: avoid;
+  }
+  .callout-box-warn {
+    background-color: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-left: 4px solid #D97706;
+    padding: 7px 11px;
+    margin: 0 0 10px 0;
+    font-size: 8.4pt;
+    page-break-inside: avoid;
+  }
+  .callout-box-green {
+    background-color: #F0FDF4;
+    border: 1px solid #BBF7D0;
+    border-left: 4px solid #16A34A;
+    padding: 7px 11px;
+    margin: 6px 0 9px 0;
+    font-size: 8.5pt;
+    page-break-inside: avoid;
+  }
+  .callout-title { font-weight: 700; color: #1B365D; margin-bottom: 2px; display: block; }
+
+  ul.styled-list, ol.styled-list { margin: 3px 0 8px 0; padding-left: 17px; }
+  ul.styled-list li, ol.styled-list li { margin-bottom: 4px; line-height: 1.44; }
+
+  .doc-footer-sign {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1.5px solid #1B365D;
+    page-break-inside: avoid;
+  }
+  .sign-date { text-align: center; font-size: 9.5pt; font-weight: 700; margin-bottom: 10px; letter-spacing: 1px; }
+  .sign-grid { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .sign-box {
+    flex: 1;
+    border: 1px solid #CBD5E1;
+    background-color: #F8FAFC;
+    padding: 8px 10px;
+    border-radius: 4px;
+    font-size: 8.4pt;
+    line-height: 1.55;
+  }
+  .seal-box {
+    display: inline-block;
+    border: 1px solid #94A3B8;
+    color: #64748B;
+    font-size: 8pt;
+    padding: 0px 6px;
+    margin-left: 6px;
+    border-radius: 2px;
+  }
+  .recipient-line {
+    font-size: 13pt;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: 3px;
+    text-align: left;
+    margin-top: 8px;
+  }
+  .page-footer {
+    position: absolute;
+    bottom: 9mm;
+    left: 15mm;
+    right: 15mm;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.8pt;
+    color: #64748B;
+    border-top: 1px solid #E2E8F0;
+    padding-top: 4px;
+  }
+  @page { size: A4 portrait; margin: 0; }
+  @media print {
+    body { background-color: #FFFFFF; }
+    .no-print { display: none !important; }
+    .document-wrapper { padding: 0; }
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0;
+      box-shadow: none;
+      outline: none !important;
+      page-break-after: always;
+    }
+    .a4-page:last-child { page-break-after: auto; }
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-title">
+      <span class="toolbar-badge">고성군수 제출용 정식 청구서</span>
+      <span>한화호텔앤드리조트(주) 설악사업본부(고성군) 재산세 경정청구 및 이의신청서</span>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" id="btnEdit" class="btn btn-edit" onclick="toggleEdit()">✏️ 편집 모드: OFF</button>
+      <button type="button" class="btn btn-print" onclick="window.print()">🖨️ 인쇄 / PDF 저장</button>
+      <button type="button" class="btn btn-word" onclick="exportToWord('고성군수_제출용_재산세_경정청구_및_이의신청서')">📄 워드(.doc) 변환</button>
+      <button type="button" class="btn btn-save" onclick="saveHtml('고성군수_제출용_재산세_경정청구_및_이의신청서')">💾 편집본 HTML 저장</button>
+    </div>
+  </div>
+  <div id="editNotice" class="edit-notice no-print">
+    편집 모드가 활성화되었습니다. 수신처(고성군수), 날짜, 대표이사명, 지번별 과세표준 및 환급세액을 클릭하여 직접 수정할 수 있습니다.
+  </div>
+
+  <div id="documentRoot" class="document-wrapper">
+    <!-- 1페이지 -->
+    <div class="a4-page">
+      <div class="doc-top-bar">
+        <div class="org-name">한화호텔앤드리조트(주) · 설악사업본부 (세무대리: 제이디비컨설팅 주식회사)</div>
+        <div class="doc-class">고성군청 세무회계과 재산세 담당 제출서류</div>
+      </div>
+
+      <div class="header-center">
+        <h1 class="doc-main-title">재산세 과세유형 경정청구 및 이의신청서</h1>
+        <p class="doc-subtitle">[고성군 토성면 신평리 93-3·93-4 및 원암리 일대 골프장 원형보전지 임야 분리과세(0.2%) 전환 청구]</p>
+      </div>
+
+      <div class="callout-box-warn no-print">
+        <span class="callout-title">※ 접수 절차 안내 (인쇄 시 자동 숨김 처리됩니다)</span>
+        고지서 수령일로부터 <strong>90일 이내</strong>인 과세분은 「지방세기본법」 제90조에 따른 <strong>「이의신청서」</strong>로, 최근 5개년(2021~2025년) 귀속분은 「지방세기본법」 제50조에 따른 <strong>「경정청구서」</strong>로 고성군청 세무회계과에 일괄 접수하시기 바랍니다.
+      </div>
+
+      <div class="section-title">1. 청구인(납세의무자) 및 대리인(수행기관) 인적사항</div>
+      <table class="meta-table">
+        <tr>
+          <th>청구인(납세의무자)</th>
+          <td><strong>한화호텔앤드리조트 주식회사</strong><br>대표이사: <strong>김 형 조</strong></td>
+          <th>사업자 / 법인번호</th>
+          <td>사업자등록번호: <strong>101-81-30747</strong><br>법인등록번호: 110111-0249709</td>
+        </tr>
+        <tr>
+          <th>청구인 사업장 주소</th>
+          <td>강원특별자치도 고성군 토성면 신평리 일대<br>(설악프라자CC 골프장 및 부속임야)</td>
+          <th>처분청(제출처)</th>
+          <td><strong>고성군수</strong><br>(참조: 세무회계과 재산세 담당)</td>
+        </tr>
+        <tr>
+          <th>대리인(수행기관)</th>
+          <td><strong>제이디비컨설팅 주식회사</strong><br>대표이사: <strong>이 진 영</strong></td>
+          <th>대리인 사업자번호</th>
+          <td><strong>383-86-02625</strong><br>(위임장 별첨)</td>
+        </tr>
+        <tr>
+          <th>대리인 소재지</th>
+          <td colspan="3">경기도 여주시 세종로 255, 102동 902호 (제이디비컨설팅 주식회사 조세환급컨설팅본부)</td>
+        </tr>
+        <tr>
+          <th>문서번호 / 청구일</th>
+          <td>제2026-고성-경정-01호 / 2026. 12. 07.</td>
+          <th>청구 대상 기간</th>
+          <td>2021년 ~ 2026년 귀속분 (정기분 토지 재산세)</td>
+        </tr>
+        <tr>
+          <th>청 구 취 지</th>
+          <td colspan="3">고성군수가 청구인에게 부과한 토성면 신평리(<code>93-3</code>, <code>93-4</code> 등) 및 원암리 일대 골프장 권역 임야·잡종지에 대한 <strong>종합합산과세(01)</strong> 부과 처분을 취소하고, 「지방세법」 제106조 제1항 제3호 및 동법 시행령 제102조 제5항에 따른 골프장 <strong>원형보전지 분리과세대상(03, 단일세율 0.2%)</strong>으로 경정하여 최근 5개년 및 2026년 귀속분 지방세 합계 <strong>114,480,000원</strong>을 환급하며, 과세유형 변경 내역을 <strong>국세청(종합부동산세 과세자료)에 즉시 통보</strong>하여 줄 것을 청구합니다.</td>
+        </tr>
+      </table>
+
+      <div class="section-title">2. 고성군 토성면 소재 필지별 과세표준 및 경정환급세액 산출 명세표</div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width:19%;">소재지 및 지번</th>
+            <th style="width:14%;">지목 / 면적</th>
+            <th style="width:16%;">대상 과세표준</th>
+            <th style="width:17%;">당초 부과 유형</th>
+            <th style="width:16%;">경정 청구 유형</th>
+            <th style="width:18%;">환급세액(연간 / 6개년)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-bold">토성면 신평리<br>93-3번지</td>
+            <td class="text-center">임야(05)<br>8,177.0㎡</td>
+            <td class="text-right">1,270,000,000원</td>
+            <td class="text-center"><span class="badge badge-red">종합합산(01)</span><br>(세율 0.5% 적용)</td>
+            <td class="text-center"><span class="badge badge-blue">분리과세(03)</span><br>(단일세율 0.2%)</td>
+            <td class="text-right">연 4,572,000원<br><strong>계 27,432,000원</strong></td>
+          </tr>
+          <tr>
+            <td class="font-bold">토성면 신평리<br>93-4번지</td>
+            <td class="text-center">임야(05)<br>17,956.0㎡</td>
+            <td class="text-right">2,530,000,000원</td>
+            <td class="text-center"><span class="badge badge-red">종합합산(01)</span><br>(세율 0.5% 적용)</td>
+            <td class="text-center"><span class="badge badge-blue">분리과세(03)</span><br>(단일세율 0.2%)</td>
+            <td class="text-right">연 9,108,000원<br><strong>계 54,648,000원</strong></td>
+          </tr>
+          <tr>
+            <td class="font-bold">토성면 원암리 및<br>신평리 기타 필지</td>
+            <td class="text-center">임야·잡종지<br>(다수 필지 합산)</td>
+            <td class="text-right">1,500,000,000원</td>
+            <td class="text-center"><span class="badge badge-red">종합합산(01)</span><br>(세율 0.5% 적용)</td>
+            <td class="text-center"><span class="badge badge-blue">분리과세(03)</span><br>(단일세율 0.2%)</td>
+            <td class="text-right">연 5,400,000원<br><strong>계 32,400,000원</strong></td>
+          </tr>
+          <tr class="total-row">
+            <td colspan="2" class="text-center">고성군 지방세 환급 청구 합계 (재산세 본세 + 지방교육세 20%)</td>
+            <td class="text-right">5,300,000,000원</td>
+            <td class="text-center">당초 종합합산(01)</td>
+            <td class="text-center">분리과세(03) 전환</td>
+            <td class="text-right">연 19,080,000원<br><strong>총 114,480,000원</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:8pt; color:#475569;">※ 고성군 토성면 일대 쟁점 임야가 종합합산과세에서 분리과세(03)로 경정될 경우 「종합부동산세법」상 과세대상에서 완전히 제외되므로, 관할 세무서를 통해 연동 환급되는 최근 5개년(2021~2025년) 국세(종합부동산세 및 농어촌특별세) 예상 환급액은 별도 <strong>381,600,000원</strong>에 달합니다.</p>
+
+      <div class="section-title">3. 처분의 위법·부당성 및 경정 사유 (지목 분류 기준 최우선 적용)</div>
+      <div class="subsection-title">① 회원제 골프장(설악프라자CC) 내 '원형보전지' 임야의 분리과세(0.2%) 누락 오류</div>
+      <ul class="styled-list">
+        <li><strong>법령상 분리과세 요건 충족:</strong> 「지방세법」 제106조 제1항 제3호 및 동법 시행령 제102조 제5항은 「체육시설의 설치·이용에 관한 법률」에 따른 회원제 골프장용 토지 중 환경영향평가 및 사업계획승인 조건에 따라 의무적으로 원형을 보존하는 <strong>원형보전지(임야)</strong>를 <strong>분리과세대상(03, 단일세율 0.2%)</strong>으로 명확히 규정하고 있습니다.</li>
+        <li><strong>대법원 판례(2017두51310) 및 현황부과 원칙:</strong> 대법원은 골프장 조성사업의 인허가 및 환경영향평가 협의 내용에 따라 개발이 제한되고 자연림 상태로 원형 보존하여야 하는 임야는 공부상 지목이나 필지 분할 여부와 관계없이 원형보전지 분리과세대상에 해당한다고 판시하였습니다. 그럼에도 처분청이 신평리 93-3, 93-4 등 대면적 원형보전지 임야를 나대지·투기성 토지와 동일한 <strong>종합합산(01, 최고 0.5% 누진세율 + 종합부동산세 합산)</strong>으로 과세한 처분은 명백한 위법입니다.</li>
+        <li><strong>공중 통행 사도(私道)·구거 부지의 비과세 원복:</strong> 토성면 신평리·원암리 필지 중 인근 주민 및 일반 차량의 자유로운 통행에 제공되는 진입도로와 공공용 구거 면적은 「지방세법」 제109조 제3항 제1호에 따라 <strong>전액 비과세</strong>로 분리 감액되어야 합니다.</li>
+      </ul>
+
+      <div class="page-footer">
+        <span>한화호텔앤드리조트(주) 설악사업본부 — 고성군수 제출용 재산세 과세유형 경정청구 및 이의신청서</span>
+        <span>- 1 / 7 -</span>
+      </div>
+    </div>
+
+    <!-- 2페이지 -->
+    <div class="a4-page">
+      <div class="doc-top-bar">
+        <div class="org-name">한화호텔앤드리조트(주) · 설악사업본부 (세무대리: 제이디비컨설팅 주식회사)</div>
+        <div class="doc-class">문서번호: 제2026-고성-경정-01호</div>
+      </div>
+
+      <div class="section-title">4. 입증자료 제출 목록 (별첨 및 첨부서류)</div>
+      <ol class="styled-list">
+        <li><strong>[별첨 1] ~ [별첨 5] 5대 핵심쟁점 정밀 분석서</strong> (법령, 대법원 판례, 현장 확인 사항 및 증빙 가이드 포함) 1부</li>
+        <li>고성군 토성면 신평리(93-3, 93-4 등)·원암리 필지별 과세표준 및 경정환급세액 산출 명세서(2021~2026년) 1부</li>
+        <li>설악프라자CC 골프장 최초·변경 사업계획승인서 및 <strong>원형보전지 구적도(지적중첩도)</strong> 각 1부</li>
+        <li>환경영향평가 협의서 사본, 산지이용구분도 및 토지이용계획확인원 각 1부</li>
+        <li>쟁점 필지별 현장 현황 사진대지(원형보전지 자연림 보존 현황 및 사도 통행 현황) 및 항공사진 1부</li>
+        <li>대법원 2017두51310, 2026두30351 판결문 사본 및 위임장·법인인감증명서·사업자등록증 사본 각 1부</li>
+      </ol>
+
+      <div class="section-title">5. 결 론 및 국세청 과세자료 연계 통보 요청</div>
+      <p>
+        이상과 같이 처분청이 고성군 토성면 신평리·원암리 소재 청구인 소유 골프장 원형보전지 임야에 부과한 종합합산과세(01) 처분은 「지방세법」 제106조 제1항 제3호 및 대법원 판례에 정면으로 배치됩니다. 처분청께서는 제출된 사업계획승인도면(원형보전지 구적도) 및 현장 현황을 면밀히 검토하시어 쟁점 필지의 과세유형을 <strong>분리과세대상(03, 0.2%)</strong>으로 경정하고 <strong>지방세 합계 114,480,000원을 환급</strong>하여 주시기 바랍니다.
+      </p>
+      <p>
+        아울러 「종합부동산세법」 제21조 및 같은 법 시행령 제17조에 의거하여 지방세 과세유형 변경(종합합산 ➔ 분리과세) 결정 즉시 그 변동 내역을 <strong>국세청(종합부동산세 과세자료)에 전산 연계 통보</strong>하여 청구인이 최근 5개년간 과오납한 종합부동산세(381,600,000원)를 정상적으로 경정환급 받을 수 있도록 조치하여 주실 것을 정중히 청구합니다.
+      </p>
+
+      <div class="callout-box">
+        <span class="callout-title">▶ 고성군 과세물건 적용 「5대 핵심쟁점」 별첨 안내 (후면 3~7페이지 수록)</span>
+        • <strong>[별첨 1]</strong> 1순위: 종합합산 토지의 별도합산 전환 (대법원 2026두30351 판례 및 부속토지 배율 검증)<br>
+        • <strong>[별첨 2]</strong> 2순위: 소방분 지역자원시설세 300% 중과 취소 (클럽하우스·저층 부대시설 중과 배제)<br>
+        • <strong>[별첨 3]</strong> 3순위: <strong>[고성군 핵심] 임야·골프장 원형보전지 분리과세(0.2%) 전환 및 사도 비과세 원복</strong><br>
+        • <strong>[별첨 4]</strong> 4순위: 건축물 용도지수·잔존가치율 오류 시정 및 유휴시설 가감산율 검증<br>
+        • <strong>[별첨 5]</strong> 5순위: 골프장 코스·시설물 과세 적격성 정정 및 이중과세 삭제
+      </div>
+
+      <div class="doc-footer-sign">
+        <div class="sign-date">2026년 12월 07일</div>
+        <div class="sign-grid">
+          <div class="sign-box">
+            <strong>[청구인 / 납세의무자]</strong><br>
+            법인명: <strong>한화호텔앤드리조트 주식회사</strong><br>
+            대표이사: <strong>김 형 조</strong> <span class="seal-box">(인)</span><br>
+            사업자등록번호: <strong>101-81-30747</strong><br>
+            소재지: 강원특별자치도 고성군 토성면 신평리 일대
+          </div>
+          <div class="sign-box">
+            <strong>[위임받은 자 / 세무대리인]</strong><br>
+            법인명: <strong>제이디비컨설팅 주식회사</strong><br>
+            대표이사: <strong>이 진 영</strong> <span class="seal-box">(인)</span><br>
+            사업자등록번호: <strong>383-86-02625</strong><br>
+            주소: 경기도 여주시 세종로 255, 102동 902호
+          </div>
+        </div>
+        <div class="recipient-line">고 성 군 수 &nbsp;귀 하</div>
+      </div>
+
+      <div class="page-footer">
+        <span>한화호텔앤드리조트(주) 설악사업본부 — 고성군수 제출용 재산세 과세유형 경정청구 및 이의신청서</span>
+        <span>- 2 / 7 -</span>
+      </div>
+    </div>
+
+    
+    <!-- ==================== [별첨 1] 1순위 핵심쟁점 ==================== -->
+    <div class="a4-page">
+      <div class="doc-top-bar">
+        <div class="org-name">제이디비컨설팅 주식회사 · 5대 핵심쟁점 정밀 별첨</div>
+        <div class="doc-class">고성군청 제출용 — 한화호텔앤드리조트(주) 설악사업본부 [별첨 1]</div>
+      </div>
+      <div class="annex-header">
+        <div><span class="annex-tag">별첨 1</span><span class="annex-title-text">핵심쟁점 ① : 종합합산 토지(0107·0108)의 별도합산(0201) 전환</span></div>
+        <div class="annex-priority">환급 우선순위: 1순위</div>
+      </div>
+      <div class="subsection-title">1. 쟁점 개요 및 지목 분류 기준 적용 원칙</div>
+      <p>
+        리조트·워터피아·골프장 단지와 일체를 이루며 투숙객·방문객의 동선, 진입로, 주차장, 조경, 완충녹지로 실제 이용되고 있음에도 공부상 잡종지(<code>28</code>)·임야(<code>05</code>)이거나 필지별 바닥면적 배율 초과(<code>0107</code>)로 <strong>종합합산과세대상</strong>으로 분류된 토지를 「지방세법」 제106조 제3항 현황부과 원칙에 따라 <strong>별도합산과세대상(0201)</strong>으로 경정하는 쟁점입니다.
+      </p>
+      <div class="subsection-title">2. 관련 법령 및 최신 대법원 판례 근거</div>
+      <ul class="styled-list">
+        <li><strong>「지방세법」 제106조 제1항 제2호 가목 및 제3항 / 동법 시행령 제101조·제119조:</strong> 건축물의 효용과 편익에 제공되는 부속토지는 용도지역별 적용배율(3배~7배) 범위 내에서 별도합산과세대상이며, 공부상 지목과 사실상 현황이 다른 경우 사실상의 현황에 따라 부과합니다.</li>
+      </ul>
+      <div class="callout-box">
+        <span class="callout-title">▶ 핵심 대법원 판례 — 대법원 2026. 6. 25. 선고 2026두30351(병합) 판결 / 대법원 2015두49320 판결</span>
+        "토지가 건축물과 별개 필지이거나 도로·하천 등을 사이에 두고 물리적으로 떨어져 있더라도, 형식적 필지 구분이 아닌 <strong>실질적 이용현황을 종합·객관적으로 판단하여 건축물의 효용과 편익에 제공되고 있다면</strong> 지방세법상 별도합산과세대상인 <strong>'건축물의 부속토지'</strong>에 해당한다. 리조트 본관과 동일한 개별공시지가 단가를 적용하면서 과세유형만 잡종지(종합합산)로 분류하는 것은 실질과세 원칙에 반한다."
+      </div>
+      <div class="subsection-title">3. 환급 가능성 분석 및 국세(종합부동산세) 연동 효과</div>
+      <table class="data-table">
+        <thead>
+          <tr><th style="width:22%;">구분</th><th style="width:39%;">과세관청 처분 (오류 내역)</th><th style="width:39%;">경정청구 정정 논리 및 기대효과</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-bold">지목 분류 및<br>배율 산정 오류</td>
+            <td>지상 건축물이 없는 인접 필지를 개별 필지 단위로 끊어 나대지·잡종지(종합합산 0108)로 과세</td>
+            <td>사업장 전체 총괄 건축물 바닥면적 기준으로 부속토지 범위를 통합 산정하여 <strong>별도합산(0201)</strong> 전환</td>
+          </tr>
+          <tr>
+            <td class="font-bold">지방세 및 국세<br>환급 가능성</td>
+            <td>재산세 누진세율(0.2~0.5%) 부과 및 종합부동산세 합산(법인 최고 3.0% 중과)</td>
+            <td><strong>[환급 가능성: 매우 높음]</strong> 재산세 차액 환급 + 별도합산 공제(80억 원) 적용으로 <strong>최근 5개년 종합부동산세 전액 환급</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="subsection-title">4. 현장 확인 사항 및 필수 증빙서류 목록</div>
+      <div class="callout-box-green">
+        <span class="callout-title">✔ 현장 실사 확인 사항 및 제출 필수 증빙서류</span>
+        <strong>[현장 확인 사항]</strong> ① 쟁점 필지와 리조트·골프장 본관 간의 물리적 연결성 및 투숙객 동선 ② 조경·산책로·주차장·진입도로·완충녹지 이용 현황 ③ 외부 무단 경작·타 용도 전용 부재 확인<br>
+        <strong>[필수 증빙서류]</strong> ① 사업장 전체 배치도 및 지적도 중첩 도면 ② 토지이용계획확인원 및 용도지역별 적용배율 산출 명세서 ③ 현장 현황 사진대지 및 항공사진 ④ 건축물대장 총괄표제부
+      </div>
+      <div class="page-footer">
+        <span>제이디비컨설팅(주) — 고성군청 제출용 경정청구서 [별첨 1] 1순위 핵심쟁점</span>
+        <span>- 3 / 7 -</span>
+      </div>
+    </div>
+
+    <!-- ==================== [별첨 2] 2순위 핵심쟁점 ==================== -->
+    <div class="a4-page">
+      <div class="doc-top-bar">
+        <div class="org-name">제이디비컨설팅 주식회사 · 5대 핵심쟁점 정밀 별첨</div>
+        <div class="doc-class">고성군청 제출용 — 한화호텔앤드리조트(주) 설악사업본부 [별첨 2]</div>
+      </div>
+      <div class="annex-header">
+        <div><span class="annex-tag">별첨 2</span><span class="annex-title-text">핵심쟁점 ② : 소방분 지역자원시설세 300%(200%) 중과 취소</span></div>
+        <div class="annex-priority">환급 우선순위: 2순위</div>
+      </div>
+      <div class="subsection-title">1. 쟁점 개요 및 중과 배제 원칙</div>
+      <p>
+        건축물분 재산세와 병기 부과되는 <strong>지역자원시설세(소방분)</strong>에 있어서, 화재위험건축물 중과세율(300% 또는 200%) 요건에 해당하지 않는 저층동(10층 이하), 지하 기계실·창고·주차장 및 비숙박 체육·수영시설(워터피아·클럽하우스 부속시설)에까지 300% 중과세율을 일괄 적용한 초과 세액을 취소·환급받는 쟁점입니다.
+      </p>
+      <div class="subsection-title">2. 관련 법령 및 대법원 판례·조세심판원 결정례</div>
+      <ul class="styled-list">
+        <li><strong>「지방세법」 제146조 제2항 제2호·제3항 및 동법 시행령 제138조 제1항:</strong> 4층 이상 10층 이하 숙박시설(200%) 및 11층 이상 숙박시설(300%)에 해당하더라도, 동별·층별 실제 용도와 방화구획·구분소유 기준에 따라 중과 대상을 엄격히 한정하여야 합니다.</li>
+      </ul>
+      <div class="callout-box">
+        <span class="callout-title">▶ 핵심 판례 및 결정례 — 대법원 2018두36523 판결 / 조심 2020지1452 결정</span>
+        "조세법률주의 원칙상 중과세율 적용 요건은 엄격하게 해석하여야 하며, 하나의 단지 내에 여러 동의 건축물이 존재하거나 구분소유권이 성립된 콘도미니엄의 경우, <strong>11층 이상 고층동에 적용되는 300% 중과세율을 저층동(10층 이하), 지하층 부속시설(기계실·주차장), 비숙박 체육·수영시설에까지 일괄 확대 적용하여 부과한 처분은 위법</strong>하다."
+      </div>
+      <div class="subsection-title">3. 환급 가능성 분석</div>
+      <table class="data-table">
+        <thead>
+          <tr><th style="width:22%;">검증 대상 시설</th><th style="width:39%;">과세관청 처분 (중과 오류)</th><th style="width:39%;">경정청구 정정 논리 및 기대효과</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-bold">저층동(10층 이하) 및<br>지하 기계실·창고</td>
+            <td>단지 내 최고층수(11층 이상) 기준으로 전 동·전 호실에 300% 중과세율 일괄 부과</td>
+            <td>10층 이하 동은 200%로 감액, 지하 기계실·창고·관리사무소 등 비숙박 면적은 <strong>일반 표준세율(100%)</strong>로 환원</td>
+          </tr>
+          <tr>
+            <td class="font-bold">워터피아·체육시설 및<br>독립 부대시설동</td>
+            <td>리조트 부속시설이라는 이유로 숙박시설(화재위험건축물) 300% 중과세율 적용</td>
+            <td>수영장·온천·체육시설은 화재위험이 극히 낮은 수중·체육시설로서 중과 배제 ➔ <strong>[환급 가능성: 매우 높음] 초과분 전액 환급</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="subsection-title">4. 현장 확인 사항 및 필수 증빙서류 목록</div>
+      <div class="callout-box-green">
+        <span class="callout-title">✔ 현장 실사 확인 사항 및 제출 필수 증빙서류</span>
+        <strong>[현장 확인 사항]</strong> ① 각 동별 지상 층수(10층 이하 vs 11층 이상) 및 방화구획 분리 여부 ② 지하층(기계실·전기실·창고·주차장) 및 저층부 식음·부대시설의 실제 이용 현황 ③ 워터피아·부대시설동의 구조적 분리 여부<br>
+        <strong>[필수 증빙서류]</strong> ① 전체 건축물대장(표제부 및 층별·호실별 전유부) ② 건축물 층별 평면도 및 방화구획 도면 ③ 소방시설 완비증명서 및 화재안전점검 필증 ④ 최근 5개년 지역자원시설세 과세내역 상세 명세서
+      </div>
+      <div class="page-footer">
+        <span>제이디비컨설팅(주) — 고성군청 제출용 경정청구서 [별첨 2] 2순위 핵심쟁점</span>
+        <span>- 4 / 7 -</span>
+      </div>
+    </div>
+
+    <!-- ==================== [별첨 3] 3순위 핵심쟁점 ==================== -->
+    <div class="a4-page">
+      <div class="doc-top-bar">
+        <div class="org-name">제이디비컨설팅 주식회사 · 5대 핵심쟁점 정밀 별첨</div>
+        <div class="doc-class">고성군청 제출용 — 한화호텔앤드리조트(주) 설악사업본부 [별첨 3]</div>
+      </div>
+      <div class="annex-header">
+        <div><span class="annex-tag">별첨 3</span><span class="annex-title-text">핵심쟁점 ③ : 임야·원형보전지 분리과세(0.2%) 전환 및 비과세 원복</span></div>
+        <div class="annex-priority">환급 우선순위: 3순위 (종부세 연쇄환급)</div>
+      </div>
+      <div class="subsection-title">1. 쟁점 개요 및 지목·인허가 기준 적용 원칙</div>
+      <p>
+        골프장(설악프라자CC) 및 유원지 조성사업 시 환경영향평가·사업계획승인 조건에 따라 의무적으로 원형을 보존하는 <strong>원형보전지 임야</strong>가 종합합산(01) 또는 별도합산(02)으로 잘못 부과된 오류를 <strong>분리과세대상(03, 단일세율 0.2%)</strong>으로 경정하고, 불특정 다수인의 통행에 제공되는 <strong>사도(도로 14)·하천·구거(12)</strong>를 <strong>전액 비과세(0%)</strong>로 원복하는 핵심 쟁점입니다.
+      </p>
+      <div class="subsection-title">2. 관련 법령 및 대법원 판례·심판례</div>
+      <ul class="styled-list">
+        <li><strong>「지방세법」 제106조 제1항 제3호 및 동법 시행령 제102조 제5항:</strong> 회원제 골프장 및 관광진흥법상 유원지 내 의무 보존 원형보전지(임야)와 공익용 산지는 분리과세대상(0.2%)에 해당합니다.</li>
+        <li><strong>「지방세법」 제109조 제3항 제1호 및 동법 시행령 제108조:</strong> 일반 공중의 자유로운 통행에 제공되는 사도(私道), 공공용 하천·제방·구거 및 실제 분묘 존치 묘지는 재산세 비과세 대상입니다.</li>
+      </ul>
+      <div class="callout-box">
+        <span class="callout-title">▶ 핵심 판례 및 심판례 — 대법원 2017두51310 판결 / 조심 2016지1045 · 조심 2021지0892 결정</span>
+        "골프장 또는 유원지 조성사업의 사업계획승인 및 환경영향평가 협의 내용에 따라 개발이 제한되고 원형대로 보존하여야 하는 <strong>원형보전지 임야는 분리과세(0.2%) 대상</strong>에 해당하며, 불특정 다수인 및 인근 주민의 통행이 제한 없이 허용되는 진입도로(사도)와 공공용 구거 부지는 재산세 비과세 대상이므로 과세대상에서 제외하여야 한다."
+      </div>
+      <div class="subsection-title">3. 환급 가능성 분석</div>
+      <table class="data-table">
+        <thead>
+          <tr><th style="width:22%;">구분</th><th style="width:39%;">과세관청 처분 (오류 내역)</th><th style="width:39%;">경정청구 정정 논리 및 기대효과</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-bold">골프장·유원지<br>원형보전지 임야</td>
+            <td>신평리 93-3·93-4, 원암리, 장사동 11 임야를 종합합산(01) 또는 별도합산(02)으로 부과</td>
+            <td>인허가 도면(원형보전지 구적도) 대사를 통해 <strong>분리과세(03, 0.2%)</strong> 전환 ➔ 재산세 차액 + <strong>종부세 과세대상 완전 제외</strong></td>
+          </tr>
+          <tr>
+            <td class="font-bold">공중 통행 사도·<br>하천·구거 부지</td>
+            <td>도로(14)·구거(12) 지목 필지를 유원지·콘도 부속토지에 합산 과세</td>
+            <td>차단기 없이 일반 차량·주민이 자유 통행하는 도로 및 구거 면적 <strong>전액 비과세(0%)</strong> ➔ 최근 5개년 재산세·종부세 전액 환급</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="subsection-title">4. 현장 확인 사항 및 필수 증빙서류 목록</div>
+      <div class="callout-box-green">
+        <span class="callout-title">✔ 현장 실사 확인 사항 및 제출 필수 증빙서류</span>
+        <strong>[현장 확인 사항]</strong> ① 원형보전지 경계의 자연림 상태 유지 및 인위적 훼손 부재 확인 ② 도로(14)·구거(12) 필지의 일반인·차량 자유 통행 여부(차단기·통행료 징수 부재 확인)<br>
+        <strong>[필수 증빙서류]</strong> ① 사업계획승인서 및 <strong>원형보전지 구적도(지적중첩도)</strong> ② 환경영향평가 협의서 사본 ③ 산지이용구분도 및 토지이용계획확인원 ④ 사도·구거 현황 사진 및 일반차량 통행 증빙 자료
+      </div>
+      <div class="page-footer">
+        <span>제이디비컨설팅(주) — 고성군청 제출용 경정청구서 [별첨 3] 3순위 핵심쟁점</span>
+        <span>- 5 / 7 -</span>
+      </div>
+    </div>
+
+    <!-- ==================== [별첨 4] 4순위 핵심쟁점 ==================== -->
+    <div class="a4-page">
+      <div class="doc-top-bar">
+        <div class="org-name">제이디비컨설팅 주식회사 · 5대 핵심쟁점 정밀 별첨</div>
+        <div class="doc-class">고성군청 제출용 — 한화호텔앤드리조트(주) 설악사업본부 [별첨 4]</div>
+      </div>
+      <div class="annex-header">
+        <div><span class="annex-tag">별첨 4</span><span class="annex-title-text">핵심쟁점 ④ : 건축물 용도지수·잔존가치율 오류 및 가감산율 누락 검증</span></div>
+        <div class="annex-priority">환급 우선순위: 4순위</div>
+      </div>
+      <div class="subsection-title">1. 쟁점 개요 및 용도지수·잔존가치율 검증 원칙</div>
+      <p>
+        1982~1989년 신축된 노후 콘도 및 부대시설에 대하여 단순 인테리어 개보수(리모델링)를 사유로 신축연도가 임의 상향(예: 2011년 등)되어 잔존가치율이 과다 산정된 오류를 시정하고, 지하 기계실·창고·주차장 등에 고율의 숙박시설 용도지수가 적용된 오류 및 폐쇄·유휴 시설에 대한 <strong>가감산율 특례(-25% 등)</strong> 누락을 경정하는 쟁점입니다.
+      </p>
+      <div class="subsection-title">2. 관련 법령 및 대법원 판례·심판례</div>
+      <ul class="styled-list">
+        <li><strong>「지방세법」 제4조 제2항, 동법 시행령 제4조 제1항 및 행안부 「건축물 시가표준액 조정기준」:</strong> 증축·개축에 해당하지 않는 단순 대수선 또는 인테리어 개보수는 신축연도를 재산정할 수 없으며, 최초 신축연도 기준의 최저 잔존가치율(10~20%)을 적용하여야 합니다.</li>
+      </ul>
+      <div class="callout-box">
+        <span class="callout-title">▶ 핵심 판례 및 결정례 — 대법원 2019두44218 판결 / 조심 2019지2104 결정</span>
+        "건축물의 내·외부 마감재 교체나 설비 보수 등 리모델링 공사를 시행하였더라도 기존 건축물의 주요 구조부를 해체하여 새로 축조한 개축에 해당하지 않는 이상, 과세관청이 <strong>리모델링 준공연도를 새로운 신축연도로 보아 경과연수별 잔존가치율을 상향 산정한 것은 시가표준액 산정기준에 위배되어 위법</strong>하다. 또한 지하 기계실·창고 등 부속용도 면적은 주용도와 구분하여 해당 용도지수를 적용하여야 한다."
+      </div>
+      <div class="subsection-title">3. 환급 가능성 분석</div>
+      <table class="data-table">
+        <thead>
+          <tr><th style="width:22%;">검증 항목</th><th style="width:39%;">과세관청 처분 (산정 오류)</th><th style="width:39%;">경정청구 정정 논리 및 기대효과</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-bold">신축연도 상향 및<br>잔존가치율 오류</td>
+            <td>1982~1989년 신축 건물의 2011년 리모델링을 사유로 신축연도를 2011년으로 상향 적용</td>
+            <td>건축물대장상 변동내역(단순 대수선·용도변경) 입증 ➔ <strong>최초 신축연도 기준 최저 잔존가치율(10~20%)</strong> 원복</td>
+          </tr>
+          <tr>
+            <td class="font-bold">부속시설 용도지수 및<br>유휴시설 가감산율</td>
+            <td>지하 기계실·창고·주차장·폐쇄된 구관 부대시설에 콘도 숙박시설 용도지수 일괄 적용</td>
+            <td>부속용도별 저율 용도지수 분리 적용 및 폐쇄·유휴 시설 <strong>가감산율 특례(-25% 등)</strong> 반영 ➔ 보유세 동반 환급</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="subsection-title">4. 현장 확인 사항 및 필수 증빙서류 목록</div>
+      <div class="callout-box-green">
+        <span class="callout-title">✔ 현장 실사 확인 사항 및 제출 필수 증빙서류</span>
+        <strong>[현장 확인 사항]</strong> ① 리모델링 구간의 주요 구조부(기둥·내력벽·보·지붕틀) 존치 여부 ② 지하 기계실·전기실·창고·주차장의 실제 면적 및 용도 ③ 영업 중단·폐쇄된 노후 부대시설 현황<br>
+        <strong>[필수 증빙서류]</strong> ① 건축물대장(변동사항 전부 포함) ② 리모델링 공사 도급계약서, 준공내역서 및 대수선 신고필증 ③ 층별 용도 구적표 및 폐쇄·유휴 시설 현장 사진대지
+      </div>
+      <div class="page-footer">
+        <span>제이디비컨설팅(주) — 고성군청 제출용 경정청구서 [별첨 4] 4순위 핵심쟁점</span>
+        <span>- 6 / 7 -</span>
+      </div>
+    </div>
+
+    <!-- ==================== [별첨 5] 5순위 핵심쟁점 ==================== -->
+    <div class="a4-page">
+      <div class="doc-top-bar">
+        <div class="org-name">제이디비컨설팅 주식회사 · 5대 핵심쟁점 정밀 별첨</div>
+        <div class="doc-class">고성군청 제출용 — 한화호텔앤드리조트(주) 설악사업본부 [별첨 5]</div>
+      </div>
+      <div class="annex-header">
+        <div><span class="annex-tag">별첨 5</span><span class="annex-title-text">핵심쟁점 ⑤ : 시설물(구축물·설비) 과세 적격성 정정 및 수시분 소급 검증</span></div>
+        <div class="annex-priority">환급 우선순위: 5순위</div>
+      </div>
+      <div class="subsection-title">1. 쟁점 개요 및 이중과세·수시분 검증 원칙</div>
+      <p>
+        건축물 시가표준액에 이미 반영된 부대설비(배관·전기·위생설비) 및 지방세법상 비열거 조경물·놀이시설물이 독립된 시설물로 이중과세된 오류를 삭제하고, 과세관청의 누락으로 뒤늦게 소급 부과된 수시분(장사동 24, 3동 등)에 포함된 부당 가산세 취소 및 귀속연도별 공정시장가액비율·잔존가치율을 정정하는 쟁점입니다.
+      </p>
+      <div class="subsection-title">2. 관련 법령 및 대법원 판례·심판례</div>
+      <ul class="styled-list">
+        <li><strong>「지방세법」 제6조 제4호·제6호, 동법 시행령 제5조·제6조 및 「지방세기본법」 제53조의2·제57조:</strong> 건축물 본체와 일체를 이루는 설비 및 비열거 구축물은 별도 과세대상이 아니며, 지자체 귀책으로 인한 소급 수시 부과 시 납세자에게 가산세를 부과할 수 없습니다.</li>
+      </ul>
+      <div class="callout-box">
+        <span class="callout-title">▶ 핵심 판례 및 결정례 — 대법원 2016두55421 판결 / 조심 2022지0518 결정</span>
+        "건축물 본체의 효용을 높이기 위해 설치된 일반 배관·전기·위생설비는 이미 건축물 시가표준액에 포함되어 평가되므로, 이를 <strong>독립된 시설물로 별도 과세하는 것은 명백한 이중과세로서 위법</strong>하다. 또한 법령에 열거되지 않은 테마 조경물·이동식 물놀이 기구는 재산세 과세대상 구축물에 해당하지 않는다."
+      </div>
+      <div class="subsection-title">3. 환급 가능성 분석</div>
+      <table class="data-table">
+        <thead>
+          <tr><th style="width:22%;">검증 대상</th><th style="width:39%;">과세관청 처분 (오류 내역)</th><th style="width:39%;">경정청구 정정 논리 및 기대효과</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-bold">워터피아·골프장<br>시설물 이중과세</td>
+            <td>건축물 시가표준액에 포함된 부대설비 및 비열거 조경·놀이시설물을 별도 시설물로 과세</td>
+            <td>고정자산명세서와 시설물 과세대장 1:1 대사 ➔ <strong>이중과세 설비 및 비과세 구축물 과세표준 전액 삭제 환급</strong></td>
+          </tr>
+          <tr>
+            <td class="font-bold">2026.7. 수시 부과분<br>소급 적정성 검증</td>
+            <td>2024~2025년 귀속분을 2026년 7월 수시 부과하면서 가산세 및 연도별 기준 적용 오류 발생</td>
+            <td>납세자 귀책 없는 소급 부과에 따른 가산세 전액 취소 및 2024·2025년 당시 공정시장가액비율·잔존가치율 재산정 감액</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="subsection-title">4. 현장 확인 사항 및 필수 증빙서류 목록</div>
+      <div class="callout-box-green">
+        <span class="callout-title">✔ 현장 실사 확인 사항 및 제출 필수 증빙서류</span>
+        <strong>[현장 확인 사항]</strong> ① 워터피아·골프장 내 설비·구축물의 구조 및 고정 여부 ② 철거·멸실되었으나 과세대장에 잔존하는 노후 시설물 유무 ③ 구분소유 지분 변동 및 수시 부과 사유 확인<br>
+        <strong>[필수 증빙서류]</strong> ① 회계상 유형자산(구축물·기계장치) 관리대장 ② 지방세 시설물 과세대장 상세 내역서 ③ 2026년 7월 수시분 납세고지서 및 부과내역서 ④ 노후 시설물 철거·폐기 증빙서류
+      </div>
+      <div class="page-footer">
+        <span>제이디비컨설팅(주) — 고성군청 제출용 경정청구서 [별첨 5] 5순위 핵심쟁점</span>
+        <span>- 7 / 7 -</span>
+      </div>
+    </div>
+
+  </div>
+  
+<script>
+  let isEditable = false;
+  function toggleEdit() {
+    isEditable = !isEditable;
+    const root = document.getElementById('documentRoot');
+    const btn = document.getElementById('btnEdit');
+    const notice = document.getElementById('editNotice');
+    root.contentEditable = isEditable ? 'true' : 'false';
+    if (isEditable) {
+      root.classList.add('editable-active');
+      btn.classList.add('active');
+      btn.textContent = '✏️ 편집 모드: ON';
+      notice.classList.add('show');
+    } else {
+      root.classList.remove('editable-active');
+      btn.classList.remove('active');
+      btn.textContent = '✏️ 편집 모드: OFF';
+      notice.classList.remove('show');
+    }
+  }
+  function exportToWord(filename) {
+    const clone = document.getElementById('documentRoot').cloneNode(true);
+    clone.querySelectorAll('.no-print').forEach(el => el.remove());
+    const content = clone.innerHTML;
+    const styleTags = Array.from(document.querySelectorAll('style')).map(s => s.innerHTML).join('\n');
+    const wordHtml = `
+      <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+      <head><meta charset="utf-8"><title>${filename}</title>
+      <style>
+        @page Section1 { size: 210mm 297mm; margin: 15mm 15mm 15mm 15mm; }
+        div.Section1 { page: Section1; }
+        ${styleTags}
+        body { background: #FFFFFF !important; }
+        .a4-page { width: 100% !important; min-height: auto !important; padding: 0 !important; margin: 0 0 24px 0 !important; box-shadow: none !important; }
+        .page-footer { position: static !important; margin-top: 12px; }
+      </style></head>
+      <body><div class="Section1">${content}</div></body></html>
+    `;
+    const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename + '.doc';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+  function saveHtml(filename) {
+    const wasEditable = isEditable;
+    if (wasEditable) toggleEdit();
+    const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename + '_수정본.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    if (wasEditable) toggleEdit();
+  }
+</script>
+
+</body>
+</html>

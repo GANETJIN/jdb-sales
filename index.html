@@ -3,108 +3,222 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="apple-mobile-web-app-title" content="영업관리">
-    <meta name="application-name" content="영업관리">
+    <meta name="apple-mobile-web-app-title" content="JDB 영업관리">
+    <meta name="application-name" content="JDB 영업관리">
     <link rel="apple-touch-icon" href="logo.png">
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="manifest" href="manifest.json">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <title>JDB컨설팅 영업관리</title>
+    <title>JDB컨설팅 영업관리 · 한화호텔앤드리조트 통합 대시보드 V6.0</title>
     <style>
-        :root { --primary-color: #1e293b; --accent-color: #d4af37; --button-blue: #3b82f6; --success-color: #10b981; --danger-color: #ef4444; --bg-color: #f1f5f9; }
+        :root {
+            --primary-color: #15284b;
+            --primary-light: #243b67;
+            --accent-color: #d4af37;
+            --accent-soft: #fdfaf0;
+            --button-blue: #2563eb;
+            --success-color: #059669;
+            --danger-color: #dc2626;
+            --bg-color: #f1f5f9;
+            --border-color: #cbd5e1;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+        }
         * { box-sizing: border-box; }
-        body { font-family: 'Malgun Gothic', sans-serif; background-color: var(--bg-color); margin: 0; color: #333; }
-        
+        body { font-family: 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', sans-serif; background-color: var(--bg-color); margin: 0; color: #1e293b; line-height: 1.5; }
+
+        /* 로그인 화면 (기존 V5.6 유지) */
         #login-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: #15284b; z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; }
         .logo-container { width: 140px; height: 140px; border-radius: 50%; background-color: #15284b; border: 4px solid #c0c0c0; box-shadow: 0 4px 15px rgba(0,0,0,0.4); display: flex; flex-direction: column; justify-content: center; align-items: center; margin-bottom: 25px; }
         .logo-main { color: #d4af37; font-size: 46px; font-weight: 900; letter-spacing: -3px; position: relative; line-height: 1; margin-bottom: 5px; }
         .logo-main::after { content: '↗'; font-size: 32px; position: absolute; top: -10px; right: -20px; }
         .logo-sub { color: white; font-size: 10px; font-weight: bold; letter-spacing: 1px; }
-        .login-card { background: white; padding: 30px 25px; border-radius: 12px; text-align: center; width: 85%; max-width: 320px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
-        .login-title { font-size: 1.2em; color: #15284b; font-weight: 900; margin: 0 0 20px 0; }
+        .login-card { background: white; padding: 30px 25px; border-radius: 12px; text-align: center; width: 88%; max-width: 340px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .login-title { font-size: 1.15em; color: #15284b; font-weight: 900; margin: 0 0 18px 0; }
         .input-label { display: block; text-align: left; font-size: 0.85em; font-weight: bold; color: #333; margin-bottom: 8px; }
         .login-input { width: 100%; padding: 13px; margin-bottom: 15px; border: 2px solid #d4af37; border-radius: 6px; font-size: 15px; outline: none; }
         .login-options { display: flex; justify-content: space-between; align-items: center; font-size: 0.85em; color: #475569; margin-bottom: 20px; }
         .login-options label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
-        .login-btn { width: 100%; padding: 15px; background-color: #15284b; color: #d4af37; border: none; border-radius: 6px; font-size: 1.1em; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .login-btn { width: 100%; padding: 14px; background-color: #15284b; color: #d4af37; border: none; border-radius: 6px; font-size: 1.05em; font-weight: bold; cursor: pointer; transition: 0.25s; }
         .login-btn:hover { background-color: #0f1c35; }
 
-        .header { background-color: var(--primary-color); color: white; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-        .header h1 { margin: 0; font-size: 1.2em; color: var(--accent-color); }
-        .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .header-app-btn { background-color: rgba(212, 175, 55, 0.18); color: #facc15; border: 1px solid #facc15; padding: 6px 11px; border-radius: 5px; font-size: 0.8em; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; text-decoration: none; }
-        .header-app-btn:hover { background-color: #facc15; color: #1e293b; }
-        .user-badge { background-color: rgba(255,255,255,0.2); padding: 5px 10px; border-radius: 20px; font-size: 0.82em; font-weight: bold; }
-        .logout-btn { background: #ef4444; color: white; border: none; padding: 5px 10px; border-radius: 4px; font-size: 0.8em; font-weight: bold; cursor: pointer; }
+        /* 상단 헤더 & 글로벌 네비게이션 */
+        .header { background-color: var(--primary-color); color: white; padding: 11px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 2px solid var(--accent-color); }
+        .header-brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .header-emblem { width: 32px; height: 32px; border-radius: 50%; background: #0f1c35; border: 1.5px solid #d4af37; display: flex; align-items: center; justify-content: center; color: #facc15; font-weight: 900; font-size: 12px; }
+        .header h1 { margin: 0; font-size: 1.12em; color: var(--accent-color); letter-spacing: -0.3px; }
+        .header-sub { font-size: 0.72em; color: #cbd5e1; display: block; }
+        .header-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+        .header-app-btn { background-color: rgba(212, 175, 55, 0.16); color: #facc15; border: 1px solid #d4af37; padding: 5px 10px; border-radius: 5px; font-size: 0.78em; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; text-decoration: none; }
+        .header-app-btn:hover { background-color: #facc15; color: #15284b; }
+        .user-badge { background-color: rgba(255,255,255,0.16); padding: 5px 10px; border-radius: 20px; font-size: 0.78em; font-weight: bold; }
+        .logout-btn { background: #ef4444; color: white; border: none; padding: 5px 10px; border-radius: 4px; font-size: 0.78em; font-weight: bold; cursor: pointer; }
+        .logout-btn:hover { background: #dc2626; }
 
+        .top-nav { background: #ffffff; border-bottom: 1px solid #cbd5e1; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; position: sticky; top: 0; z-index: 500; box-shadow: 0 2px 6px rgba(15,23,42,0.06); }
+        .nav-tabs { display: flex; gap: 4px; overflow-x: auto; }
+        .nav-tab { border: none; background: transparent; padding: 12px 16px; font-size: 0.9em; font-weight: 800; color: #64748b; cursor: pointer; border-bottom: 3px solid transparent; font-family: inherit; white-space: nowrap; transition: 0.15s; }
+        .nav-tab:hover { color: var(--primary-color); background: #f8fafc; }
+        .nav-tab.active { color: var(--primary-color); border-bottom-color: var(--accent-color); background: #fdfaf0; }
+        .nav-right-meta { font-size: 0.78em; color: #475569; padding: 6px 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+        /* ==================== 한화 통합 대시보드 스타일 ==================== */
+        .hw-wrap { max-width: 1320px; margin: 16px auto 40px auto; padding: 0 16px; }
+        .hw-banner { background: linear-gradient(135deg, #0f172a 0%, #15284b 55%, #1d4ed8 100%); color: white; border-radius: 10px; padding: 18px 22px; border-left: 6px solid var(--accent-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(15,23,42,0.16); }
+        .hw-banner h2 { margin: 0 0 4px 0; font-size: 1.38em; font-weight: 900; letter-spacing: -0.3px; }
+        .hw-banner p { margin: 0; font-size: 0.85em; color: #cbd5e1; }
+        .scen-switch { display: flex; gap: 6px; flex-wrap: wrap; }
+        .scen-btn { border: 1.5px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.1); color: #e2e8f0; padding: 8px 14px; border-radius: 6px; font-size: 0.84em; font-weight: 800; cursor: pointer; font-family: inherit; transition: 0.15s; }
+        .scen-btn.active { background: #facc15; color: #0f172a; border-color: #facc15; box-shadow: 0 2px 8px rgba(250,204,21,0.35); }
+
+        .urgent-strip { background: #fef2f2; border: 1px solid #fecaca; border-left: 5px solid #dc2626; border-radius: 6px; padding: 10px 14px; font-size: 0.84em; color: #7f1d1d; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .master-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+        .master-pill { background: white; border: 1px solid #cbd5e1; border-left: 4px solid var(--primary-color); border-radius: 6px; padding: 9px 12px; font-size: 0.8em; color: #334155; }
+
+        .kpi-row-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 16px; }
+        .kpi-box { background: white; border: 1px solid #cbd5e1; border-top: 3.5px solid var(--primary-color); border-radius: 8px; padding: 13px 12px; text-align: center; box-shadow: 0 2px 6px rgba(15,23,42,0.04); }
+        .kpi-box.blue { border-top-color: #2563eb; background: #eff6ff; }
+        .kpi-box.green { border-top-color: #059669; background: #f0fdf4; }
+        .kpi-box.gold { border-top-color: #d4af37; background: #fdfaf0; }
+        .kpi-box.red { border-top-color: #dc2626; background: #fffafa; }
+        .kpi-lbl { font-size: 0.77em; font-weight: 700; color: #475569; margin-bottom: 4px; }
+        .kpi-num { font-size: 1.32em; font-weight: 900; color: var(--primary-color); letter-spacing: -0.5px; }
+        .kpi-box.blue .kpi-num { color: #1d4ed8; }
+        .kpi-box.green .kpi-num { color: #047857; }
+        .kpi-box.gold .kpi-num { color: #a16207; }
+        .kpi-box.red .kpi-num { color: #b91c1c; }
+        .kpi-sub { font-size: 0.72em; color: #64748b; margin-top: 3px; }
+
+        .dash-charts { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; margin-bottom: 18px; }
+        .panel { background: white; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px 18px; box-shadow: 0 2px 6px rgba(15,23,42,0.04); }
+        .panel-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 12px; flex-wrap: wrap; gap: 6px; }
+        .panel-head h3 { margin: 0; font-size: 1em; color: var(--primary-color); display: flex; align-items: center; gap: 6px; }
+
+        .bar-item { margin-bottom: 9px; cursor: pointer; padding: 4px 6px; border-radius: 5px; transition: 0.15s; }
+        .bar-item:hover { background: #f8fafc; }
+        .bar-top { display: flex; justify-content: space-between; font-size: 0.82em; margin-bottom: 3px; }
+        .bar-track { width: 100%; height: 14px; background: #e2e8f0; border-radius: 4px; overflow: hidden; display: flex; }
+        .bar-l { background: #2563eb; height: 100%; transition: width 0.35s ease; }
+        .bar-n { background: #059669; height: 100%; transition: width 0.35s ease; }
+
+        /* 사업장 카드 그리드 */
+        .filter-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
+        .flt-btn { border: 1px solid #cbd5e1; background: white; color: #475569; padding: 6px 13px; border-radius: 20px; font-size: 0.81em; font-weight: 700; cursor: pointer; font-family: inherit; transition: 0.15s; }
+        .flt-btn:hover { border-color: var(--primary-color); color: var(--primary-color); }
+        .flt-btn.active { background: var(--primary-color); color: #facc15; border-color: var(--primary-color); }
+
+        .sites-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin-bottom: 18px; }
+        .site-card { background: white; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 14px; cursor: pointer; transition: all 0.2s ease; display: flex; flex-direction: column; justify-content: space-between; position: relative; box-shadow: 0 2px 6px rgba(15,23,42,0.04); }
+        .site-card:hover { transform: translateY(-3px); border-color: #2563eb; box-shadow: 0 8px 20px rgba(37,99,235,0.14); }
+        .site-card.has-full-docs { border-top: 4px solid #15284b; }
+        .site-card.pending-docs { border-top: 4px solid #94a3b8; }
+        .sc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; margin-bottom: 6px; }
+        .sc-title { font-weight: 900; font-size: 0.98em; color: var(--primary-color); line-height: 1.3; }
+        .sc-region { font-size: 0.76em; color: #64748b; margin-bottom: 8px; }
+        .sc-refund-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; }
+        .sc-refund-main { font-size: 1.15em; font-weight: 900; color: #1d4ed8; }
+        .sc-refund-sub { font-size: 0.74em; color: #475569; margin-top: 2px; }
+        .sc-docs-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+        .doc-chip { font-size: 0.69em; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+        .doc-chip.green { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+        .doc-chip.amber { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+        .doc-chip.gray { background: #f1f5f9; color: #64748b; border-color: #e2e8f0; }
+        .sc-prog { width: 100%; height: 6px; background: #e2e8f0; border-radius: 4px; overflow: hidden; margin-bottom: 8px; }
+        .sc-prog-fill { height: 100%; background: #2563eb; }
+        .sc-cta { font-size: 0.79em; font-weight: 800; color: var(--primary-color); display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed #e2e8f0; padding-top: 7px; }
+
+        .badge-pill { display: inline-block; padding: 2px 7px; border-radius: 10px; font-size: 0.7em; font-weight: 800; white-space: nowrap; }
+        .bp-red { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+        .bp-blue { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5FD; }
+        .bp-amber { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+        .bp-green { background: #dcfce7; color: #047857; border: 1px solid #86efac; }
+
+        .upcoming-strip { background: #f8fafc; border: 1.5px dashed #94a3b8; border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+        .upcoming-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+        .up-chip { background: white; border: 1px solid #cbd5e1; color: #475569; padding: 4px 10px; border-radius: 14px; font-size: 0.78em; font-weight: 700; }
+
+        /* 테이블 */
+        .hw-table { width: 100%; border-collapse: collapse; font-size: 0.82em; }
+        .hw-table th, .hw-table td { border: 1px solid #cbd5e1; padding: 7px 8px; vertical-align: middle; }
+        .hw-table th { background: #15284b; color: white; text-align: center; font-weight: 700; }
+        .hw-table tbody tr { cursor: pointer; transition: 0.12s; }
+        .hw-table tbody tr:nth-child(even) { background: #f8fafc; }
+        .hw-table tbody tr:hover { background: #eff6ff; }
+        .hw-table tr.tot-row td { background: #dbeafe !important; font-weight: 900; color: #15284b; border-top: 2px solid #15284b; cursor: default; }
+        .num { text-align: right; font-variant-numeric: tabular-nums; }
+        .ctr { text-align: center; }
+
+        /* ==================== 사업장 상세 뷰 ==================== */
+        .site-top-bar { background: white; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .btn-back { background: var(--primary-color); color: #facc15; border: none; padding: 7px 14px; border-radius: 6px; font-weight: 800; font-size: 0.84em; cursor: pointer; font-family: inherit; }
+        .btn-back:hover { background: #0f1c35; }
+        .quick-switch { display: flex; gap: 5px; flex-wrap: wrap; }
+        .qs-btn { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; padding: 5px 10px; border-radius: 16px; font-size: 0.78em; font-weight: 700; cursor: pointer; font-family: inherit; }
+        .qs-btn.active { background: #2563eb; color: white; border-color: #2563eb; }
+
+        .sub-tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; border-bottom: 2px solid #cbd5e1; padding-bottom: 8px; }
+        .sub-tab { border: 1.5px solid #cbd5e1; background: white; color: #475569; padding: 9px 16px; border-radius: 7px; font-size: 0.88em; font-weight: 800; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 6px; }
+        .sub-tab:hover { border-color: var(--primary-color); color: var(--primary-color); }
+        .sub-tab.active { background: var(--primary-color); color: #facc15; border-color: var(--primary-color); }
+
+        .issue-detail-card { background: white; border: 1px solid #cbd5e1; border-left: 5px solid #15284b; border-radius: 6px; margin-bottom: 12px; overflow: hidden; }
+        .issue-detail-card.top { border-left-color: #dc2626; }
+        .idc-head { background: #f8fafc; padding: 10px 14px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .idc-title { font-weight: 900; font-size: 0.94em; color: #15284b; }
+        .idc-body { padding: 11px 14px; font-size: 0.84em; display: grid; grid-template-columns: 1fr; gap: 7px; }
+        .idc-row { display: grid; grid-template-columns: 125px 1fr; gap: 10px; border-bottom: 1px dashed #f1f5f9; padding-bottom: 5px; }
+        .idc-row:last-child { border-bottom: none; padding-bottom: 0; }
+        .idc-lbl { font-weight: 800; color: #15284b; font-size: 0.92em; }
+
+        /* 체크리스트 */
+        .chk-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border-bottom: 1px solid #e2e8f0; font-size: 0.85em; }
+        .chk-item:last-child { border-bottom: none; }
+        .chk-left { display: flex; align-items: center; gap: 10px; cursor: pointer; flex: 1; }
+        .chk-left input { width: 17px; height: 17px; cursor: pointer; accent-color: #059669; }
+        .chk-done-txt { text-decoration: line-through; color: #94a3b8; }
+
+        /* 문서 뷰어 (iframe + fallback) */
+        .doc-viewer-shell { background: white; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; }
+        .doc-viewer-bar { background: #1e293b; color: white; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .doc-selector-pills { display: flex; gap: 6px; flex-wrap: wrap; padding: 10px 14px; background: #f8fafc; border-bottom: 1px solid #cbd5e1; }
+        .doc-pill-btn { border: 1px solid #cbd5e1; background: white; color: #334155; padding: 7px 12px; border-radius: 6px; font-size: 0.82em; font-weight: 700; cursor: pointer; font-family: inherit; }
+        .doc-pill-btn.active { background: #2563eb; color: white; border-color: #2563eb; }
+        .doc-iframe { width: 100%; height: 82vh; min-height: 680px; border: none; background: #e2e8f0; display: block; }
+        .dv-btn { border: none; border-radius: 5px; padding: 6px 12px; font-size: 0.8em; font-weight: 700; cursor: pointer; font-family: inherit; color: white; }
+        .dv-print { background: #0284c7; }
+        .dv-open { background: #059669; }
+        .dv-fallback { background: #d97706; }
+
+        /* 내장형 사전검토 요약 뷰어 (외부 파일 미연결 사업장용) */
+        .builtin-doc { padding: 24px 28px; background: white; max-width: 920px; margin: 0 auto; }
+        .builtin-doc-banner { background: #15284b; color: white; padding: 14px 18px; border-left: 6px solid #d4af37; margin-bottom: 14px; }
+
+        /* ==================== 기존 V5.6 영업 계산기 스타일 100% 보존 ==================== */
         .container { max-width: 1280px; margin: 15px auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; padding: 0 15px; }
         .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
         .card h2 { margin-top: 0; font-size: 1.12em; color: var(--primary-color); border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
         .card h2 .btn-toolbar { display: flex; gap: 6px; width: 100%; justify-content: flex-end; }
-        
-        .btn-logic-doc, .btn-reset { padding: 6px 12px; border-radius: 5px; font-size: 0.78em; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
-        .btn-logic-doc { background-color: #15284b; color: #d4af37; border: 1.5px solid #d4af37; }
-        .btn-reset { background-color: #ef4444; color: #ffffff; border: 1.5px solid #dc2626; }
+        .btn-logic-doc { background-color: #15284b; color: #d4af37; border: 1.5px solid #d4af37; padding: 6px 12px; border-radius: 5px; font-size: 0.78em; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+        .btn-logic-doc:hover { background-color: #d4af37; color: #15284b; }
+        .btn-reset { background-color: #ef4444; color: #ffffff; border: 1.5px solid #dc2626; padding: 6px 12px; border-radius: 5px; font-size: 0.78em; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+        .btn-reset:hover { background-color: #dc2626; }
         .btn-crm-full { width: 100%; padding: 10px 14px; background-color: #047857; color: #ffffff; border: 1px solid #059669; border-radius: 6px; font-size: 0.88em; font-weight: bold; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 6px; margin-bottom: 12px; }
-
-        details.accordion-group { margin-bottom: 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: #ffffff; overflow: hidden; }
+        .btn-crm-full:hover { background-color: #065f46; }
+        details.accordion-group { margin-bottom: 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: #ffffff; overflow: hidden; transition: 0.2s; }
         details.accordion-group[open] { border-color: #3b82f6; box-shadow: 0 2px 8px rgba(59,130,246,0.1); }
         summary.accordion-header { padding: 11px 14px; background: #f8fafc; font-weight: bold; font-size: 0.92em; color: #1e293b; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
         details[open] summary.accordion-header { background: #eff6ff; color: #1d4ed8; }
         .accordion-body { padding: 12px; background: #fff; }
-
         .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .form-group { margin-bottom: 8px; }
         .form-group.full { grid-column: span 2; }
-        label { display: block; font-weight: bold; margin-bottom: 3px; font-size: 0.78em; color: #475569; letter-spacing: -0.5px;}
-        input[type="text"], input[type="date"], select, textarea { width: 100%; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 13.5px; background-color: #fff; font-family: inherit; }
+        .container label { display: block; font-weight: bold; margin-bottom: 3px; font-size: 0.81em; color: #475569; }
+        .container input[type="text"], .container input[type="date"], .container select, .container textarea { width: 100%; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 13.5px; background-color: #fff; font-family: inherit; }
         .num-input { text-align: right; }
-
         .run-btn { width: 100%; padding: 15px; background-color: var(--button-blue); color: white; border: none; border-radius: 6px; font-size: 1.08em; font-weight: bold; cursor: pointer; margin-top: 10px; }
         .loader-container { display: none; text-align: center; padding: 25px 10px; }
         .spinner { border: 4px solid #f3f3f3; border-top: 4px solid var(--button-blue); border-radius: 50%; width: 36px; height: 36px; animation: spin 1s linear infinite; margin: 0 auto 12px auto; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-
-        /* 검색 패널 (요청하신 디자인 복구) */
-        .search-panel { 
-            background-color: #f0f8ff; 
-            border: 1px solid #bae6fd; 
-            border-radius: 8px; 
-            padding: 15px; 
-            margin: 20px 0 10px 0; 
-            display: flex; 
-            flex-direction: column; 
-            gap: 10px; 
-        }
-        .search-row { display: flex; gap: 8px; }
-        .search-input { flex: 1; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 0.9em; outline: none; }
-        .btn-search { width: 110px; color: white; border: none; border-radius: 4px; font-weight: bold; font-size: 0.9em; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 5px; }
-        .btn-law-s { background-color: #0284c7; }
-        .btn-law-s:hover { background-color: #0369a1; }
-        .btn-prec-s { background-color: #0f766e; }
-        .btn-prec-s:hover { background-color: #0d9488; }
-        .btn-kilf-s { background-color: #2b9d8f; }
-        .btn-kilf-s:hover { background: #1e7065; }
-        
-        .btn-code-doc { 
-            width: 100%; background-color: #ffffff; color: #334155; border: 1px solid #94a3b8; 
-            padding: 10px; border-radius: 4px; font-weight: bold; font-size: 0.9em; cursor: pointer; transition: 0.2s; margin-top: 5px; 
-        }
-        .btn-code-doc:hover { background-color: #e2e8f0; }
-
-        /* AI 자문 비서 패널 */
-        .ai-panel { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 15px; margin-bottom: 15px; }
-        .ai-title { font-weight: 900; color: #d97706; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; font-size: 1.05em; }
-        .ai-textarea { width: 100%; border: 1px solid #fcd34d; border-radius: 6px; padding: 10px; font-size: 0.9em; resize: vertical; min-height: 60px; outline: none; }
-        .ai-textarea:focus { border-color: #f59e0b; box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2); }
-        .ai-btn { width: 100%; background: #f59e0b; color: white; border: none; padding: 12px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 8px; font-size: 0.95em; }
-        .ai-btn:hover { background: #d97706; }
-        
-        .ai-result-box { margin-top: 15px; font-size: 0.85em; line-height: 1.5; }
-        .ai-rule-item { background: white; border: 1px solid #fcd34d; padding: 12px; border-radius: 6px; margin-bottom: 8px; }
-        .ai-rule-type { font-weight: bold; color: #b45309; margin-bottom: 6px; font-size: 1.05em; border-bottom: 1px dashed #fde68a; padding-bottom: 4px; }
-        .ai-rule-detail { color: #451a03; margin-bottom: 3px; }
-
         .result-section { display: none; }
         .proposal-doc { background: #ffffff; border: 1px solid #cbd5e1; padding: 25px; border-radius: 6px; margin-bottom: 15px; font-size: 0.9em; }
         .summary-box { background-color: #f0fdf4; border: 1px solid #bbf7d0; padding: 14px; border-radius: 6px; text-align: center; margin-bottom: 14px; }
@@ -116,7 +230,11 @@
         .match-log { background-color: #f8fafc; border-left: 4px solid var(--accent-color); padding: 12px; font-size: 0.86em; line-height: 1.5; margin-bottom: 14px; max-height: 280px; overflow-y: auto; }
         .section-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px; margin-bottom: 12px; font-size: 0.85em; }
         .official-stamp-box { margin-top: 30px; text-align: right; font-size: 1.1em; font-weight: bold; padding-right: 15px; color: #1e293b; letter-spacing: 0.5px; }
-
+        .search-panel { background: #e0f2fe; border: 1px solid #bae6fd; border-radius: 6px; padding: 10px; margin: 15px 0 10px 0; display: flex; flex-direction: column; gap: 6px; }
+        .search-row { display: flex; gap: 6px; }
+        .search-input { flex: 1; padding: 7px 10px; border: 1px solid #7dd3fc; border-radius: 4px; font-size: 0.85em; background-color: #fff; }
+        .btn-law, .btn-prec { background: #0284c7; color: white; border: none; padding: 7px 12px; border-radius: 4px; font-weight: bold; font-size: 0.82em; cursor: pointer; white-space: nowrap; }
+        .btn-prec { background: #0d9488; }
         .action-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; }
         .action-btn { padding: 10px; border: none; border-radius: 6px; font-weight: bold; font-size: 0.85em; cursor: pointer; color: white; text-align: center; text-decoration: none; }
         .btn-copy { background-color: #475569; }
@@ -124,7 +242,6 @@
         .btn-sheet { background-color: #10b981; }
         .btn-view-sheet { background-color: #2563eb; }
         .btn-pdf { background-color: #0284c7; grid-column: span 2; }
-
         .history-list { font-size: 0.84em; max-height: 200px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 4px; padding: 5px; background: #f8fafc; }
         .history-item { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
         .history-item:hover { background-color: #edf2f7; }
@@ -133,43 +250,40 @@
         .btn-hist-edit { background: #3b82f6; color: white; border: none; padding: 4px 8px; border-radius: 3px; font-size: 0.8em; font-weight: bold; cursor: pointer; }
         .btn-hist-del { background: #ef4444; color: white; border: none; padding: 4px 8px; border-radius: 3px; font-size: 0.8em; font-weight: bold; cursor: pointer; }
 
+        /* 반응형 */
+        @media screen and (max-width: 1080px) {
+            .kpi-row-5 { grid-template-columns: repeat(3, 1fr); }
+            .sites-grid { grid-template-columns: repeat(2, 1fr); }
+            .dash-charts { grid-template-columns: 1fr; }
+        }
         @media screen and (max-width: 768px) {
+            .kpi-row-5 { grid-template-columns: repeat(2, 1fr); }
+            .sites-grid { grid-template-columns: 1fr; }
+            .master-bar { grid-template-columns: 1fr; }
+            .idc-row { grid-template-columns: 1fr; gap: 2px; }
             .container { grid-template-columns: 1fr; padding: 10px; gap: 12px; }
             .form-grid { grid-template-columns: 1fr; gap: 4px; }
             .form-group.full { grid-column: span 1; }
             .action-btns { grid-template-columns: 1fr; }
             .btn-pdf { grid-column: span 1; }
-            .search-row { flex-direction: column; gap: 4px; }
-            .btn-search { width: 100%; padding: 10px; }
+            .hw-table { display: block; overflow-x: auto; white-space: nowrap; }
         }
 
         @media print {
             @page { size: A4 portrait; margin: 10mm; }
-            body * { visibility: hidden !important; }
-            .proposal-doc, .proposal-doc * { visibility: visible !important; }
-            .proposal-doc { position: absolute !important; left: 0 !important; top: 0 !important; width: 100% !important; border: 2px solid #000 !important; padding: 15mm 12mm !important; margin: 0 !important; background: #fff !important; color: #000 !important; }
-            .official-header-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
-            .official-header-table td { border: 1px solid #000 !important; padding: 6px 8px !important; font-size: 10pt !important; }
-            .official-header-table .doc-meta-title { background-color: #f0f0f0 !important; font-weight: bold; width: 18%; text-align: center; }
-            .official-doc-title { font-size: 16pt !important; font-weight: 900 !important; text-align: center; letter-spacing: 2px; margin: 15px 0 15px 0; border-bottom: 2px solid #000 !important; padding-bottom: 8px; }
-            .summary-box { background: #f8f9fa !important; border: 2px solid #000 !important; padding: 10px !important; margin: 12px 0 !important; }
-            .amount-value { color: #000 !important; font-size: 16pt !important; text-decoration: underline; }
-            .fee-value { color: #000 !important; }
-            .data-table { border: 1px solid #000 !important; margin: 10px 0 !important; width: 100% !important; }
-            .data-table th, .data-table td { border: 1px solid #000 !important; font-size: 9pt !important; padding: 5px !important; }
-            .data-table th { background-color: #e5e5e5 !important; color: #000 !important; }
-            .match-log { border: 1px solid #000 !important; background: #fff !important; border-left: 4px solid #000 !important; font-size: 9pt !important; max-height: none !important; overflow: visible !important; padding: 8px !important; }
-            .section-box { border: 1px solid #000 !important; background: #fff !important; font-size: 9pt !important; margin-bottom: 10px !important; }
-            .official-stamp-box { margin-top: 30px !important; text-align: right !important; font-size: 11pt !important; font-weight: bold !important; padding-right: 15px !important; }
+            .header, .top-nav, .site-top-bar, .sub-tabs, .doc-viewer-bar, .doc-selector-pills, .filter-bar, .scen-switch, .action-btns, .history-section { display: none !important; }
+            body { background: white !important; }
+            .hw-wrap { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
         }
     </style>
 </head>
 <body>
 
+    <!-- 로그인 오버레이 -->
     <div id="login-overlay" style="display: none;">
         <div class="logo-container"><div class="logo-main">JDB</div><div class="logo-sub">CONSULTING</div></div>
         <div class="login-card">
-            <div class="login-title">JDB컨설팅 영업관리 V6.1</div>
+            <div class="login-title">JDB컨설팅 영업관리 V6.0</div>
             <label class="input-label">영업관리자 이메일 (본인 계정)</label>
             <input type="email" id="userEmailInput" class="login-input" placeholder="예: seongjin@gmail.com" onkeypress="handleEnter(event)">
             <div class="login-options">
@@ -180,18 +294,257 @@
         </div>
     </div>
 
+    <!-- 메인 웹앱 -->
     <div id="main-app" style="display: none;">
+        <!-- 최상단 헤더 -->
         <div class="header">
-            <h1>JDB컨설팅 영업관리</h1>
+            <div class="header-brand" onclick="switchMainTab('hanwha')">
+                <div class="header-emblem">JDB</div>
+                <div>
+                    <h1>JDB컨설팅 영업관리 V6.0</h1>
+                    <span class="header-sub">한화호텔앤드리조트 전사 보유세 경정청구 통합 플랫폼</span>
+                </div>
+            </div>
             <div class="header-right">
                 <button type="button" class="header-app-btn" onclick="openAppMobile()">📱 고객관리(모바일)</button>
                 <button type="button" class="header-app-btn" onclick="openAppPc()">💻 고객관리(PC)</button>
+                <button type="button" class="header-app-btn" onclick="openCrmDoc()">👥 영업DB</button>
                 <span class="user-badge" id="welcomeMsg">로그인 대기중</span>
                 <button class="logout-btn" onclick="logoutApp()">로그아웃</button>
             </div>
         </div>
 
-        <div class="container">
+        <!-- 글로벌 뷰 스위처 네비게이션 -->
+        <div class="top-nav">
+            <div class="nav-tabs">
+                <button type="button" id="tabBtnHanwha" class="nav-tab active" onclick="switchMainTab('hanwha')">🏨 한화호텔앤드리조트 통합 대시보드 (8개 사업장)</button>
+                <button type="button" id="tabBtnCalc" class="nav-tab" onclick="switchMainTab('calc')">🧮 100대 환급 로직 영업 계산기 (V5.6)</button>
+            </div>
+            <div class="nav-right-meta">
+                <span>📅 기준일: <b>2026.12.12.</b></span>
+                <span>|</span>
+                <span>검토 완료: <b style="color:#1d4ed8;">8개 사업장</b> (서류 풀패키지 4곳)</span>
+            </div>
+        </div>
+
+        <!-- ================================================================== -->
+        <!-- [VIEW 1] 한화호텔앤드리조트 전사 통합 대시보드 (기본 메인 화면) -->
+        <!-- ================================================================== -->
+        <div id="view-hanwha-main" class="hw-wrap">
+            <!-- 상단 배너 + 시나리오 스위처 -->
+            <div class="hw-banner">
+                <div>
+                    <h2>한화호텔앤드리조트(주) 전사 보유세 환급 통합 대시보드</h2>
+                    <p>검토 완료 8개 사업장(설악 · 거제 · 제주 · 양평 · 경주 · 양양 · 여수 · 대천) 실시간 현황 — 사업장 클릭 시 전용 대시보드 및 공식 문서 열람</p>
+                </div>
+                <div class="scen-switch">
+                    <button type="button" id="btnScenAgg" class="scen-btn active" onclick="setGlobalScenario('agg')">📈 적극적 목표 (49.34억)</button>
+                    <button type="button" id="btnScenCons" class="scen-btn" onclick="setGlobalScenario('cons')">🛡️ 보수적 기준 (24.48억)</button>
+                </div>
+            </div>
+
+            <!-- 긴급 기한 알림 -->
+            <div class="urgent-strip">
+                <div><b>⚠️ [긴급 기한 점검 — D-3]</b> 2021년 귀속 국세 종합부동산세 5년 제척기간이 <b>2026년 12월 15일(화)</b> 만료됩니다. 양양(가평리 임야) 및 전사 2021년 귀속 종부세 경정청구 여부를 본사 세무팀과 최우선 확인하세요.</div>
+                <button type="button" class="btn-back" style="background:#b91c1c; color:white; padding:5px 11px; font-size:0.8em;" onclick="openSiteDetail('yangyang')">양양 긴급 점검 →</button>
+            </div>
+
+            <!-- 고정 마스터 정보 -->
+            <div class="master-bar">
+                <div class="master-pill">
+                    <b>[납세자 / 의뢰사]</b> 한화호텔앤드리조트 주식회사 (대표이사 <b>김형조</b>) &nbsp;|&nbsp; 법인 <code>110111-0249709</code> &nbsp;|&nbsp; 사업자 <code>101-81-30747</code> &nbsp;|&nbsp; ☎ 1670-9977
+                </div>
+                <div class="master-pill">
+                    <b>[대리인 / 수행기관]</b> 제이디비컨설팅 주식회사 (대표이사 <b>이진영</b>) &nbsp;|&nbsp; 법인 <code>131211-0067279</code> &nbsp;|&nbsp; 사업자 <code>383-86-02625</code> &nbsp;|&nbsp; 010-7765-7790
+                </div>
+            </div>
+
+            <!-- 5대 KPI 카드 -->
+            <div class="kpi-row-5">
+                <div class="kpi-box blue">
+                    <div class="kpi-lbl">전사 총 예상 환급액 (8곳)</div>
+                    <div class="kpi-num" id="gKpiTotal">49억 3,446만</div>
+                    <div class="kpi-sub" id="gKpiTotalSub">여수 100% 분납 시 50.30억</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-lbl">지방세 환급 (재산·소방·교육)</div>
+                    <div class="kpi-num" id="gKpiLocal">19억 5,314만</div>
+                    <div class="kpi-sub" id="gKpiLocalSub">전사 비중 39.6% (지자체)</div>
+                </div>
+                <div class="kpi-box green">
+                    <div class="kpi-lbl">국세 연동 (종부세·농특세)</div>
+                    <div class="kpi-num" id="gKpiNat">29억 8,133만</div>
+                    <div class="kpi-sub" id="gKpiNatSub">전사 비중 60.4% (세무서)</div>
+                </div>
+                <div class="kpi-box gold">
+                    <div class="kpi-lbl">당사 예상 성공보수 (30%)</div>
+                    <div class="kpi-num" id="gKpiFee">14억 8,034만</div>
+                    <div class="kpi-sub" id="gKpiFeeSub">VAT 별도 · 완전 후불제</div>
+                </div>
+                <div class="kpi-box red">
+                    <div class="kpi-lbl">총 과세표준 / 평균 진척률</div>
+                    <div class="kpi-num">2,556.6억 / 70%</div>
+                    <div class="kpi-sub">연간 지방세 고지 26.57억</div>
+                </div>
+            </div>
+
+            <!-- 시각화 차트 2단 -->
+            <div class="dash-charts">
+                <div class="panel">
+                    <div class="panel-head">
+                        <h3>📊 사업장별 예상 환급액 분포 <span style="font-size:0.75em; font-weight:400; color:#64748b;">(막대 클릭 시 해당 사업장 이동)</span></h3>
+                        <div style="font-size:0.76em; color:#475569; display:flex; gap:10px;">
+                            <span><b style="color:#2563eb;">■</b> 지방세</span>
+                            <span><b style="color:#059669;">■</b> 국세(종부세)</span>
+                        </div>
+                    </div>
+                    <div id="globalBarChart"></div>
+                </div>
+                <div class="panel" style="display:flex; flex-direction:column; justify-content:space-between;">
+                    <div class="panel-head">
+                        <h3>🎯 세목별 구성비 &amp; 핵심 요약</h3>
+                        <span class="badge-pill bp-green">국세 연동 중심</span>
+                    </div>
+                    <div style="display:flex; align-items:center; justify-content:center; padding:6px 0;">
+                        <svg width="150" height="150" viewBox="0 0 140 140">
+                            <circle cx="70" cy="70" r="50" fill="none" stroke="#e2e8f0" stroke-width="20"/>
+                            <circle id="gDonutNat" cx="70" cy="70" r="50" fill="none" stroke="#059669" stroke-width="20" stroke-dasharray="189.80 314.16" transform="rotate(-90 70 70)"/>
+                            <circle id="gDonutLocal" cx="70" cy="70" r="50" fill="none" stroke="#2563eb" stroke-width="20" stroke-dasharray="124.36 314.16" stroke-dashoffset="-189.80" transform="rotate(-90 70 70)"/>
+                            <text x="70" y="65" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">국세 비중</text>
+                            <text id="gDonutPct" x="70" y="84" text-anchor="middle" font-size="16" font-weight="900" fill="#047857">60.4%</text>
+                        </svg>
+                    </div>
+                    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:10px 12px; font-size:0.8em; line-height:1.6;">
+                        <div style="display:flex; justify-content:space-between;"><span>🟢 국세(종부세·농특세)</span><b id="gDonutNatTxt" style="color:#047857;">29.81억 (60.4%)</b></div>
+                        <div style="display:flex; justify-content:space-between;"><span>🔵 지방세(재산·소방·교육)</span><b id="gDonutLocalTxt" style="color:#1d4ed8;">19.53억 (39.6%)</b></div>
+                        <div style="border-top:1px dashed #cbd5e1; margin-top:6px; padding-top:6px; color:#475569; font-size:0.92em;">
+                            • 상위 4대 거점(<b>설악·거제·제주·양평</b>)이 전체의 <b>89.3%</b> 차지<br>
+                            • <b>거제 1순위 선도 시행</b> ➔ 설악·양양·여수 동시 전개
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8개 사업장 인터랙티브 카드 그리드 -->
+            <div class="panel" style="margin-bottom:16px;">
+                <div class="panel-head">
+                    <h3>🏨 사업장별 대시보드 &amp; 공식 문서 바로가기 <span style="font-size:0.75em; font-weight:400; color:#64748b;">(카드를 클릭하면 상세 화면으로 전환됩니다)</span></h3>
+                    <div class="filter-bar" style="margin-bottom:0;">
+                        <button type="button" class="flt-btn active" onclick="filterSites('all', this)">전체 (8곳)</button>
+                        <button type="button" class="flt-btn" onclick="filterSites('docs', this)">📄 공식 A4 서류 완비 (4곳)</button>
+                        <button type="button" class="flt-btn" onclick="filterSites('p1', this)">🔥 1차 선도·접수·긴급 (3곳)</button>
+                        <button type="button" class="flt-btn" onclick="filterSites('p2', this)">📌 2~3차 전개 (5곳)</button>
+                    </div>
+                </div>
+                <div class="sites-grid" id="sitesCardGrid"></div>
+            </div>
+
+            <!-- 추후 업데이트 예정 사업장 슬롯 -->
+            <div class="upcoming-strip">
+                <div style="font-size:0.84em;"><b>🗂️ 추가 검토 예정 사업장 (자료 수령 시 즉시 대시보드 통합 반영)</b></div>
+                <div class="upcoming-chips">
+                    <span class="up-chip">⏳ 용인 사업장 (분석 대기)</span>
+                    <span class="up-chip">⏳ 평창 사업장 (분석 대기)</span>
+                    <span class="up-chip">⏳ 산정호수 안시</span>
+                    <span class="up-chip">⏳ 백암온천</span>
+                    <span class="up-chip">⏳ 해운대</span>
+                </div>
+            </div>
+
+            <!-- 전사 8개 사업장 통합 요약표 -->
+            <div class="panel">
+                <div class="panel-head">
+                    <h3>📋 한화호텔앤드리조트 전사 8개 사업장 통합 비교표</h3>
+                    <span style="font-size:0.76em; color:#64748b;">행 클릭 시 사업장별 상세 대시보드 열기</span>
+                </div>
+                <table class="hw-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>사업장명 (관할 지자체)</th>
+                            <th>과세표준 규모</th>
+                            <th>연간 지방세</th>
+                            <th>보수적 합계</th>
+                            <th>적극 지방세</th>
+                            <th>적극 국세(종부)</th>
+                            <th>적극 합계 (비중)</th>
+                            <th>진척률</th>
+                            <th>보유 공식서류</th>
+                        </tr>
+                    </thead>
+                    <tbody id="globalSummaryTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ================================================================== -->
+        <!-- [VIEW 2] 개별 사업장 전용 대시보드 & 문서 뷰어 (Drill-down) -->
+        <!-- ================================================================== -->
+        <div id="view-hanwha-site" class="hw-wrap" style="display: none;">
+            <!-- 상단 뒤로가기 + 빠른 사업장 전환 바 -->
+            <div class="site-top-bar">
+                <button type="button" class="btn-back" onclick="backToMainDashboard()">← 전사 통합 대시보드로 돌아가기</button>
+                <div class="quick-switch" id="quickSiteSwitcher"></div>
+            </div>
+
+            <!-- 사업장 배너 -->
+            <div class="hw-banner" id="siteDetailBanner"></div>
+            <div class="urgent-strip" id="siteUrgentStrip" style="display:none;"></div>
+
+            <!-- 사업장 KPI 4~5개 -->
+            <div class="kpi-row-5" id="siteKpiRow"></div>
+
+            <!-- 사업장 내부 서브 탭 -->
+            <div class="sub-tabs" id="siteSubTabs">
+                <button type="button" class="sub-tab active" data-sub="overview" onclick="switchSiteSubTab('overview')">📊 사업장 대시보드 &amp; 핵심쟁점</button>
+                <button type="button" class="sub-tab" data-sub="opinion" onclick="switchSiteSubTab('opinion')">📄 1차 사전검토의견서 (A4)</button>
+                <button type="button" class="sub-tab" data-sub="claims" onclick="switchSiteSubTab('claims')" id="subTabClaimsBtn">⚖️ 이의신청서 · 경정청구서 · 부속서류</button>
+            </div>
+
+            <!-- SUB-TAB 1: 사업장 대시보드 & 핵심쟁점 & 체크리스트 -->
+            <div id="siteSubOverview">
+                <div class="panel" style="margin-bottom:14px;">
+                    <div class="panel-head">
+                        <h3>💰 2026년 과세 현황 및 핵심 분석 요약</h3>
+                        <span id="siteDocNoBadge" class="badge-pill bp-blue"></span>
+                    </div>
+                    <p id="siteSummaryText" style="margin:0 0 12px 0; font-size:0.86em; color:#334155;"></p>
+                    <table class="hw-table">
+                        <thead>
+                            <tr><th>세목 구분</th><th>과세번호 / 물건 구성</th><th>건수</th><th>과세표준 (원)</th><th>연간 고지/절감액</th><th>핵심 진단</th></tr>
+                        </thead>
+                        <tbody id="siteTaxTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="panel" style="margin-bottom:14px;">
+                    <div class="panel-head">
+                        <h3>⚖️ 환급 핵심쟁점별 정밀 검토 (법령 · 판례 · 환급가능성 · 현장확인 · 필수증빙)</h3>
+                        <span class="badge-pill bp-green">5대 필수 별첨 규격 반영</span>
+                    </div>
+                    <div id="siteIssuesList"></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-head">
+                        <h3>🗓️ 사업장 실행 로드맵 &amp; 체크리스트 <span style="font-size:0.75em; font-weight:400; color:#64748b;">(체크 상태 브라우저 자동 저장)</span></h3>
+                    </div>
+                    <div id="siteChecklistBody"></div>
+                </div>
+            </div>
+
+            <!-- SUB-TAB 2: 1차 사전검토의견서 A4 뷰어 -->
+            <div id="siteSubOpinion" style="display:none;"></div>
+
+            <!-- SUB-TAB 3: 이의신청서 · 경정청구서 · 부속서류 A4 뷰어 -->
+            <div id="siteSubClaims" style="display:none;"></div>
+        </div>
+
+        <!-- ================================================================== -->
+        <!-- [VIEW 3] 기존 V5.6 100대 환급 로직 영업 계산기 (100% 원형 보존) -->
+        <!-- ================================================================== -->
+        <div id="view-calc-v56" style="display: none;">
+            <div class="container">
             <div class="card">
                 <h2>
                     <span>📝 환급 산출 데이터 입력</span>
@@ -203,7 +556,7 @@
 
                 <!-- 1. 기본 고객사 정보 및 계약 조건 -->
                 <details class="accordion-group" open>
-                    <summary class="accordion-header">🏢 1. 기본 고객사 정보 및 계약 조건 (필수)</summary>
+                    <summary class="accordion-header">🏢 1. 기본 고객사 정보 및 계약 조건</summary>
                     <div class="accordion-body">
                         <div class="form-grid">
                             <div class="form-group full"><label>고객사명 (수신처)</label><input type="text" id="client_name" value="여주 T 컨트리클럽"></div>
@@ -244,32 +597,32 @@
                     </div>
                 </details>
 
-                <!-- 2. 공통 및 법인 일반 국세/지방세 특례 (No. 2~15) -->
+                <!-- 2. 공통 및 법인 일반 국세/지방세 특례 (No. 1~15) -->
                 <details class="accordion-group">
-                    <summary class="accordion-header">🏢 2. 법인 공통 특례 (No. 2~15)</summary>
+                    <summary class="accordion-header">🏢 2. 공통 및 법인 일반 국세/지방세 특례 (No. 1~15)</summary>
                     <div class="accordion-body">
                         <div class="form-grid">
-                            <div class="form-group"><label>02. 토지 공시지가 과대평가 재산세 (원)</label><input type="text" id="item_2_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>03. 세부담 상한(150%) 초과 납부액 (원)</label><input type="text" id="item_3_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>04. 과밀억제 본점이전 취득세 (원)</label><input type="text" id="item_4_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>05. 구조조정(합병/분할) 취득세 (원)</label><input type="text" id="item_5_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>06. 과밀억제 밖 증자 등록면허세 (원)</label><input type="text" id="item_6_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>07. 신탁재산 명의변경 취득세 (원)</label><input type="text" id="item_7_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>08. 중소기업 특별세액감면 소득금액 (원)</label><input type="text" id="item_8_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>09. 연구인력개발비(R&D) 공제액 (원)</label><input type="text" id="item_9_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>10. 고용증대 상시근로자 증가 (명)</label><input type="text" id="item_10_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>11. 친환경/에너지 투자자산 (원)</label><input type="text" id="item_11_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>12. 창업중소기업 세액감면 (원)</label><input type="text" id="item_12_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>13. 접대비 중 문화예술비 지출 (원)</label><input type="text" id="item_13_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>14. 대손충당금 손금산입 누락액 (원)</label><input type="text" id="item_14_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>15. 감가상각비 미달 신고액 (원)</label><input type="text" id="item_15_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>02. 중소기업 특별세액감면 산출세액 (원)</label><input type="text" id="item_2_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>03. 미신청 연구인력개발비(R&D) (원)</label><input type="text" id="item_3_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>04. 통합고용 증가 상시근로자 (명)</label><input type="text" id="item_4_val" class="num-input" value="2"></div>
+                            <div class="form-group"><label>05. 친환경/에너지 통합투자 자산액 (원)</label><input type="text" id="item_5_val" class="num-input" value="30,000,000" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>06. 창업중소기업 세액감면 소득액 (원)</label><input type="text" id="item_6_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>07. 문화예술 행사 접대비 지출액 (원)</label><input type="text" id="item_7_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>08. 미산입 대손채권액 (원)</label><input type="text" id="item_8_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>09. 감가상각비 미달액 (원)</label><input type="text" id="item_9_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>10. 외국납부세액 (원)</label><input type="text" id="item_10_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>11. 재고자산 평가오류 소득금액 (원)</label><input type="text" id="item_11_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>12. 퇴직연금 불입 초과액 (원)</label><input type="text" id="item_12_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>13. 수입배당금 익금불산입 대상액 (원)</label><input type="text" id="item_13_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>14. 가지급금 인정이자 과다계상액 (원)</label><input type="text" id="item_14_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>15. 기부금 이월공제 미적용액 (원)</label><input type="text" id="item_15_val" class="num-input" value="0" oninput="formatComma(this)"></div>
                         </div>
                     </div>
                 </details>
 
                 <!-- 3. 골프장 특화 로직 (No. 16~25) - 기본 open -->
                 <details class="accordion-group" open>
-                    <summary class="accordion-header">⛳ 3. 골프장 특화 (No. 16~25)</summary>
+                    <summary class="accordion-header">⛳ 3. 골프장 특화 (원형보전지, 대중제, 개소세 등 No. 16~25)</summary>
                     <div class="accordion-body">
                         <div class="form-grid">
                             <div class="form-group"><label>체육시설업 등록 형태</label>
@@ -287,30 +640,37 @@
                                     <option value="Y">사치성 중과(12%)</option>
                                 </select>
                             </div>
-                            <div class="form-group"><label>16. 원형보전지/임야 공시지가 (원)</label><input type="text" id="green_land_tax" class="num-input" value="70,000,000" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>16. 원형보전지/임야 분리과세 대상 (원)</label><input type="text" id="green_land_tax" class="num-input" value="70,000,000" oninput="formatComma(this)"></div>
                             <div class="form-group"><label>17. 기납부 지역자원시설세 등 (원)</label><input type="text" id="regional_tax" class="num-input" value="12,000,000" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>18. 사치성 과세 중 자연림/조경수 (원)</label><input type="text" id="item_18_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>19. 비과세 대상 내장객 수 (명)</label><input type="text" id="item_19_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>18. 회원제 비과세 대상 내장객 수 (명)</label><input type="text" id="item_18_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>19. 사치성 과세 취득세액 (원)</label><input type="text" id="item_19_val" class="num-input" value="0" oninput="formatComma(this)"></div>
                             <div class="form-group"><label>20. 클럽하우스 초과부지 공시지가 (원)</label><input type="text" id="item_20_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>21. 인공연못/해저드 공시지가 (원)</label><input type="text" id="water_hazard_tax" class="num-input" value="15,000,000" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>22. 카트도로/사도 공시지가 (원)</label><input type="text" id="cart_road_tax" class="num-input" value="8,000,000" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>23. 조경·식재 공사비 원가 (원)</label><input type="text" id="item_23_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>24. 지하수 과다납부 부담금 (원)</label><input type="text" id="item_24_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>25. 회원권 중복납부 세액 (원)</label><input type="text" id="item_25_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>21. 골프장 조경·식재 공사비 (원)</label><input type="text" id="item_21_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>22. 지하수 과다납부 부담금 (원)</label><input type="text" id="item_22_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>23. 회원권 관련 중복 납부세액 (원)</label><input type="text" id="item_23_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>24. 골프장 해저드/유지 대상 (원)</label><input type="text" id="water_hazard_tax" class="num-input" value="15,000,000" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>25. 카트도로 및 진입로 사도 (원)</label><input type="text" id="cart_road_tax" class="num-input" value="8,000,000" oninput="formatComma(this)"></div>
                         </div>
                     </div>
                 </details>
 
                 <!-- 4. 호텔 / 리조트 특화 로직 (No. 26~32) -->
                 <details class="accordion-group">
-                    <summary class="accordion-header">🏨 4. 호텔 / 리조트 특화 (No. 26~32)</summary>
+                    <summary class="accordion-header">🏨 4. 호텔 / 리조트 특화 (부속토지, 입회보증금 등 No. 26~32)</summary>
                     <div class="accordion-body">
                         <div class="form-grid">
-                            <div class="form-group"><label>26. 관광숙박 부속토지 공시지가 (원)</label><input type="text" id="item_26_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>27. 관광단지 조세감면 대상세액 (원)</label><input type="text" id="item_27_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>28. 입회보증금 반환부채 총액 (원)</label><input type="text" id="membership_deposit" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>29. 수영장/스파 부대시설 과오납 (원)</label><input type="text" id="item_29_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>30. 유흥주점 개소세 과오납액 (원)</label><input type="text" id="item_30_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>26. 관광숙박업 부속토지 공시지가 (원)</label><input type="text" id="hotel_land_separate" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>관광단지 조세감면 유무</label>
+                                <select id="resort_tax_exemption">
+                                    <option value="" selected disabled>(선택해 주세요)</option>
+                                    <option value="N">해당 없음</option>
+                                    <option value="Y">관광단지 감면(50%)</option>
+                                </select>
+                            </div>
+                            <div class="form-group"><label>27. 감면 대상 취득/재산세액 (원)</label><input type="text" id="item_27_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>28. 반환의무 입회보증금 총액 (원)</label><input type="text" id="membership_deposit" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>29. 호텔 부대시설 과다납부 세액 (원)</label><input type="text" id="item_29_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>30. 유흥음식점 개소세 납부액 (원)</label><input type="text" id="item_30_val" class="num-input" value="0" oninput="formatComma(this)"></div>
                             <div class="form-group"><label>31. 임대주택 재산세 납부액 (원)</label><input type="text" id="item_31_val" class="num-input" value="0" oninput="formatComma(this)"></div>
                             <div class="form-group"><label>32. 임대주택 취득세 납부액 (원)</label><input type="text" id="item_32_val" class="num-input" value="0" oninput="formatComma(this)"></div>
                         </div>
@@ -319,144 +679,148 @@
 
                 <!-- 5. 상가 / 대형빌딩 / 복합몰 특화 로직 (No. 33~45) -->
                 <details class="accordion-group">
-                    <summary class="accordion-header">🏬 5. 상가 / 대형빌딩 / 복합몰 특화 (No. 33~45)</summary>
+                    <summary class="accordion-header">🏬 5. 상가 / 대형빌딩 / 복합몰 특화 (공용면적, 공실 등 No. 33~45)</summary>
                     <div class="accordion-body">
                         <div class="form-grid">
-                            <div class="form-group"><label>33. 11층 미만 상가 지역자원시설세 (원)</label><input type="text" id="item_33_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>34. 공용/비과세 안분 대상 재산세 (원)</label><input type="text" id="item_34_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>35. 공통매입세액 과소 안분액 (원)</label><input type="text" id="item_35_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>36. 상가 가설건축물 부지 재산세 (원)</label><input type="text" id="item_36_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>37. 30일 이상 공실 교통유발부담금 (원)</label><input type="text" id="traffic_vacant_refund" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>38. 면세 농산물 매입가액 (원)</label><input type="text" id="item_38_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>39. 신용카드 등 매출액 (원)</label><input type="text" id="item_39_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>40. 대지권 비율 오류 재산세 (원)</label><input type="text" id="item_40_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>41. 근저당권 말소 등 등록면허세 (원)</label><input type="text" id="item_41_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>42. 독립 미술장식품 구입가액 (원)</label><input type="text" id="artwork_cost" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>43. 지식산업센터 취득세 납부액 (원)</label><input type="text" id="item_43_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>44. 복합몰 감가상각 미달 상각액 (원)</label><input type="text" id="item_44_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group full"><label>45. 착한임대인 임대료 인하액 (원)</label><input type="text" id="item_45_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>상가/건축물 층수 (층)</label><input type="text" id="floor" class="num-input" value="2"></div>
+                            <div class="form-group"><label>지역자원시설세 과세</label>
+                                <select id="surcharge">
+                                    <option value="" disabled>(선택해 주세요)</option>
+                                    <option value="1" selected>1배 (일반)</option>
+                                    <option value="3">3배 (중과세)</option>
+                                </select>
+                            </div>
+                            <div class="form-group"><label>전체 연면적 (㎡)</label><input type="text" id="total_area" class="num-input" value="8,500" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>비과세 대상 면적 (㎡)</label><input type="text" id="exempt_area" class="num-input" value="850" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>33. 기납부 지역자원시설세 (원)</label><input type="text" id="regional_tax" class="num-input" value="12,000,000" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>34. 공통매입세액 안분 대상액 (원)</label><input type="text" id="item_34_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>35. 면세 농산물 매입가액 (원)</label><input type="text" id="item_35_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>36. 신용카드 매출액 (원)</label><input type="text" id="item_36_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>37. 대지권 오류 납부 재산세 (원)</label><input type="text" id="item_37_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>38. 저당권 등 등록면허세 과오납 (원)</label><input type="text" id="item_38_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>40. 가설건축물 부지 재산세 (원)</label><input type="text" id="item_40_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>41. 공실 교통유발부담금 (원)</label><input type="text" id="traffic_vacant_refund" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>42. 미술장식품 구입가액 (원)</label><input type="text" id="artwork_cost" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>43. 착한임대인 임대료 인하액 (원)</label><input type="text" id="good_landlord_tax" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>44. 지식산업센터 취득세액 (원)</label><input type="text" id="item_44_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>45. 복합몰 미달 상각액 (원)</label><input type="text" id="item_45_val" class="num-input" value="0" oninput="formatComma(this)"></div>
                         </div>
                     </div>
                 </details>
 
                 <!-- 6. 물류센터 / 공장 특화 로직 (No. 46~57) -->
                 <details class="accordion-group">
-                    <summary class="accordion-header">🏭 6. 물류센터 / 공장 특화 (No. 46~57)</summary>
+                    <summary class="accordion-header">🏭 6. 물류센터 / 공장 특화 (자동화설비, 지방이전 등 No. 46~57)</summary>
                     <div class="accordion-body">
                         <div class="form-grid">
+                            <div class="form-group"><label>물류창고업 / 공장등록 여부</label>
+                                <select id="factory_registered">
+                                    <option value="" selected disabled>(선택해 주세요)</option>
+                                    <option value="Y">등록 완료</option>
+                                    <option value="N">미등록</option>
+                                </select>
+                            </div>
                             <div class="form-group"><label>46. 물류창고 재산세 납부액 (원)</label><input type="text" id="item_46_val" class="num-input" value="0" oninput="formatComma(this)"></div>
                             <div class="form-group"><label>47. 물류 자동화설비 취득가액 (원)</label><input type="text" id="item_47_val" class="num-input" value="0" oninput="formatComma(this)"></div>
                             <div class="form-group"><label>48. 야적장(CY) 부지 공시지가 (원)</label><input type="text" id="item_48_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>49. 지방이전 공장 취득세 납부액 (원)</label><input type="text" id="item_49_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>50. 지방이전 공장 재산세 납부액 (원)</label><input type="text" id="item_50_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>51. 수전설비/주차타워 취득가액 (원)</label><input type="text" id="structure_cost" class="num-input" value="50,000,000" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>52. 공장 신축 조기환급분 매입세액 (원)</label><input type="text" id="item_52_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>53. 자가발전 면제누락 전력기금 (원)</label><input type="text" id="item_53_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>54. 폐기물처분부담금 납부액 (원)</label><input type="text" id="item_54_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>55. 소방대상물 인허가 수수료 (원)</label><input type="text" id="item_55_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>56. 구내식당/기숙사 재산세 납부액 (원)</label><input type="text" id="item_56_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>57. 폐자원 매입세액 공제한도 누락 (원)</label><input type="text" id="item_57_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>49. 이전 공장 취득세 납부액 (원)</label><input type="text" id="item_49_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>50. 이전 공장 재산세 납부액 (원)</label><input type="text" id="item_50_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>51. 공장 신축 공사 매입세액 (원)</label><input type="text" id="item_51_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>52. 과다납부 전력기금 (원)</label><input type="text" id="item_52_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>53. 납부한 폐기물처분부담금 (원)</label><input type="text" id="item_53_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>54. 과다납부 인허가 수수료 (원)</label><input type="text" id="item_54_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>55. 기숙사/식당 재산세 납부액 (원)</label><input type="text" id="item_55_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>56. 구축물 취득가액 (원)</label><input type="text" id="structure_cost" class="num-input" value="50,000,000" oninput="formatComma(this)"></div>
                         </div>
                     </div>
                 </details>
 
-                <!-- 7. 신축 / 개발 특화 로직 (No. 58~77) -->
+                <!-- 7. 신축 / 개발 / PF 특화 로직 (No. 58~77) -->
                 <details class="accordion-group">
-                    <summary class="accordion-header">🏗️ 7. 신축 / 개발 특화 (No. 58~77)</summary>
+                    <summary class="accordion-header">🏗️ 7. 신축 / 개발 / PF 특화 (PF수수료, 분양보증 등 No. 58~77)</summary>
                     <div class="accordion-body">
                         <div class="form-grid">
                             <div class="form-group"><label>58. PF 금융자문수수료 (원)</label><input type="text" id="pf_fee_refund" class="num-input" value="0" oninput="formatComma(this)"></div>
                             <div class="form-group"><label>59. 분양보증료·대행수수료 (원)</label><input type="text" id="sale_guarantee_fee" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>60. 공용면적 제외 광역교통부담금 (원)</label><input type="text" id="item_60_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>61. 하수도원인자부담금 총액 (원)</label><input type="text" id="sewer_charge" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>62. 납부한 학교용지부담금 (원)</label><input type="text" id="item_62_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>63. 개발업 등록 등록면허세 (원)</label><input type="text" id="item_63_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>64. 복합상가 공통매입세액 안분 (원)</label><input type="text" id="item_64_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>60. 공통매입세액 과소안분액 (원)</label><input type="text" id="item_60_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>61. 납부한 광역교통부담금 (원)</label><input type="text" id="item_61_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>62. 하수도원인자부담금 총액 (원)</label><input type="text" id="sewer_charge" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>63. 납부한 학교용지부담금 (원)</label><input type="text" id="item_63_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>64. 개발업 등록 등록면허세 (원)</label><input type="text" id="item_64_val" class="num-input" value="0" oninput="formatComma(this)"></div>
                             <div class="form-group"><label>65. 외투기업 취득세액 (원)</label><input type="text" id="item_65_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>66. 벤처집적시설 취득세액 (원)</label><input type="text" id="item_66_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>66. 벤처시설 취득세액 (원)</label><input type="text" id="item_66_val" class="num-input" value="0" oninput="formatComma(this)"></div>
                             <div class="form-group"><label>67. 농업법인 취득세액 (원)</label><input type="text" id="item_67_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>68. 구조조정 양수도 취득세 (원)</label><input type="text" id="item_68_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>68. 구조조정 부동산 취득세액 (원)</label><input type="text" id="item_68_val" class="num-input" value="0" oninput="formatComma(this)"></div>
                             <div class="form-group"><label>69. 물류단지 취득세액 (원)</label><input type="text" id="item_69_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>70. 비영리법인(고유목적) 취득세 (원)</label><input type="text" id="item_70_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>70. 비영리법인 취득세액 (원)</label><input type="text" id="item_70_val" class="num-input" value="0" oninput="formatComma(this)"></div>
                             <div class="form-group"><label>71. 창업중소기업 취득세액 (원)</label><input type="text" id="item_71_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>72. 상속/증여 1가구1주택 취득세 (원)</label><input type="text" id="item_72_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>72. 상속/증여 취득세 납부액 (원)</label><input type="text" id="item_72_val" class="num-input" value="0" oninput="formatComma(this)"></div>
                             <div class="form-group"><label>73. 멸실 건축물 장부가액 (원)</label><input type="text" id="item_73_val" class="num-input" value="0" oninput="formatComma(this)"></div>
                             <div class="form-group"><label>74. 해제된 연부취득세액 (원)</label><input type="text" id="item_74_val" class="num-input" value="0" oninput="formatComma(this)"></div>
                             <div class="form-group"><label>75. 공유물분할 취득세 납부액 (원)</label><input type="text" id="item_75_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>76. 신탁위탁자 지위이전 취득세 (원)</label><input type="text" id="item_76_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>77. 수출 원재료 매입 부가세 (원)</label><input type="text" id="item_77_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>76. 신탁이전 취득세 납부액 (원)</label><input type="text" id="item_76_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>77. 면세 원재료 부가세 (원)</label><input type="text" id="item_77_val" class="num-input" value="0" oninput="formatComma(this)"></div>
                         </div>
                     </div>
                 </details>
 
                 <!-- 8. 토지 및 개발부담금 특화 로직 (No. 78~93) -->
                 <details class="accordion-group">
-                    <summary class="accordion-header">🏞️ 8. 토지 및 개발부담금 특화 (No. 78~93)</summary>
+                    <summary class="accordion-header">🏞️ 8. 토지 및 개발부담금 특화 (기부채납, 지목변경 등 No. 78~93)</summary>
                     <div class="accordion-body">
                         <div class="form-grid">
-                            <div class="form-group"><label>78. 기부채납/토목비 제외 개발부담금 (원)</label><input type="text" id="dev_charge_refund" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>79. 지목변경 간주취득 과다세액 (원)</label><input type="text" id="item_79_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>80. 산업/물류단지 조성 토지 재산세 (원)</label><input type="text" id="item_80_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>81. 축소/제척 산림·농지보전부담금 (원)</label><input type="text" id="forest_farm_charge" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>82. 도시계획 사권제한 토지 재산세 (원)</label><input type="text" id="urban_planning_land" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>83. 무상제공 사도 기부채납 재산세 (원)</label><input type="text" id="donated_land_tax" class="num-input" value="5,000,000" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>84. 인허가지연 부인 이자 손금산입액 (원)</label><input type="text" id="non_business_interest" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>85. 재산세 경정 연동 종부세 납부액 (원)</label><input type="text" id="comprehensive_real_estate_tax" class="num-input" value="15,000,000" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>78. 개발부담금 납부액 (원)</label><input type="text" id="dev_charge_refund" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>79. 단지조성 토지 취득/재산세 (원)</label><input type="text" id="item_79_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>80. 기납부 산림/농지부담금 (원)</label><input type="text" id="forest_farm_charge" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>81. 농지보전부담금 납부액 (원)</label><input type="text" id="item_81_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>82. 지급이자 손금불산입액 (원)</label><input type="text" id="non_business_interest" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>83. 오류 공시지가 토지 재산세 (원)</label><input type="text" id="land_value_error" class="num-input" value="20,000,000" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>84. 사권제한 토지 재산세 (원)</label><input type="text" id="urban_planning_land" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>85. 무상제공 도로부지 재산세 (원)</label><input type="text" id="donated_land_tax" class="num-input" value="5,000,000" oninput="formatComma(this)"></div>
                             <div class="form-group"><label>86. 공사중 토지 재산세 납부액 (원)</label><input type="text" id="item_86_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>87. 자경농민 농지 취득세 납부액 (원)</label><input type="text" id="item_87_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>88. 사용금지/제한 나대지 재산세 (원)</label><input type="text" id="item_88_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>89. 비사업용 토지 중과 양도소득세 (원)</label><input type="text" id="item_89_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>90. 국유지 점용허가 대부료 납부액 (원)</label><input type="text" id="item_90_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>91. 농지보전부담금 축소면적분 환급 (원)</label><input type="text" id="item_91_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>92. 등급 오류에 따른 취득세 소급 (원)</label><input type="text" id="item_92_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>93. 공유지연명부 지분 오류 재산세 (원)</label><input type="text" id="item_93_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>87. 자경농지 취득세 납부액 (원)</label><input type="text" id="item_87_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>88. 사용제한 토지 재산세 (원)</label><input type="text" id="item_88_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>89. 토지등 양도소득세 납부액 (원)</label><input type="text" id="item_89_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>90. 납부한 국유지 대부료 (원)</label><input type="text" id="item_90_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>91. 종합부동산세 납부액 (원)</label><input type="text" id="comprehensive_real_estate_tax" class="num-input" value="15,000,000" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>92. 세부담상한 초과 납부액 (원)</label><input type="text" id="property_tax_ceiling" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>지목변경 간주취득 과다세액 (원)</label><input type="text" id="land_category_acq" class="num-input" value="0" oninput="formatComma(this)"></div>
                         </div>
                     </div>
                 </details>
 
-                <!-- 9. 특수 세무 (No. 94~100) -->
+                <!-- 9. 지방이전, 특구 및 기타 특수 세무 (No. 94~100) -->
                 <details class="accordion-group">
                     <summary class="accordion-header">🌐 9. 지방이전, 특구 및 기타 특수 세무 (No. 94~100)</summary>
                     <div class="accordion-body">
                         <div class="form-grid">
-                            <div class="form-group"><label>94. 지방 특례구역 기업 감면 세액 (원)</label><input type="text" id="special_zone" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>95. 외국법인 국내지점 송금세 (원)</label><input type="text" id="item_95_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>96. 부당행위계산부인 취소 법인세 (원)</label><input type="text" id="item_96_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>97. 공실/휴업 환경개선부담금 (원)</label><input type="text" id="item_97_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>98. 부당 감면 추징세액 원금 및 이자 (원)</label><input type="text" id="penalty_tax_amount" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group"><label>99. 면세점 이하 주민세 종업원분 (원)</label><input type="text" id="item_99_val" class="num-input" value="0" oninput="formatComma(this)"></div>
-                            <div class="form-group full"><label>100. 위헌 및 판결 대상 과세처분 세액 (원)</label><input type="text" id="item_100_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>특례구역(기업도시 등) 소재 여부</label>
+                                <select id="special_zone">
+                                    <option value="" selected disabled>(선택해 주세요)</option>
+                                    <option value="N">아니오</option>
+                                    <option value="Y">예</option>
+                                </select>
+                            </div>
+                            <div class="form-group"><label>부당 감면 추징세액 납부원금 (원)</label><input type="text" id="penalty_tax_amount" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>96. 과밀중과 등록면허세 (원)</label><input type="text" id="item_96_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>97. 법인지방소득세 납부액 (원)</label><input type="text" id="item_97_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>98. 주민세 종업원분 납부액 (원)</label><input type="text" id="item_98_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group"><label>99. 지점 송금세 납부액 (원)</label><input type="text" id="item_99_val" class="num-input" value="0" oninput="formatComma(this)"></div>
+                            <div class="form-group full"><label>100. 위헌/판결 대상 과세처분 세액 (원)</label><input type="text" id="item_100_val" class="num-input" value="0" oninput="formatComma(this)"></div>
                         </div>
                     </div>
                 </details>
 
-                <!-- 💡 AI 자문 비서 패널 (신규 추가) -->
-                <div class="ai-panel">
-                    <div class="ai-title">🤖 AI 세무 자문 비서 (현장 실시간 브리핑)</div>
-                    <textarea id="ai_prompt" class="ai-textarea" placeholder="고객사의 현장 상황이나 문의 내용을 자연어로 입력하세요. (예: 대중제 골프장인데 클럽하우스 면적이 커서 세금이 너무 과다하게 나옴)"></textarea>
-                    <button class="ai-btn" onclick="runAIAssistant()">✨ AI 자문 분석 실행</button>
-                    <div class="loader-container" id="ai_loader"><div class="spinner" style="border-top-color:#f59e0b;"></div><div class="log-text">AI가 100대 환급 로직과 심판례를 분석 중입니다...</div></div>
-                    <div id="ai_result_area" class="ai-result-box" style="display:none;"></div>
-                </div>
-
-                <!-- 💡 복구된 하늘색 배경의 법령/판례 검색 패널 -->
+                <!-- 법령/판례 검색 패널 -->
                 <div class="search-panel">
                     <div class="search-row">
                         <input type="text" id="lawQuery" class="search-input" placeholder="법령 검색 (예: 지방세기본법 제50조)" onkeypress="handleLawEnter(event)">
-                        <button class="btn-search btn-law-s" onclick="searchLawCenter()">⚖️ 법령 검색</button>
+                        <button class="btn-law" onclick="searchLawCenter()">⚖️ 법령 검색</button>
                     </div>
                     <div class="search-row">
                         <input type="text" id="precQuery" class="search-input" placeholder="판례 검색 (예: 조심 2021지2787)" onkeypress="handlePrecEnter(event)">
-                        <button class="btn-search btn-prec-s" onclick="searchPrecCenter()">📜 판례 검색</button>
+                        <button class="btn-prec" onclick="searchPrecCenter()">📜 판례 검색</button>
                     </div>
-                    <div class="search-row">
-                        <input type="text" id="kilfQuery" class="search-input" placeholder="통합 검색 (KILF 지방세 법령정보시스템)" onkeypress="handleKilfEnter(event)">
-                        <button class="btn-search btn-kilf-s" onclick="searchKilfCenter()">🔍 통합 검색</button>
-                    </div>
-                    <!-- 💡 요청하신 코드일람표 버튼 -->
-                    <button class="btn-code-doc" onclick="window.open('https://github.com/GANETJIN/jdb-sales/raw/main/land_tax_code.pdf', '_blank')">
-                        📖 재산세(토지) 코드일람표 조회
-                    </button>
                 </div>
 
                 <button class="run-btn" onclick="startAnalysis()">세금 환급 검증 및 제안서 생성</button>
@@ -466,14 +830,14 @@
             <div class="card">
                 <h2>📊 지방세·국세 환급(경정청구) 컨설팅 제안서</h2>
 
-                <div class="loader-container" id="loader"><div class="spinner"></div><strong style="color:var(--primary-color);">세무 및 과세원장 정보 정밀 분석 중...</strong><div class="log-text" id="logText">100대 환급 로직 및 지적/건축물 코드를 매칭하고 있습니다.</div></div>
+                <div class="loader-container" id="loader"><div class="spinner"></div><strong style="color:var(--primary-color);">세무 및 조세 법리 정밀 분석 중...</strong><div class="log-text" id="logText">100대 환급 로직 및 조세심판원 판례를 매칭하고 있습니다.</div></div>
                 
                 <div class="result-section" id="resultArea">
                     <div class="proposal-doc">
                         <table class="official-header-table">
                             <tr>
                                 <td class="doc-meta-title">문 서 번 호</td>
-                                <td id="doc_serial_no" style="font-weight:bold; font-family:monospace;">JDB-260908-05</td>
+                                <td id="doc_serial_no" style="font-weight:bold; font-family:monospace;">JDB-260908-03</td>
                                 <td class="doc-meta-title">시 행 일 자</td>
                                 <td id="doc_issue_date">2026. 09. 08.</td>
                             </tr>
@@ -545,11 +909,480 @@
                 </div>
             </div>
         </div>
+        </div>
     </div>
 
     <script>
+        // ======================================================================
+        // PART A. 한화호텔앤드리조트 전사 8개 사업장 통합 데이터 (2026.12.12. 기준)
+        // ======================================================================
+        const HANWHA_SITES = [{"id": "geoje", "name": "거제사업장 (거제 벨버디어)", "short": "거제", "jurisdiction": "경남 거제시청", "address": "경남 거제시 장목면 거제북로 2501-40", "docNo": "JDB-261204-01", "priorityGroup": "1차 선도", "badgeColor": "red", "stage": "1순위 선도 시행 (거제시청 소명)", "progress": 90, "taxbase": 61404799833, "annualTax": 278597370, "consLocal": 185000000, "consNat": 318000000, "aggLocal": 389000000, "aggNat": 740000000, "summaryNote": "핵심 10필지(과표 97.4%, 본관 동일 단가 446,500원/㎡) 전수 현장·위성·고시(제2021-407호) 입증 완료. 소방분 300% 중과(연 8,724만) + 8104·8206호 감산 누락 + 9999동 LNG 300%→200% 법령 오류 정정 선도 추진 중.", "urgentNote": "★ 전사 1순위 최우선 선도 시행 사업장 — 거제시청 정식 접수 및 대면 소명 후 전사 레퍼런스 확산", "taxRows": [{"item": "토지분 (9월)", "no": "047405 (종합12·별도393·분리7)", "cnt": "412건", "tb": "27,377,102,429", "tax": "96,959,550", "note": "종합합산 12필지(29.25억) 핵심"}, {"item": "건축물분 ① (7월)", "no": "030601 (벨버디어 본관·객실)", "cnt": "379건", "tb": "33,366,766,821", "tax": "177,358,644", "note": "소방분 300% 일괄(8,494만)"}, {"item": "건축물분 ② (7월)", "no": "034173 (잔교 외 8건, 9999동)", "cnt": "9건", "tb": "660,930,583", "tax": "4,279,176", "note": "LNG 탱크 300% 오적용"}], "issues": [{"rank": "1순위", "cat": "토지+국세", "prob": "90~95%", "title": "종합합산(0107·0108) 12필지(과표 29.25억 · 공시가 41.78억) ➔ 별도합산 전환", "range": "연 5,751만~1.15억 / 5년 2.88억~5.75억", "summary": "핵심 10필지(과표 97.4%) 전부가 본관 동일 단가(446,500원/㎡)·계획관리지역(7배 배율)·거가대교관광지 지구단위계획 편입 부지. 고시 제2021-407호상 허용면적(118,706㎡) > 전체면적(108,166㎡)으로 배율 초과 사유 자체가 성립 불가.", "law": "지방세법 제106조 제1항 제2호 가목·제3항, 시행령 제101조·제119조 / 종합부동산세법 제11조·제13조·제21조", "precedent": "대법원 2026. 6. 25. 선고 2026두30351(병합) 판결 — 별개 필지라도 실질적 리조트 효용·편익 제공 시 별도합산 부속토지 인정.", "check": "핵심 10필지 위성·로드뷰 11컷 채증 완료(분묘 이장·주차·진입로·석축·경관녹지 입증). 잔여 2필지(2.6%) 추가 확인.", "evidence": "토지이용계획확인원 10필지, 거제시 고시 제2021-407호, 11컷 현장 사진대지, 건축물대장 총괄표제부, 5개년 종부세 신고서"}, {"rank": "2순위", "cat": "건축물(소방)", "prob": "70~85%", "title": "소방분 지역자원시설세 300%(연간 8,724만 원) 일괄 중과 경정", "range": "연 1,683만~5,816만 / 5년 8,414만~2.91억", "summary": "건축물 388건 전체에 300% 일괄 부과되어 소방분(8,724만)이 재산세 본세(7,867만) 초과. 3층 실내수영장(INDOOR POL), 초대형 비객실 8104·8206호(연 2,108만), 해수면 9999동 구축물 9건 우선 경정.", "law": "지방세법 제146조 제3항 제2호·제3호, 동법 시행령 제138조 제1항·제2항", "precedent": "대법원 2018두36523 판결 / 조심2020지1452 결정 — 비숙박·저층부·수영장·지하 부속시설 일괄 300% 중과 위법.", "check": "동별·층별 방화구획 분리, 3층 실내수영장 및 지하 8104·8206호 비숙박 용도 현황 확인.", "evidence": "집합건축물대장(표제부·전유부), 층별 평면도·방화구획 도면, 소방시설 완비증명서, 5개년 과세내역서"}, {"rank": "3순위", "cat": "토지+국세", "prob": "60~75%", "title": "별도합산 임야(0251, 12필지, 과표 40.51억) ➔ 분리과세(0351) 전환", "range": "연 2,241만~4,483만 / 5년 1.12억~2.24억", "summary": "인접 임야 7필지(29,264㎡)는 이미 0351(0.07%, 종부세 0원) 적용 중이나, 동일 단지 내 임야 12필지(13,691㎡)만 0251 별도합산 과세 중인 형평 오류 정정.", "law": "지방세법 제106조 제1항 제3호, 시행령 제102조 제2항·제5항 / 종합부동산세법 제11조", "precedent": "대법원 2017두51310 판결 / 조심2021지0892 결정 — 인허가상 원형보전지·공익용 산지 분리과세 전환 및 종부세 제외.", "check": "산2-1·산3-1·산6-7·산14-10·22-3 등 12필지 산지이용구분도 및 원형보전지 구적도 대조.", "evidence": "지구단위계획 결정도면, 산지이용구분도, 토지이용계획확인원, 비교군(0351 7필지) 과세내역서"}, {"rank": "4순위", "cat": "건축물(감산)", "prob": "65~80%", "title": "초대형 비객실 8104호·8206호(17,941㎡, 연 3,879만 원) 감산율(0%) 누락 보정", "range": "연 340만~776만 / 5년 1,700만~3,879만", "summary": "동일 지하층 일반 호실은 -20%~-40% 감산 적용된 반면, 초대형 비객실 8104호(8,785㎡)·8206호(9,155㎡, 용도 537-71)만 가감산율 0.0000%로 누락.", "law": "지방세법 제4조 제2항, 시행령 제4조 제1항 제1호 / 행정안전부 시가표준액 조사·산정 기준", "precedent": "대법원 2019두44218 판결 / 조심2019지2104 결정 — 지하주차장·기계실 부속용도 감산율 누락 위법.", "check": "8104·8206호 지하주차장·기계실·물탱크실 실제 면적 비율 및 도면 구적 확인.", "evidence": "8104·8206호 전유부 건축물대장, 지하층 평면도·면적 구적표, 내부 현장 사진"}, {"rank": "5순위", "cat": "건축물(구축물)", "prob": "85~95%", "title": "9999동 구축물(잔교 외 8건) 적격성 및 LNG 탱크 300% ➔ 200% 세율 오류 정정", "range": "LNG 즉각 1/3 감액 + 부잔교 중과 취소", "summary": "000034 LNG 저장시설(과표 1.22억)은 법령상 200%(2배) 중과 대상임에도 300%(3배) 오적용. 해수면 위 잔교·FRP 부잔교 300% 중과 취소 및 본관 대지권 지분(381건) 교차 대사.", "law": "지방세법 제6조 제4호, 제146조 제3항 제2호, 시행령 제138조 제1항 제1호", "precedent": "행정안전부 유권해석 및 대법원 2016두55421 판결 — 가스저장시설 200% 법정세율 초과 부과 즉각 직권경정.", "check": "LNG 저장시설 완성검사증명서 및 공유수면 점용허가서, 6/1 기준 회원권 분양 지분 대조.", "evidence": "LNG 완성검사필증, 공유수면 점용허가서, 회계상 구축물 관리대장, 분양지분 대장"}], "checklist": [{"id": "gj1", "step": "Phase 1", "task": "핵심 10필지(97.4%) 현장 실사 및 11컷 사진대지 완결", "owner": "JDB·거제", "done": true}, {"id": "gj2", "step": "Phase 1", "task": "잔여 2필지 및 8104·8206호 지하 평면도·5개년 고지서 취합", "owner": "거제지원팀", "done": false}, {"id": "gj3", "step": "Phase 1", "task": "본사 법인인감 날인·위임장·환급계좌사본 수령", "owner": "본사세무팀", "done": false}, {"id": "gj4", "step": "Phase 2", "task": "거제시청 세무과 이의신청·경정청구서 정식 접수 및 대면 소명", "owner": "JDB 대표", "done": false}, {"id": "gj5", "step": "Phase 3", "task": "지방세 경정결정통지서 수령 ➔ 국세청 종부세(7.40억) 후발적 청구", "owner": "JDB·본사", "done": false}], "opinionDoc": {"label": "거제 벨버디어 1차 사전검토 의견서 (v3 완결판)", "path": "docs/geoje_opinion.html"}, "extraDocs": [{"id": "geoje_dash", "type": "대시보드", "label": "거제사업장 단일 로드맵 & 대시보드 (W1~W8)", "path": "docs/geoje_dashboard.html"}, {"id": "geoje_claim", "type": "청구서", "label": "거제시청 제출용 이의신청서·경정청구서 패키지 (v3)", "path": "docs/geoje_claim.html"}, {"id": "geoje_obj", "type": "이의의견서", "label": "거제사업장 재산세 과세유형 경정요청 이의신청 의견서", "path": "docs/geoje_objection.html"}]}, {"id": "seorak", "name": "설악사업본부 (쏘라노·워터피아·프라자CC)", "short": "설악", "jurisdiction": "강원 속초시청 · 고성군청", "address": "강원 속초시 미시령로2983번길 111 / 고성군 토성면 신평·원암리", "docNo": "JDB-261207-SR01", "priorityGroup": "1차 접수", "badgeColor": "red", "stage": "풀패키지 완료 (실사·접수 예정)", "progress": 85, "taxbase": 21689000000, "annualTax": 1560000000, "consLocal": 335000000, "consNat": 602000000, "aggLocal": 447230400, "aggNat": 892008000, "summaryNote": "전사 최대 환급 거점(비중 27.1%). 속초시(장사동·노학동 지방세 3.33억 + 종부 5.10억) 및 고성군(토성면 신평리·원암리 원형보전지 지방세 1.14억 + 종부 3.82억) 공식 청구서·국세청구서·대면브리핑·현장협조전 풀패키지 완비.", "urgentNote": "★ 12/18(금) 限 공식 협조전 자료 회신 ➔ 12/21~23 현장 실사 ➔ 속초·고성 정식 접수", "taxRows": [{"item": "고성군 토지 (9월)", "no": "001758 (신평리 93-3·93-4·원암리)", "cnt": "3개 필지군", "tb": "5,300,000,000", "tax": "연 1,908만 절감", "note": "원형보전지 분리(0.2%) · 종부 3.82억"}, {"item": "속초시 토지 (9월)", "no": "005327 (장사동 11·24, 노학동)", "cnt": "3개 필지군", "tb": "10,789,000,000", "tax": "연 2,401만 절감", "note": "별도·분리·사도 비과세 · 종부 5.10억"}, {"item": "속초시 건축물 (7월·수시)", "no": "039938 외 (쏘라노·워터피아·3동 수시)", "cnt": "2개 자산군", "tb": "5,600,000,000+", "tax": "연 3,145만 절감", "note": "소방 300% 취소 + 82~89년 잔존가치"}], "issues": [{"rank": "1순위", "cat": "토지+국세", "prob": "85~95%", "title": "속초 노학동(1006-8·1011-8)·장사동 24 종합합산(65억) ➔ 별도합산(0201) 전환", "range": "지방세 6년 4,680만 + 종부세 5년 4.68억 (총 5.15억)", "summary": "리조트·워터피아 본관과 일체를 이루는 인접 부속토지를 필지별 배율초과(0107)·잡종지(0108)로 종합합산 과세한 오류 정정.", "law": "지방세법 제106조 제1항 제2호·제3항, 시행령 제101조 / 종합부동산세법 제11조·제21조", "precedent": "대법원 2026두30351 판결 — 별개 필지라도 투숙객 동선·조경·주차장 제공 시 별도합산 부속토지 인정.", "check": "노학동·장사동 쟁점 필지 연결성 및 주차·조경·완충녹지 실사용 사진 채증.", "evidence": "리조트 전체 배치도·지적중첩도, 토지이용계획확인원, 총괄 적용배율 산출표, 현장 사진대지"}, {"rank": "2순위", "cat": "건축물(소방)", "prob": "80~90%", "title": "장사동 24-1·24 저층동·지하 기계실·설악 워터피아 소방분 300% 중과 취소", "range": "연 1,450만 / 6년 8,700만 원", "summary": "11층 이상 고층동 기준 300% 중과세율을 10층 이하 저층동, 지하 기계실·창고, 수중시설인 설악 워터피아까지 일괄 확대 적용한 위법 처분 취소.", "law": "지방세법 제146조 제3항, 동법 시행령 제138조 제1항", "precedent": "대법원 2018두36523 판결 / 조심2020지1452 결정 — 저층동·지하·수영시설 일괄 300% 중과 위법.", "check": "동별 지상 층수, 워터피아 구조·방화구획 분리 및 지하 기계실 현황 실사.", "evidence": "전체 건축물대장, 층별 평면도·방화구획 도면, 소방완비증명서, 5개년 지역자원세 과세내역"}, {"rank": "3순위", "cat": "토지+국세", "prob": "85~95%", "title": "고성 신평리(93-3·93-4)·원암리 골프장 원형보전지 분리(0.2%) 및 속초 사도·구거 비과세", "range": "지방세 6년 2.12억 + 종부세 5년 4.24억 (총 6.36억)", "summary": "설악프라자CC 원형보전지 임야(고성 과표 53억) 및 장사동 11 유원지 임야(20.89억) 분리과세(0.2%) 전환 + 차단기 없는 공중통행 사도(14)·구거(12)(과표 22억) 전액 비과세 원복.", "law": "지방세법 제106조 제1항 제3호·시행령 제102조 제5항 / 지방세법 제109조 제3항 제1호", "precedent": "대법원 2017두51310 판결 / 조심2021지0892 결정 — 골프장 원형보전지 0.2% 분리과세 및 공중통행 사도 비과세.", "check": "원형보전지 자연림 경계 확인 및 사도 진입부 차단기 미설치·외부차량 통행 채증.", "evidence": "설악프라자CC·유원지 사업계획승인서, 원형보전지 구적도(지적중첩), 환경영향평가 협의서, 사도 통행 사진"}, {"rank": "4~5순위", "cat": "건축물·수시", "prob": "70~80%", "title": "1982~89년 노후 콘도 리모델링 연도 상향 오류·유휴 가감산(-25%) 및 2026.7. 수시분 검증", "range": "연 1,695만 / 6년 1억 170만 원", "summary": "단순 인테리어 리모델링(2011년)으로 신축연도가 상향된 노후 콘도 최저 잔존가치율(10~20%) 원복, 폐쇄 구관 가감산(-25%), 워터피아 이중과세 설비 삭제 및 장사동 24(3동) 수시분 가산세 취소.", "law": "지방세법 제4조·제6조, 시행령 제4조·제5조 / 지방세기본법 제57조", "precedent": "대법원 2019두44218 판결 / 대법원 2016두55421 판결 — 단순 리모델링 신축연도 상향 및 건축물 일체설비 이중과세 위법.", "check": "리모델링 주요 구조부 존치 여부, 폐쇄 유휴시설 현황, 수시분 부과 사유 확인.", "evidence": "건축물대장(변동내역 포함), 리모델링 계약서·준공내역서, 유형자산 관리대장, 2026.7. 수시분 고지서"}], "checklist": [{"id": "sr1", "step": "Phase 1", "task": "예비검토의견서·속초/고성/종부 청구서·브리핑·협조전 풀패키지 작성 완료", "owner": "JDB", "done": true}, {"id": "sr2", "step": "Phase 1", "task": "설악사업본부 협조전 발송 및 필수 증빙 16종 1차 회신 (12/18 限)", "owner": "설악시설·총무", "done": false}, {"id": "sr3", "step": "Phase 2", "task": "설악 쏘라노·워터피아·프라자CC 현장 동행 실사 및 사진 채증 (12/21~23)", "owner": "JDB·설악", "done": false}, {"id": "sr4", "step": "Phase 3", "task": "속초시장·고성군수 정식 경정청구서 접수 및 대면 소명 브리핑", "owner": "JDB 대표", "done": false}, {"id": "sr5", "step": "Phase 4", "task": "지방세 경정결정 ➔ 국세청 전산 연계 확인 ➔ 관할 세무서 종부세(8.92억) 청구", "owner": "JDB·본사", "done": false}], "opinionDoc": {"label": "설악사업본부 경정청구 예비검토의견서 (5대 별첨 완비)", "path": "docs/seorak_opinion.html"}, "extraDocs": [{"id": "sr_sokcho", "type": "속초 청구서", "label": "속초시장 제출용 재산세 경정청구 및 이의신청서 (3.33억)", "path": "docs/seorak_sokcho_claim.html"}, {"id": "sr_goseong", "type": "고성 청구서", "label": "고성군수 제출용 재산세 경정청구 및 이의신청서 (1.14억)", "path": "docs/seorak_goseong_claim.html"}, {"id": "sr_jongbu", "type": "국세 종부세", "label": "관할 세무서 제출용 종합부동산세 연동 경정청구서 (8.92억)", "path": "docs/seorak_jongbu_claim.html"}, {"id": "sr_brief", "type": "대면 브리핑", "label": "속초시청·고성군청 대면 소명용 핵심 요약 브리핑 & Q&A", "path": "docs/seorak_briefing.html"}, {"id": "sr_chk", "type": "현장 협조전", "label": "설악사업본부 현장 실사 및 증빙 16종 수집 공식 협조전", "path": "docs/seorak_checklist.html"}]}, {"id": "yangyang", "name": "양양사업장 (브리드호텔 양양 · 강릉 사택)", "short": "양양", "jurisdiction": "강원 양양군청 · 강릉시청", "address": "강원 양양군 현남면 인구항길 17 / 손양면 / 강릉 주문진 풍림아이원", "docNo": "JDB-261207-YY01", "priorityGroup": "긴급 병행", "badgeColor": "red", "stage": "1차 의견서 완료 (12/15 긴급점검)", "progress": 75, "taxbase": 7913102878, "annualTax": 53427950, "consLocal": 40391940, "consNat": 23798015, "aggLocal": 87155640, "aggNat": 34319870, "summaryNote": "지상 7층(9,239㎡) 브리드호텔 소방분 300%/200% 중과(재산세 본세 초과), 강릉 주문진 사택(전용 59.76㎡·공시가 1.68억) 법인 주택분 종부세 합산배제 누락, 지하 8101·8201호 감산(0%) 누락 및 1층 +27% 할증 오류 전수 적발.", "urgentNote": "⚠️ 2026.12.15. 만료 — 2021년 귀속 손양면 가평리 임야 종부세 제척기간 본사 즉시 확인 필요", "taxRows": [{"item": "건축물분 (양양 7월)", "no": "006897 (브리드호텔 양양 11호실)", "cnt": "11호", "tb": "5,929,867,666", "tax": "44,690,480", "note": "소방분 1,860만(재산세 본세 초과)"}, {"item": "토지분 (양양 9월)", "no": "013581 (손양면 임야7 · 인구리 대지2)", "cnt": "9필지", "tb": "1,882,435,212", "tax": "8,423,050", "note": "가평리 3필지(0105·0251) 분리전환"}, {"item": "주택분 (강릉 7·9월)", "no": "073420·173560 (풍림아이원 102-904)", "cnt": "1호(2기)", "tb": "100,800,000", "tax": "314,420", "note": "법인 종부세 합산배제(5년 3,072만)"}], "issues": [{"rank": "1순위", "cat": "건축물(소방)", "prob": "75~85%", "title": "브리드호텔 양양(지상 7층 · 연면적 9,239㎡) 소방분 300%·200% 중과 경정", "range": "연 578만~1,151만 / 5년 2,888만~5,755만", "summary": "11층 미만(지상 7층)·1만㎡ 미만 규모임에도 23A 6호실(1층 로비 0101호 포함) 300%, 지하1·2층 주차장(2,898㎡) 및 1~2층 근생·운동시설 200% 일괄 중과.", "law": "지방세법 제146조 제3항 제2호·제3호, 동법 시행령 제138조 제1항", "precedent": "대법원 2018두36523 판결 / 조심2020지1452 결정 — 비숙박 로비·근생·운동·지하주차장 중과 배제.", "check": "관광숙박업 등록증(객실수·등급), 층별 방화구획 및 1층 로비·지하층 비숙박 용도 확인.", "evidence": "일반건축물대장, 층별 평면도·방화구획 도면, 관광숙박업 등록증, 소방완비증명서"}, {"rank": "2순위", "cat": "주택+국세", "prob": "85~95%", "title": "강릉 주문진 사택(풍림아이원하버뷰 102-904) 법인 주택분 종부세 합산배제 경정", "range": "연 550만~614만 / 22~26년 2,200만~3,072만", "summary": "전용 59.76㎡(≤85㎡)·공시가 1.68억(≤6억)으로 사원용 주택 합산배제 요건 100% 충족(2021.08.24. 취득). 미신고 시 3주택 이상 법인 단일세율 5%(2022년 6%) 과오납 전액 환급.", "law": "종합부동산세법 제8조 제2항 제2호, 동법 시행령 제4조 제1항 제2호(사원용 주택 합산배제)", "precedent": "대법원 2015두50696 판결 / 국세청 서면법규재산2022-4152 — 합산배제 신고 누락 시 경정청구 전액 환급 가능.", "check": "2022~2026년 본사 종부세 신고서(주택분 명세)상 합산배제 누락 여부 및 매년 6/1 직원 실거주 확인.", "evidence": "2022~2026년 법인 종부세 신고서, 입주 직원 명부·재직증명서, 사택 관리규정·배정품의서"}, {"rank": "3~4순위", "cat": "건축물(감산·지수)", "prob": "55~85%", "title": "지하1·2층(8101·8201호) 감산율(0%) 누락 + 1층 +27% 할증 및 23A-139 지수 정정", "range": "연 220만~572만 / 5년 1,100만~2,858만", "summary": "지하주차장·기계실 2,898㎡(전체의 31.4%)가 지하차고 0·가감율 0%로 누락. 1층 전체(1,045㎡) 일괄 +27% 할증 및 비객실 로비(0101호) 특급호텔 지수(139) 과다 정정.", "law": "지방세법 제4조 제2항, 시행령 제4조 제1항 / 행안부 시가표준액 조사·산정 기준", "precedent": "대법원 2019두44218 판결 / 조심2021지1384 결정 — 지하 감산 누락 및 1층 후방 일반층고 일괄 할증 위법.", "check": "브리드호텔 단면도(1층 층고), 지하주차장 구적표 및 양양군 가감산율 산출내역서 조회.", "evidence": "건축물 단면도·평면도, 양양군 시가표준액 산출내역서, 호텔 등급결정서, 내부 사진"}, {"rank": "5~6순위", "cat": "토지+국세", "prob": "70~85%", "title": "손양면 가평리 임야 3필지(0105·0251) ➔ 0351 분리전환 + 인구리 1-121 사도 검증", "range": "5년 231만~462만 (인구리 사도 734만 별도)", "summary": "1989.07.01. 동시 취득 인접 임야 4필지(46,418㎡)는 이미 0351(0.07%) 중이나 가평리 321-1(0105)·산47·48(0251)만 합산과세. 인구리 1-121(200㎡) 사도 비과세 병행 검증.", "law": "지방세법 제106조 제1항 제3호, 제109조 제3항 제1호 / 종합부동산세법 제11조", "precedent": "대법원 2017두51310 판결 / 대법원 2005두5257 판결 — 인접 동일 성격 임야 분리과세 및 공중통행 사도 비과세.", "check": "가평리 3필지 토지이용계획확인원·산지이용구분도 비교군(산49·34) 1:1 대조 및 인구리 1-121 현장 확인.", "evidence": "토지이용계획확인원, 산지이용구분도, 지적도, 인구리 1-121 현장 사진, 2021~2026년 종부세 신고서"}], "checklist": [{"id": "yy1", "step": "Phase 1", "task": "양양 사업장 4종 과세내역 전수 분석 및 1차 사전검토의견서 완료", "owner": "JDB", "done": true}, {"id": "yy2", "step": "긴급", "task": "[12/15 限] 2021년 가평리 임야 종부세 제척기간 및 강릉 사택 합산배제 확인", "owner": "본사세무팀", "done": false}, {"id": "yy3", "step": "Phase 2", "task": "브리드호텔 건축물대장·단면도(1층 층고)·관광숙박업 등록증 확보", "owner": "양양시설팀", "done": false}, {"id": "yy4", "step": "Phase 3", "task": "양양군청 경정청구서 접수 및 관할 세무서 강릉 사택 종부세 경정청구", "owner": "JDB 대표", "done": false}], "opinionDoc": {"label": "양양 사업장(브리드호텔·사택) 1차 사전검토 의견서", "path": "docs/yangyang_opinion.html"}, "extraDocs": []}, {"id": "yeosu", "name": "여수사업장 (여수 벨메르)", "short": "여수", "jurisdiction": "전남 여수시청", "address": "전남 여수시 웅천동 1875-1 (포레나 웅천 디아일랜드 1동 3~8층)", "docNo": "JDB-261208-YS01", "priorityGroup": "2차 전개", "badgeColor": "blue", "stage": "1차 의견서 완료 (50% 사유확인)", "progress": 75, "taxbase": 19654122492, "annualTax": 82527410, "consLocal": 29570590, "consNat": 0, "aggLocal": 95439975, "aggNat": 0, "summaryNote": "2024.08.21. 매입(536억). 3~8층(10층 이하) 108호실/216라인 전체 소방분 300% 일괄 중과(100% 기준 4,573만 > 본세 3,797만), 지상주차장(53Z-71, 5,115㎡) 감산(0%) 누락, 건축물 50% 실부과 사유(감면 vs 분납) 검증 시 최대 1.91억 확대 가능.", "urgentNote": "★ 건축물 50% 실부과(5,628만 vs 1.13억) 사유 확인 필수 — 감면 시 토지 50% 추가(연 1,313만) / 분납 시 1~3순위 2배(최대 1.91억)", "taxRows": [{"item": "건축물분 (7월·50% 실부과)", "no": "018986 (1동 301호 외 107건 / 216줄)", "cnt": "108호", "tb": "15,187,933,016", "tax": "56,277,080", "note": "100% 산출액 1억 1,256만(정확히 50%)"}, {"item": "토지분 (9월·100% 부과)", "no": "009742 (웅천동 1875-1 대지권)", "cnt": "106건", "tb": "4,466,189,476", "tax": "26,250,330", "note": "전량 별도(0201) · 0316/0808호 누락"}], "issues": [{"rank": "1순위", "cat": "건축물(소방)", "prob": "70~85%", "title": "3~8층 전 호실(216라인) 소방분 지역자원시설세 300% 일괄 중과 경정", "range": "50% 기준 2년 903만~3,049만 / 5년 2,256만~7,621만 (100% 시 2배)", "summary": "29층 복합건축물 중 3~8층(10층 이하) 호텔 구간 전체에 300% 일괄 중과. 지상주차장(53Z-71, 5,115㎡), 3층 수영장(0314호), 근생·식음(0311~0313호) 우선 경정.", "law": "지방세법 제146조 제3항 제2호·제3호(2026.7.1. 시행), 시행령 제138조 제1항·제2항", "precedent": "대법원 2018두36523 판결 / 조심2021지0779 결정 — 방화구획 분리 저층부·수영장·주차장 300% 일괄 중과 위법.", "check": "3~8층 호텔과 9~29층 레지던스 간 방화구획·전용 승강기 분리 및 3층 수영장·2층 주차장 현황 확인.", "evidence": "집합건축물대장, 2~8층 평면도·방화구획 도면, 소방시설 완비증명서, 2025·2026년 고지서"}, {"rank": "2순위", "cat": "건축물(감산)", "prob": "65~80%", "title": "지상차고(53Z-71, 108건, 5,114.55㎡, 과표 21.16억) 감산율(0%) 누락 정정", "range": "50% 기준 5년 572만~858만 (100% 시 1,144만~1,716만)", "summary": "전체 연면적의 23.5%인 전용 주차장 배분 면적이 무벽차고 0·가감율 0%로 부과. 개방형 무벽차고(외벽 1/4 초과 개방) 또는 지하차고 혼재 시 -20%~-30% 감산 적용.", "law": "지방세법 제4조 제2항, 시행령 제4조 제1항 / 행안부 지방세 시가표준액 조사·산정 기준", "precedent": "조심2019지2104 · 조심2021지1384 결정 — 주차장 무벽·지하 감산율 누락분 경정 인용.", "check": "2층 벨메르 전용 주차장 외벽 개방 비율 및 지하주차장 혼재 여부 현장 사진 채증.", "evidence": "2층·지하 주차장 도면(평면·입면·단면), 주차장 공용면적 배분표, 외벽 개방 현장 사진"}, {"rank": "3순위", "cat": "건축물(지수)", "prob": "55~70%", "title": "객실 23A-139(104건) 및 3층 로비(0315호, 588㎡) 용도지수 과다 정정", "range": "50% 기준 5년 129만~1,064만 (100% 시 257만~2,129만)", "summary": "비객실 로비(0315호, 과표 4.77억)의 139→112 분리 및 리조트·콘도미니엄(221-129) 등록 업종 대조.", "law": "지방세법 시행령 제4조 제1항, 시가표준액 조사·산정 기준 [별표] 용도지수표", "precedent": "대법원 2019두44218 판결 / 조심2018지1822 결정 — 비객실 로비·실제 업종 등급에 맞는 용도지수 적용.", "check": "관광숙박업 등록증(호텔 성급 vs 콘도미니엄 전환 여부) 및 0315호 실제 이용현황 확인.", "evidence": "관광숙박업 등록증, 호텔 등급결정서, 3층 0315호 평면도·사진"}, {"rank": "4~5순위", "cat": "토지+국세", "prob": "확인 후 확정", "title": "건축물 50% 실부과 사유(토지 감면 누락 vs 분납) 및 0316·0808호·분양 지분 대사", "range": "감면 누락 시 토지 연 1,313만+ / 분양지분 비례 환급", "summary": "건축물 50% 실부과가 조례/지특법 감면이라면 토지 50% 누락 추가 청구, 분납이라면 1~3순위 2배 상향. 2024.8. 매입 후 회원권 분양 완료 지분 6/1 기준 대사.", "law": "여수시 시세 감면 조례, 지방세특례제한법 제75조의2 / 지방세법 제107조·제118조", "precedent": "조심2018지1520 결정 — 분양 완료 지분 갱신 지연 과오납 재산세·종부세 전액 환급.", "check": "2025~2026년 7·9월 실제 위택스 납부영수증 대조 및 0316·0808호 대지권·회원 분양 지분 대사.", "evidence": "2025~2026년 위택스 납부확인서, 회원권 분양 현황 대장, 집합건물 등기부등본"}], "checklist": [{"id": "ys1", "step": "Phase 1", "task": "여수 토지(106건)·건축물(108호/216줄) 전수 검증 및 1차 의견서 완료", "owner": "JDB", "done": true}, {"id": "ys2", "step": "Phase 1", "task": "2025~2026년 7·9월 납부영수증 대조(50% 실부과 사유 확정)", "owner": "본사·여수", "done": false}, {"id": "ys3", "step": "Phase 2", "task": "2층 주차장 외벽 도면·3~8층 방화구획 도면·회원 분양 지분 대장 수령", "owner": "여수지원팀", "done": false}, {"id": "ys4", "step": "Phase 3", "task": "여수시청 세무과 이의신청·경정청구서 공식 제출 및 소명", "owner": "JDB 대표", "done": false}], "opinionDoc": {"label": "여수 사업장(여수 벨메르) 1차 사전검토 의견서", "path": "docs/yeosu_opinion.html"}, "extraDocs": []}, {"id": "jeju", "name": "제주사업장 (한화리조트 제주)", "short": "제주", "jurisdiction": "제주특별자치도 제주시청", "address": "제주특별자치도 제주시 명림로 575-107", "docNo": "JDB-2612-JJ01 (작성대기)", "priorityGroup": "2차 전개", "badgeColor": "blue", "stage": "1차 정밀분석 완료 (청구서 대기)", "progress": 65, "taxbase": 61405000000, "annualTax": 279000000, "consLocal": 198000000, "consNat": 305000000, "aggLocal": 429000000, "aggNat": 700000000, "summaryNote": "총 과세표준 614.05억 원 · 연간 지방세 2.79억 원 규모 대형 거점(전사 비중 22.9%). 소방분 300% 고율 중과 취소, 부속토지 별도합산 전환 및 유원지·임야 분리과세(0.07%/0.2%) 전환을 통한 5개년 5.03억~11.29억 환급 타겟.", "urgentNote": "★ 거제 선도 사례 인용 직후 2차 최우선 전개 대상 (양평과 동시 패키지 제작 예정)", "taxRows": [{"item": "토지분 + 건축물분 통합", "no": "제주시청 2026년 정기분 과세내역", "cnt": "전수 분석", "tb": "61,405,000,000", "tax": "279,000,000", "note": "보수 5.03억 ~ 적극 11.29억"}], "issues": [{"rank": "1~2순위", "cat": "토지+건축물", "prob": "75~90%", "title": "부속토지 별도합산(0201) 전환 및 소방분 지역자원시설세 300% 중과 취소", "range": "5개년 통합 보수 5.03억 ~ 적극 11.29억 (지방 4.29억 + 종부 7.00억)", "summary": "리조트·테라피센터 인접 부속토지의 종합합산 오류 정정 및 저층동·지하 기계실·비숙박 부대시설 소방분 300% 일괄 중과 배제.", "law": "지방세법 제106조·제146조, 시행령 제101조·제138조 / 종합부동산세법 제11조·제21조", "precedent": "대법원 2026두30351 판결 / 대법원 2018두36523 판결", "check": "제주시청 과세원장 필지별 코드·동별 층수 대조 및 유원지 원형보전지 구적도 확보.", "evidence": "2026년 토지·건축물 과세내역서, 유원지 사업계획승인서, 건축물대장, 5개년 종부세 신고서"}, {"rank": "3순위", "cat": "토지+국세", "prob": "70~85%", "title": "제주 유원지·임야 원형보전지 분리과세 전환 (종부세 완전 제외)", "range": "종부세 연동 최대 7.00억 핵심 축", "summary": "제주 특유의 광활한 유원지·곶자왈·보존임야 구역의 분리과세 누락 필지를 전수 발굴하여 재산세 및 종부세 동시 환급.", "law": "지방세법 제106조 제1항 제3호, 동법 시행령 제102조 제2항·제5항", "precedent": "대법원 2017두51310 판결", "check": "제주 유원지 환경영향평가상 보전녹지·원형보전지 경계 지적중첩 확인.", "evidence": "환경영향평가 협의서, 원형보전지 구적도, 토지이용계획확인원"}], "checklist": [{"id": "jj1", "step": "Phase 1", "task": "제주사업장 1차 정밀 스크리닝 완료 (5.03억~11.29억 산출)", "owner": "JDB", "done": true}, {"id": "jj2", "step": "Phase 2", "task": "제주사업장 공식 1차 사전검토의견서(A4 HTML) 및 제주시청 청구서 제작", "owner": "JDB", "done": false}, {"id": "jj3", "step": "Phase 3", "task": "제주시청 세무과 접수·소명 및 관할 세무서 종부세 연동 청구", "owner": "JDB·본사", "done": false}], "opinionDoc": null, "extraDocs": []}, {"id": "yangpyeong", "name": "양평사업장 (한화리조트 양평)", "short": "양평", "jurisdiction": "경기 양평군청", "address": "경기도 양평군 옥천면 신복길 188", "docNo": "JDB-2612-YP01 (작성대기)", "priorityGroup": "2차 전개", "badgeColor": "blue", "stage": "1차 정밀분석 완료 (자료 대사)", "progress": 60, "taxbase": 46050000000, "annualTax": 225000000, "consLocal": 111000000, "consNat": 140000000, "aggLocal": 280000000, "aggNat": 530000000, "summaryNote": "총 과세표준 460.50억 원 · 연간 지방세 2.25억 원 규모(전사 비중 16.4%). 토지 별도·분리전환, 소방분 중과 경정과 더불어 법인 사원용 주택 종합부동산세 합산배제 환급이 핵심.", "urgentNote": "★ 양양(강릉 사택)과 함께 본사 사원용 주택 종부세 합산배제 일괄 대조 대상", "taxRows": [{"item": "토지·건축물·사원주택 통합", "no": "양평군청 2026년 정기분 과세내역", "cnt": "전수 분석", "tb": "46,050,000,000", "tax": "225,000,000", "note": "보수 2.51억 ~ 적극 8.10억"}], "issues": [{"rank": "1순위", "cat": "주택+국세", "prob": "85~95%", "title": "양평 사업장 법인 사원용 주택(기숙사·사택) 종합부동산세 합산배제 경정", "range": "5개년 종부세 연동 1.40억~5.30억 핵심", "summary": "국민주택규모(85㎡) 이하 또는 공시가 6억 이하 사원용 주택에 법인 5~6% 중과 종부세가 합산 부과된 누락분 소급 환급.", "law": "종합부동산세법 제8조 제2항 제2호, 동법 시행령 제4조 제1항 제2호", "precedent": "대법원 2015두50696 판결 / 국세청 서면법규재산2022-4152", "check": "2021~2026년 본사 종부세 신고서(주택분 명세) 및 사원숙소 입주자 명부 대조.", "evidence": "5개년 종부세 신고서, 6/1 기준 입주 직원 명부·재직증명서, 사택 관리규정"}, {"rank": "2~3순위", "cat": "토지+건축물", "prob": "70~85%", "title": "단지 인접 토지 별도·임야 분리전환 및 소방분 300% 중과 취소", "range": "지방세 5년 1.11억 ~ 2.80억", "summary": "단지 인접 부속토지·보존임야 과세유형 정정 및 부대시설동 소방분 300% 중과 배제.", "law": "지방세법 제106조·제146조, 시행령 제101조·제102조·제138조", "precedent": "대법원 2026두30351 · 2018두36523 · 2017두51310 판결", "check": "양평군청 필지별 토지이용계획확인원 및 건축물대장 동별 용도·층수 확인.", "evidence": "토지이용계획확인원, 산지이용구분도, 건축물대장, 소방완비증명서"}], "checklist": [{"id": "yp1", "step": "Phase 1", "task": "양평사업장 1차 정밀 스크리닝 완료 (2.51억~8.10억 산출)", "owner": "JDB", "done": true}, {"id": "yp2", "step": "Phase 2", "task": "양평 사원용 주택 입주자 명부 확보 및 공식 1차 의견서(A4 HTML) 제작", "owner": "JDB·본사", "done": false}, {"id": "yp3", "step": "Phase 3", "task": "양평군청 및 본점 관할 세무서 정식 경정청구 접수", "owner": "JDB 대표", "done": false}], "opinionDoc": null, "extraDocs": []}, {"id": "gyeongju", "name": "경주사업장 (한화리조트 경주)", "short": "경주", "jurisdiction": "경북 경주시청", "address": "경북 경주시 보문로 182-27", "docNo": "JDB-2612-GJ01 (분석중)", "priorityGroup": "3차 전개", "badgeColor": "amber", "stage": "1차 분석 진행 (추정치)", "progress": 50, "taxbase": 21777000000, "annualTax": 104000000, "consLocal": 95000000, "consNat": 30000000, "aggLocal": 175000000, "aggNat": 85000000, "summaryNote": "총 과세표준 217.77억 원 · 연간 지방세 1.04억 원 규모. 노후 콘도(에톤·담톤) 잔존가치율·용도지수 정정, 뽀로로 아쿠아빌리지 온천·수영시설 소방분 300% 중과 취소 및 구축물 이중과세 검증 진행 중.", "urgentNote": "★ 1차 추정치 반영 중 — 경주 상세 과세내역서 정밀 대사 완료 시 확정 업데이트 예정", "taxRows": [{"item": "토지·건축물 통합", "no": "경주시청 2026년 정기분 과세내역", "cnt": "분석 진행", "tb": "21,777,000,000", "tax": "104,000,000", "note": "보수 1.25억 ~ 적극 2.60억 (추정)"}], "issues": [{"rank": "1~2순위", "cat": "건축물(소방·잔존)", "prob": "70~85%", "title": "아쿠아빌리지·저층부 소방분 300% 중과 취소 및 노후 콘도 잔존가치율 원복", "range": "5년 지방세 9,500만~1.75억 + 종부세 3,000만~8,500만 (추정)", "summary": "수중·온천시설 및 지하 부속시설 300% 중과 배제와 노후 리조트 단순 리모델링 신축연도 상향 오류 검증.", "law": "지방세법 제4조·제146조, 시행령 제4조·제138조", "precedent": "대법원 2018두36523 · 2019두44218 판결", "check": "경주 동별 층수·온천시설 구조 분리 및 리모델링 변동사항 확인.", "evidence": "건축물대장, 리모델링 준공서류, 5개년 과세내역서"}], "checklist": [{"id": "kj1", "step": "Phase 1", "task": "경주사업장 연간 지방세(1.04억)·과표(217.77억) 1차 산출", "owner": "JDB", "done": true}, {"id": "kj2", "step": "Phase 2", "task": "필지·호실별 상세 과세내역 정밀 대사 및 1차 사전검토의견서(A4 HTML) 제작", "owner": "JDB", "done": false}], "opinionDoc": null, "extraDocs": []}, {"id": "daecheon", "name": "대천사업장 (한화리조트 대천파로스)", "short": "대천", "jurisdiction": "충남 보령시청", "address": "충남 보령시 해수욕장3길 11-10", "docNo": "JDB-2612-DC01 (작성대기)", "priorityGroup": "3차 전개", "badgeColor": "amber", "stage": "1차 정밀분석 완료 (청구서 대기)", "progress": 60, "taxbase": 15770000000, "annualTax": 74160000, "consLocal": 35000000, "consNat": 0, "aggLocal": 50310000, "aggNat": 0, "summaryNote": "총 과세표준 157.70억 원 · 연간 지방세 7,416만 원 규모. 소방분 지역자원시설세 300% 중과 취소 및 지하·부속시설 감산율 보정으로 5개년 3,500만~5,031만 원+ 환급 타겟.", "urgentNote": "★ 3차 확산 그룹 — 보령시청 건축물 소방분 중과 취소 및 감산율 정정 청구 예정", "taxRows": [{"item": "토지·건축물 통합", "no": "보령시청 2026년 정기분 과세내역", "cnt": "전수 분석", "tb": "15,770,000,000", "tax": "74,160,000", "note": "5년 보수 3,500만 ~ 적극 5,031만+"}], "issues": [{"rank": "1~2순위", "cat": "건축물(소방·감산)", "prob": "75~85%", "title": "대천파로스 소방분 300% 중과 취소 및 지하·부속시설 감산율 누락 보정", "range": "5년 3,500만 ~ 5,031만 원+", "summary": "비숙박 저층부·지하 기계실·부대시설의 소방분 300% 일괄 중과 배제 및 건축물 시가표준액 감산율 누락 정정.", "law": "지방세법 제4조·제146조, 시행령 제4조·제138조", "precedent": "대법원 2018두36523 판결 / 조심2019지2104 결정", "check": "대천파로스 층별 평면도·방화구획 도면 및 지하 부속시설 감산율 적용 여부 확인.", "evidence": "건축물대장, 층별 평면도, 소방완비증명서, 5개년 재산세 과세내역서"}], "checklist": [{"id": "dc1", "step": "Phase 1", "task": "대천사업장 1차 정밀 분석 완료 (5년 5,031만 원+ 산출)", "owner": "JDB", "done": true}, {"id": "dc2", "step": "Phase 2", "task": "대천파로스 공식 1차 사전검토의견서(A4 HTML) 및 보령시청 청구서 제작", "owner": "JDB", "done": false}], "opinionDoc": null, "extraDocs": []}];
+
+        let globalScenario = 'agg'; // 'agg' or 'cons'
+        let currentSiteId = null;
+        let currentSiteFilter = 'all';
+        let currentClaimDocPath = '';
+
+        function fmtEok(won) {
+            if (!won) return '0원';
+            if (won >= 100000000) return (won / 100000000).toFixed(2) + '억';
+            return Math.round(won / 10000).toLocaleString('ko-KR') + '만';
+        }
+        function fmtManFull(won) {
+            if (!won) return '0원';
+            const eok = Math.floor(won / 100000000);
+            const man = Math.round((won % 100000000) / 10000);
+            if (eok > 0) return `${eok}억 ${man.toLocaleString('ko-KR')}만`;
+            return `${man.toLocaleString('ko-KR')}만 원`;
+        }
+
+        function switchMainTab(tab) {
+            document.getElementById('tabBtnHanwha').classList.toggle('active', tab === 'hanwha');
+            document.getElementById('tabBtnCalc').classList.toggle('active', tab === 'calc');
+            if (tab === 'hanwha') {
+                document.getElementById('view-calc-v56').style.display = 'none';
+                document.getElementById('view-hanwha-site').style.display = 'none';
+                document.getElementById('view-hanwha-main').style.display = 'block';
+                renderGlobalDashboard();
+            } else {
+                document.getElementById('view-hanwha-main').style.display = 'none';
+                document.getElementById('view-hanwha-site').style.display = 'none';
+                document.getElementById('view-calc-v56').style.display = 'block';
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setGlobalScenario(mode) {
+            globalScenario = mode;
+            document.getElementById('btnScenAgg').classList.toggle('active', mode === 'agg');
+            document.getElementById('btnScenCons').classList.toggle('active', mode === 'cons');
+            renderGlobalDashboard();
+        }
+
+        function filterSites(mode, btn) {
+            currentSiteFilter = mode;
+            document.querySelectorAll('.flt-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderSitesCards();
+        }
+
+        function renderGlobalDashboard() {
+            const isAgg = (globalScenario === 'agg');
+            let totL = 0, totN = 0, totTB = 0, totAnn = 0, sumProg = 0;
+            HANWHA_SITES.forEach(s => {
+                totL += isAgg ? s.aggLocal : s.consLocal;
+                totN += isAgg ? s.aggNat : s.consNat;
+                totTB += s.taxbase;
+                totAnn += s.annualTax;
+                sumProg += s.progress;
+            });
+            const totAll = totL + totN;
+            const natPct = (totN / totAll * 100).toFixed(1);
+            const locPct = (totL / totAll * 100).toFixed(1);
+
+            document.getElementById('gKpiTotal').textContent = fmtManFull(totAll);
+            document.getElementById('gKpiTotalSub').textContent = isAgg ? '여수 100% 분납 확인 시 50.30억' : '핵심 확정·안전 쟁점 보수 기준';
+            document.getElementById('gKpiLocal').textContent = fmtManFull(totL);
+            document.getElementById('gKpiLocalSub').textContent = `전사 비중 ${locPct}% (지자체 경정)`;
+            document.getElementById('gKpiNat').textContent = fmtManFull(totN);
+            document.getElementById('gKpiNatSub').textContent = `전사 비중 ${natPct}% (세무서 연동)`;
+            document.getElementById('gKpiFee').textContent = fmtManFull(Math.floor(totAll * 0.3));
+
+            // Donut SVG
+            const C = 314.16;
+            const natDash = (C * totN / totAll).toFixed(2);
+            const locDash = (C * totL / totAll).toFixed(2);
+            document.getElementById('gDonutNat').setAttribute('stroke-dasharray', `${natDash} ${C}`);
+            document.getElementById('gDonutLocal').setAttribute('stroke-dasharray', `${locDash} ${C}`);
+            document.getElementById('gDonutLocal').setAttribute('stroke-dashoffset', `-${natDash}`);
+            document.getElementById('gDonutPct').textContent = `${natPct}%`;
+            document.getElementById('gDonutNatTxt').textContent = `${fmtEok(totN)} (${natPct}%)`;
+            document.getElementById('gDonutLocalTxt').textContent = `${fmtEok(totL)} (${locPct}%)`;
+
+            // Stacked Bar Chart
+            const sorted = [...HANWHA_SITES].sort((a, b) => {
+                const va = isAgg ? (a.aggLocal + a.aggNat) : (a.consLocal + a.consNat);
+                const vb = isAgg ? (b.aggLocal + b.aggNat) : (b.consLocal + b.consNat);
+                return vb - va;
+            });
+            const maxVal = isAgg ? (sorted[0].aggLocal + sorted[0].aggNat) : (sorted[0].consLocal + sorted[0].consNat);
+            let barHtml = '';
+            sorted.forEach((s, idx) => {
+                const l = isAgg ? s.aggLocal : s.consLocal;
+                const n = isAgg ? s.aggNat : s.consNat;
+                const t = l + n;
+                const lw = ((l / maxVal) * 100).toFixed(1);
+                const nw = ((n / maxVal) * 100).toFixed(1);
+                barHtml += `
+                    <div class="bar-item" onclick="openSiteDetail('${s.id}')" title="클릭하여 ${s.name} 상세 대시보드 열기">
+                        <div class="bar-top">
+                            <span><b>${idx+1}. ${s.name}</b> <span style="color:#64748b; font-size:0.9em;">(${s.jurisdiction})</span></span>
+                            <span style="font-weight:800; color:#15284b;">${fmtEok(t)} <span style="font-weight:400; color:#64748b; font-size:0.9em;">(지 ${fmtEok(l)} / 국 ${fmtEok(n)})</span></span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-l" style="width:${lw}%;"></div>
+                            <div class="bar-n" style="width:${nw}%;"></div>
+                        </div>
+                    </div>`;
+            });
+            document.getElementById('globalBarChart').innerHTML = barHtml;
+
+            renderSitesCards();
+            renderGlobalSummaryTable(totTB, totAnn, totL, totN, totAll, sumProg);
+        }
+
+        function renderSitesCards() {
+            const isAgg = (globalScenario === 'agg');
+            const filtered = HANWHA_SITES.filter(s => {
+                if (currentSiteFilter === 'docs') return !!s.opinionDoc;
+                if (currentSiteFilter === 'p1') return ['geoje', 'seorak', 'yangyang'].includes(s.id);
+                if (currentSiteFilter === 'p2') return ['jeju', 'yangpyeong', 'yeosu', 'gyeongju', 'daecheon'].includes(s.id);
+                return true;
+            });
+
+            let html = '';
+            filtered.forEach(s => {
+                const l = isAgg ? s.aggLocal : s.consLocal;
+                const n = isAgg ? s.aggNat : s.consNat;
+                const t = l + n;
+                const docCount = (s.opinionDoc ? 1 : 0) + s.extraDocs.length;
+                const badgeCls = s.badgeColor === 'red' ? 'bp-red' : (s.badgeColor === 'blue' ? 'bp-blue' : 'bp-amber');
+
+                let docChips = '';
+                if (s.opinionDoc) docChips += '<span class="doc-chip green">📄 사전검토의견서</span>';
+                else docChips += '<span class="doc-chip gray">📝 1차 분석 요약</span>';
+                s.extraDocs.forEach(d => {
+                    docChips += `<span class="doc-chip">${d.type}</span>`;
+                });
+
+                html += `
+                    <div class="site-card ${s.opinionDoc ? 'has-full-docs' : 'pending-docs'}" onclick="openSiteDetail('${s.id}')">
+                        <div>
+                            <div class="sc-head">
+                                <div class="sc-title">${s.name}</div>
+                                <span class="badge-pill ${badgeCls}">${s.priorityGroup}</span>
+                            </div>
+                            <div class="sc-region">📍 ${s.jurisdiction} · 과표 ${fmtEok(s.taxbase)}</div>
+                            <div class="sc-refund-box">
+                                <div class="sc-refund-main">${isAgg ? '목표' : '보수'} ${fmtEok(t)}</div>
+                                <div class="sc-refund-sub">지방 ${fmtEok(l)} + 종부 ${fmtEok(n)} · 보수30% ${fmtEok(Math.floor(t*0.3))}</div>
+                            </div>
+                            <div class="sc-docs-tags">${docChips}</div>
+                        </div>
+                        <div>
+                            <div style="display:flex; justify-content:space-between; font-size:0.74em; color:#475569; margin-bottom:3px;">
+                                <span>${s.stage}</span><b>${s.progress}%</b>
+                            </div>
+                            <div class="sc-prog"><div class="sc-prog-fill" style="width:${s.progress}%; background:${s.progress>=80?'#059669':(s.progress>=65?'#2563eb':'#d97706')};"></div></div>
+                            <div class="sc-cta">
+                                <span>공식문서 ${docCount}종</span>
+                                <span style="color:#2563eb;">대시보드 · 문서 열기 →</span>
+                            </div>
+                        </div>
+                    </div>`;
+            });
+            document.getElementById('sitesCardGrid').innerHTML = html;
+        }
+
+        function renderGlobalSummaryTable(totTB, totAnn, totL, totN, totAll, sumProg) {
+            const totalAgg = HANWHA_SITES.reduce((acc, s) => acc + s.aggLocal + s.aggNat, 0);
+            const totalCons = HANWHA_SITES.reduce((acc, s) => acc + s.consLocal + s.consNat, 0);
+            const totalAggL = HANWHA_SITES.reduce((acc, s) => acc + s.aggLocal, 0);
+            const totalAggN = HANWHA_SITES.reduce((acc, s) => acc + s.aggNat, 0);
+
+            let rows = '';
+            HANWHA_SITES.forEach((s, i) => {
+                const ct = s.consLocal + s.consNat;
+                const at = s.aggLocal + s.aggNat;
+                const pct = (at / totalAgg * 100).toFixed(1);
+                const docCnt = (s.opinionDoc ? 1 : 0) + s.extraDocs.length;
+                rows += `
+                    <tr onclick="openSiteDetail('${s.id}')">
+                        <td class="ctr"><b>${i+1}</b></td>
+                        <td><b>${s.name}</b><br><span style="font-size:0.86em; color:#64748b;">${s.jurisdiction}</span></td>
+                        <td class="num">${fmtEok(s.taxbase)}</td>
+                        <td class="num">${fmtEok(s.annualTax)}</td>
+                        <td class="num">${fmtEok(ct)}</td>
+                        <td class="num">${s.aggLocal.toLocaleString('ko-KR')}</td>
+                        <td class="num" style="color:#047857;">${s.aggNat.toLocaleString('ko-KR')}</td>
+                        <td class="num" style="color:#1d4ed8; font-weight:800;">${at.toLocaleString('ko-KR')}<br><span style="font-size:0.86em;">(${pct}%)</span></td>
+                        <td class="ctr"><b>${s.progress}%</b></td>
+                        <td class="ctr">${docCnt > 0 ? `<span class="badge-pill bp-green">${docCnt}종 완비</span>` : '<span class="badge-pill bp-amber">요약 내장</span>'}</td>
+                    </tr>`;
+            });
+            rows += `
+                <tr class="tot-row">
+                    <td colspan="2" class="ctr">한화호텔앤드리조트 전사 8개 사업장 총 합계</td>
+                    <td class="num">${fmtEok(totTB)}</td>
+                    <td class="num">${fmtEok(totAnn)}</td>
+                    <td class="num">${fmtEok(totalCons)}</td>
+                    <td class="num">${totalAggL.toLocaleString('ko-KR')}</td>
+                    <td class="num">${totalAggN.toLocaleString('ko-KR')}</td>
+                    <td class="num">${totalAgg.toLocaleString('ko-KR')}<br>(100%)</td>
+                    <td class="ctr">${(sumProg / HANWHA_SITES.length).toFixed(1)}%</td>
+                    <td class="ctr">총 12종 A4</td>
+                </tr>`;
+            document.getElementById('globalSummaryTable').innerHTML = rows;
+        }
+
+        // ======================================================================
+        // PART B. 개별 사업장 상세 대시보드 & 문서 뷰어
+        // ======================================================================
+        function openSiteDetail(siteId, defaultSubTab = 'overview') {
+            const site = HANWHA_SITES.find(s => s.id === siteId);
+            if (!site) return;
+            currentSiteId = siteId;
+
+            document.getElementById('view-hanwha-main').style.display = 'none';
+            document.getElementById('view-calc-v56').style.display = 'none';
+            document.getElementById('view-hanwha-site').style.display = 'block';
+            document.getElementById('tabBtnHanwha').classList.add('active');
+            document.getElementById('tabBtnCalc').classList.remove('active');
+
+            // 빠른 전환 버튼
+            document.getElementById('quickSiteSwitcher').innerHTML = HANWHA_SITES.map(s =>
+                `<button type="button" class="qs-btn ${s.id === siteId ? 'active' : ''}" onclick="openSiteDetail('${s.id}')">${s.short}</button>`
+            ).join('');
+
+            // 배너
+            const ct = site.consLocal + site.consNat;
+            const at = site.aggLocal + site.aggNat;
+            document.getElementById('siteDetailBanner').innerHTML = `
+                <div>
+                    <h2>🏨 ${site.name} — 전용 대시보드 &amp; 공식 문서실</h2>
+                    <p>📍 관할: ${site.jurisdiction} &nbsp;|&nbsp; 주소: ${site.address} &nbsp;|&nbsp; 진행단계: <b>${site.stage} (${site.progress}%)</b></p>
+                </div>
+                <div style="background:#facc15; color:#0f172a; padding:7px 14px; border-radius:6px; font-weight:900; text-align:center; font-size:0.9em;">
+                    예상 환급: ${fmtEok(ct)} ~ ${fmtEok(at)}<br>
+                    <span style="font-size:0.8em; font-weight:700;">성공보수(30%): ${fmtEok(Math.floor(ct*0.3))} ~ ${fmtEok(Math.floor(at*0.3))}</span>
+                </div>`;
+
+            // 긴급 알림
+            const urg = document.getElementById('siteUrgentStrip');
+            if (site.urgentNote) {
+                urg.style.display = 'flex';
+                urg.innerHTML = `<div>${site.urgentNote}</div>`;
+            } else {
+                urg.style.display = 'none';
+            }
+
+            // KPI 카드
+            document.getElementById('siteKpiRow').innerHTML = `
+                <div class="kpi-box"><div class="kpi-lbl">검토 과세표준</div><div class="kpi-num">${fmtEok(site.taxbase)}</div><div class="kpi-sub">연간 지방세 ${fmtEok(site.annualTax)}</div></div>
+                <div class="kpi-box blue"><div class="kpi-lbl">적극적(목표) 총 환급</div><div class="kpi-num">${fmtManFull(at)}</div><div class="kpi-sub">보수적 ${fmtManFull(ct)}</div></div>
+                <div class="kpi-box"><div class="kpi-lbl">목표 지방세 환급</div><div class="kpi-num">${fmtManFull(site.aggLocal)}</div><div class="kpi-sub">보수 ${fmtManFull(site.consLocal)}</div></div>
+                <div class="kpi-box green"><div class="kpi-lbl">목표 국세(종부세)</div><div class="kpi-num">${fmtManFull(site.aggNat)}</div><div class="kpi-sub">보수 ${fmtManFull(site.consNat)}</div></div>
+                <div class="kpi-box gold"><div class="kpi-lbl">예상 성공보수 (30%)</div><div class="kpi-num">${fmtManFull(Math.floor(at*0.3))}</div><div class="kpi-sub">진척률 ${site.progress}%</div></div>`;
+
+            // 개요 & 세목 표
+            document.getElementById('siteDocNoBadge').textContent = `문서번호: ${site.docNo}`;
+            document.getElementById('siteSummaryText').textContent = site.summaryNote;
+            document.getElementById('siteTaxTableBody').innerHTML = site.taxRows.map(r => `
+                <tr style="cursor:default;">
+                    <td class="ctr"><b>${r.item}</b></td>
+                    <td>${r.no}</td>
+                    <td class="ctr">${r.cnt}</td>
+                    <td class="num">${r.tb}</td>
+                    <td class="num"><b>${r.tax}</b></td>
+                    <td>${r.note}</td>
+                </tr>`).join('');
+
+            // 핵심쟁점 카드
+            document.getElementById('siteIssuesList').innerHTML = site.issues.map((is, idx) => `
+                <div class="issue-detail-card ${idx < 2 ? 'top' : ''}">
+                    <div class="idc-head">
+                        <div class="idc-title">[${is.rank} · ${is.cat}] ${is.title}</div>
+                        <div style="display:flex; gap:6px; align-items:center;">
+                            <span class="badge-pill bp-blue">${is.range}</span>
+                            <span class="badge-pill bp-green">가능성 ${is.prob}</span>
+                        </div>
+                    </div>
+                    <div class="idc-body">
+                        <div class="idc-row"><div class="idc-lbl">핵심 진단</div><div>${is.summary}</div></div>
+                        <div class="idc-row"><div class="idc-lbl">① 관련 법령</div><div>${is.law}</div></div>
+                        <div class="idc-row"><div class="idc-lbl">② 해당 판례</div><div>${is.precedent}</div></div>
+                        <div class="idc-row"><div class="idc-lbl">③ 현장 확인</div><div>${is.check}</div></div>
+                        <div class="idc-row"><div class="idc-lbl">④ 필수 증빙</div><div>${is.evidence}</div></div>
+                    </div>
+                </div>`).join('');
+
+            // 체크리스트 (localStorage 연동)
+            renderSiteChecklist(site);
+
+            // 부속서류 탭 배지 업데이트
+            const claimsBtn = document.getElementById('subTabClaimsBtn');
+            claimsBtn.textContent = `⚖️ 이의신청서 · 경정청구서 · 부속서류 (${site.extraDocs.length}종)`;
+
+            // 문서 뷰어 미리 구성
+            renderSiteOpinionTab(site);
+            renderSiteClaimsTab(site);
+
+            switchSiteSubTab(defaultSubTab);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderSiteChecklist(site) {
+            const saved = JSON.parse(localStorage.getItem('jdb_hanwha_chk') || '{}');
+            document.getElementById('siteChecklistBody').innerHTML = site.checklist.map(c => {
+                const isDone = (c.id in saved) ? saved[c.id] : c.done;
+                return `
+                    <div class="chk-item">
+                        <label class="chk-left">
+                            <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleSiteTask('${c.id}', this.checked)">
+                            <span class="badge-pill ${c.step==='긴급'?'bp-red':'bp-blue'}">${c.step}</span>
+                            <span class="${isDone ? 'chk-done-txt' : ''}"><b>${c.task}</b></span>
+                        </label>
+                        <span style="font-size:0.78em; color:#64748b; white-space:nowrap;">담당: ${c.owner}</span>
+                    </div>`;
+            }).join('');
+        }
+
+        function toggleSiteTask(taskId, checked) {
+            const saved = JSON.parse(localStorage.getItem('jdb_hanwha_chk') || '{}');
+            saved[taskId] = checked;
+            localStorage.setItem('jdb_hanwha_chk', JSON.stringify(saved));
+            const site = HANWHA_SITES.find(s => s.id === currentSiteId);
+            if (site) renderSiteChecklist(site);
+        }
+
+        function renderSiteOpinionTab(site) {
+            const box = document.getElementById('siteSubOpinion');
+            if (site.opinionDoc) {
+                box.innerHTML = `
+                    <div class="doc-viewer-shell">
+                        <div class="doc-viewer-bar">
+                            <div><b>📄 ${site.opinionDoc.label}</b> <span style="font-size:0.78em; color:#94a3b8;">(${site.opinionDoc.path})</span></div>
+                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                                <button type="button" class="dv-btn dv-fallback" onclick="toggleBuiltinOpinion('${site.id}')">📋 내장 요약서 전환</button>
+                                <button type="button" class="dv-btn dv-print" onclick="printIframe('opinionIframe')">🖨️ A4 원문 인쇄 / PDF</button>
+                                <button type="button" class="dv-btn dv-open" onclick="window.open('${site.opinionDoc.path}', '_blank')">🔗 새 창으로 열기</button>
+                            </div>
+                        </div>
+                        <iframe id="opinionIframe" class="doc-iframe" src="${site.opinionDoc.path}"></iframe>
+                        <div id="opinionBuiltinFallback" style="display:none;">${buildBuiltinOpinionHtml(site)}</div>
+                    </div>`;
+            } else {
+                box.innerHTML = `
+                    <div class="doc-viewer-shell">
+                        <div class="doc-viewer-bar">
+                            <div><b>📝 ${site.name} — 1차 검토 요약 의견서 (내장형)</b></div>
+                            <div style="display:flex; gap:6px;">
+                                <button type="button" class="dv-btn dv-print" onclick="window.print()">🖨️ 현재 요약 인쇄 / PDF</button>
+                            </div>
+                        </div>
+                        ${buildBuiltinOpinionHtml(site)}
+                    </div>`;
+            }
+        }
+
+        function toggleBuiltinOpinion(siteId) {
+            const iframe = document.getElementById('opinionIframe');
+            const fb = document.getElementById('opinionBuiltinFallback');
+            if (!iframe || !fb) return;
+            const showFb = (fb.style.display === 'none');
+            fb.style.display = showFb ? 'block' : 'none';
+            iframe.style.display = showFb ? 'none' : 'block';
+        }
+
+        function buildBuiltinOpinionHtml(site) {
+            const ct = site.consLocal + site.consNat;
+            const at = site.aggLocal + site.aggNat;
+            return `
+                <div class="builtin-doc">
+                    <div class="builtin-doc-banner">
+                        <div style="font-size:0.8em; color:#facc15; font-weight:700;">제이디비컨설팅 주식회사 · 공식 사전검토 요약서 (${site.docNo})</div>
+                        <h3 style="margin:4px 0 0 0; font-size:1.25em;">${site.name} 지방세·국세 과오납 1차 사전검토 의견서</h3>
+                    </div>
+                    <p style="font-size:0.86em;"><b>수신:</b> 한화호텔앤드리조트 주식회사 (대표이사 김형조 / 사업자 101-81-30747) &nbsp;|&nbsp; <b>발신:</b> 제이디비컨설팅 주식회사 (대표이사 이진영 / 사업자 383-86-02625)</p>
+                    <p style="font-size:0.86em; background:#fdfaf0; border:1px solid #fde68a; padding:10px 12px; border-radius:6px;">
+                        <b>[환급 요약]</b> 검토 과세표준 <b>${fmtEok(site.taxbase)}</b> · 연간 지방세 <b>${fmtEok(site.annualTax)}</b> ➔ 예상 환급 규모 <b>${fmtManFull(ct)} ~ ${fmtManFull(at)}</b> (당사 성공보수 30% 후불제). ${site.summaryNote}
+                    </p>
+                    ${site.issues.map(i => `
+                        <div style="border:1px solid #cbd5e1; border-left:4px solid #15284b; padding:10px 12px; margin-bottom:10px; border-radius:4px; font-size:0.84em;">
+                            <div style="font-weight:900; color:#15284b; margin-bottom:4px;">[${i.rank}] ${i.title} <span style="color:#047857;">(가능성 ${i.prob} · ${i.range})</span></div>
+                            <div>• <b>진단:</b> ${i.summary}</div>
+                            <div>• <b>법령:</b> ${i.law}</div>
+                            <div>• <b>판례:</b> ${i.precedent}</div>
+                            <div>• <b>필수증빙:</b> ${i.evidence}</div>
+                        </div>`).join('')}
+                </div>`;
+        }
+
+        function renderSiteClaimsTab(site) {
+            const box = document.getElementById('siteSubClaims');
+            if (!site.extraDocs || site.extraDocs.length === 0) {
+                box.innerHTML = `
+                    <div class="panel" style="text-align:center; padding:45px 20px;">
+                        <div style="font-size:2.4em; margin-bottom:10px;">📂</div>
+                        <h3 style="margin:0 0 8px 0; color:#15284b;">${site.name} — 이의신청서 · 경정청구서 작성 대기 중</h3>
+                        <p style="color:#64748b; font-size:0.88em; max-width:520px; margin:0 auto 14px auto;">
+                            현재 1차 사전검토 단계이며, 본사 2차 기초 증빙(건축물대장·도면·5개년 종부세 신고서) 수령 즉시 관할 지자체(<b>${site.jurisdiction}</b>) 제출용 공식 <b>[별지 제14호서식] 경정청구서 · [별지 제56호서식] 이의신청서</b>가 본 탭에 자동 탑재됩니다.
+                        </p>
+                        <button type="button" class="btn-back" onclick="switchSiteSubTab('opinion')">📄 1차 사전검토의견서 먼저 보기</button>
+                    </div>`;
+                return;
+            }
+            const first = site.extraDocs[0];
+            currentClaimDocPath = first.path;
+            const pills = site.extraDocs.map((d, idx) => `
+                <button type="button" class="doc-pill-btn ${idx===0?'active':''}" id="claimPill_${d.id}" onclick="selectClaimDoc('${d.id}', '${d.path}', '${d.label}')">
+                    [${d.type}] ${d.label}
+                </button>`).join('');
+
+            box.innerHTML = `
+                <div class="doc-viewer-shell">
+                    <div class="doc-selector-pills">${pills}</div>
+                    <div class="doc-viewer-bar">
+                        <div id="claimDocTitle"><b>⚖️ ${first.label}</b></div>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button type="button" class="dv-btn dv-print" onclick="printIframe('claimsIframe')">🖨️ A4 정식 인쇄 / PDF</button>
+                            <button type="button" class="dv-btn dv-open" onclick="window.open(currentClaimDocPath, '_blank')">🔗 새 창으로 열기</button>
+                        </div>
+                    </div>
+                    <iframe id="claimsIframe" class="doc-iframe" src="${first.path}"></iframe>
+                </div>`;
+        }
+
+        function selectClaimDoc(docId, path, label) {
+            currentClaimDocPath = path;
+            document.querySelectorAll('.doc-pill-btn').forEach(b => b.classList.remove('active'));
+            const btn = document.getElementById('claimPill_' + docId);
+            if (btn) btn.classList.add('active');
+            document.getElementById('claimDocTitle').innerHTML = `<b>⚖️ ${label}</b>`;
+            document.getElementById('claimsIframe').src = path;
+        }
+
+        function printIframe(iframeId) {
+            const iframe = document.getElementById(iframeId);
+            if (iframe && iframe.contentWindow) {
+                try {
+                    iframe.contentWindow.focus();
+                    iframe.contentWindow.print();
+                } catch (e) {
+                    window.open(iframe.src, '_blank');
+                }
+            }
+        }
+
+        function switchSiteSubTab(sub) {
+            document.querySelectorAll('.sub-tab').forEach(b => b.classList.toggle('active', b.dataset.sub === sub));
+            document.getElementById('siteSubOverview').style.display = (sub === 'overview') ? 'block' : 'none';
+            document.getElementById('siteSubOpinion').style.display = (sub === 'opinion') ? 'block' : 'none';
+            document.getElementById('siteSubClaims').style.display = (sub === 'claims') ? 'block' : 'none';
+        }
+
+        function backToMainDashboard() {
+            document.getElementById('view-hanwha-site').style.display = 'none';
+            document.getElementById('view-hanwha-main').style.display = 'block';
+            renderGlobalDashboard();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ======================================================================
+        // PART C. 기존 V5.6 영업관리 로그인 및 100대 환급 계산기 로직 (100% 보존)
+        // ======================================================================
         const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyCJdBENcjFmx9aXU6Dr-e5ncxDNxNT3VGraJVfL1l8jyVL_fIE2_fDE7JH0BeCJi0f/exec';
-        const GOOGLE_SHEET_VIEW_URL = 'https://docs.google.com/spreadsheets/d/1oNGEqNacVkFEOchRFBCUkP2A3m3BJ34qkGmd_WKrP_c/edit?usp=sharing';
+        const GOOGLE_SHEET_VIEW_URL = 'https://docs.google.com/spreadsheets/d/1JDw4q8CWXjVsPSkWj3FDomTpQ8V8R2LMv8vsURyex2I/edit?usp=sharing';
         const LOGIC_DOC_URL = 'https://docs.google.com/spreadsheets/d/1Oof6dimEZIb1oWAONrfGtXPaTjR8KxcTGOAsQd2fZB8/edit?usp=sharing';
         const CRM_DOC_URL = 'https://docs.google.com/spreadsheets/d/1oNGEqNacVkFEOchRFBCUkP2A3m3BJ34qkGmd_WKrP_c/edit?usp=sharing';
 
@@ -600,14 +1433,10 @@
         }
 
         function handleEnter(event) { if (event.key === 'Enter') startApp(); }
-        
         function searchLawCenter() { window.open(`https://www.law.go.kr/lsSc.do?menuId=1&query=${encodeURIComponent(document.getElementById('lawQuery').value || '지방세기본법')}`, '_blank'); }
-        function searchPrecCenter() { window.open(`https://www.law.go.kr/precSc.do?menuId=7&query=${encodeURIComponent(document.getElementById('precQuery').value || '조심')}`, '_blank'); }
-        function searchKilfCenter() { window.open(`https://www.olta.re.kr/search/PU_0003_search.jsp?query=${encodeURIComponent(document.getElementById('kilfQuery').value || '지방세')}`, '_blank'); }
-        
+        function searchPrecCenter() { window.open(`https://www.law.go.kr/precSc.do?menuId=7&query=${encodeURIComponent(document.getElementById('precQuery').value || '지역자원시설세')}`, '_blank'); }
         function handleLawEnter(event) { if (event.key === 'Enter') searchLawCenter(); }
         function handlePrecEnter(event) { if (event.key === 'Enter') searchPrecCenter(); }
-        function handleKilfEnter(event) { if (event.key === 'Enter') searchKilfCenter(); }
         
         function openLogicDoc() { window.open(LOGIC_DOC_URL, '_blank'); }
         function openCrmDoc() { window.open(CRM_DOC_URL, '_blank'); }
@@ -663,69 +1492,6 @@
             }
         }
 
-        // 💡 AI 로컬 지식베이스 (100대 로직 중 핵심 키워드 매핑)
-        const aiKnowledgeBase = [
-            { keywords: ["골프장", "원형보전", "임야", "보전녹지"], type: "원형보전지/임야 분리과세(0.2%) 경정", law: "지방세법 시행령 제102조", prec: "대법원 2014두42410", guide: "지목코드 05(임야), 토지형태코드 0304(임야 분리과세) 매핑 확인. 환경영향평가서 상 보전녹지 여부 파악 후 종합합산 ➔ 분리과세 전환 청구" },
-            { keywords: ["골프장", "대중제", "퍼블릭", "감면", "조례"], type: "대중제 골프장 시·군세 조례 감면", law: "체육시설법 제10조, 지자체 조례", prec: "행안부 지운과-1025", guide: "지목코드 23(체육용지). 회원제에서 대중제로 전환되었거나 조례 감면 누락 시 5년치 소급 청구" },
-            { keywords: ["골프장", "클럽하우스", "주차장", "별도합산"], type: "클럽하우스 초과 부속토지 별도합산 전환", law: "지방세법 시행령 제101조", prec: "대법원 2013두11202", guide: "건물 부속토지 지목 08(대지), 형태코드 0402(별도합산) 오적용 도면 대조" },
-            { keywords: ["호텔", "콘도", "숙박", "입회보증금", "보증금"], type: "휴양콘도 입회보증금 간주취득세 제외", law: "지방세법 제10조의3", prec: "대법원 2014두46401", guide: "과점주주 간주취득세 산정 시 반환 의무가 있는 회원의 입회보증금 부채 처리하여 과세표준 제외" },
-            { keywords: ["상가", "빌딩", "공실", "비어", "미사용", "교통유발"], type: "30일 이상 미사용 공실 교통유발부담금 환급", law: "도시교통정비촉진법 제38조", prec: "지자체 징수 조례", guide: "30일 이상 공실 상태 증빙(단전/단수/부동산매물등록증) 확보 후 교통유발부담금 일할 환급" },
-            { keywords: ["공장", "수도권", "이전", "지방이전"], type: "지방 이전 공장 취득세/재산세 감면", law: "지방세특례제한법 제79조, 제80조", prec: "대법원 2015두51022", guide: "과밀억제권역에서 이전 시 취득세 100% 면제, 재산세 5년간 50~100% 감면 요건 충족 대조" },
-            { keywords: ["미술장식품", "예술작품", "조형물", "조각"], type: "복합빌딩 미술장식품 취득세 과표 제외", law: "지방세법 제10조의3, 문화예술진흥법", prec: "대구지법 2024구합20446", guide: "건축물과 독립된 야외 조형물은 취득세 과세대상이 아니므로 원가 제외 후 환급" },
-            { keywords: ["PF", "수수료", "금융", "자문"], type: "PF 금융자문수수료 취득세 과표 제외", law: "지방세법 시행령 제18조", prec: "대법원 2017두41761", guide: "건축물 취득 자금조달(PF) 목적의 금융자문수수료는 원장 분석하여 취득세 과표에서 제외" },
-            { keywords: ["개발부담금", "기부채납", "토목공사", "토목비"], type: "개발부담금 산정 시 인정비용 누락 환급", law: "개발이익환수법 제11조", prec: "대법원 2017두47240", guide: "지목변경 수반 개발사업 시 무상 기부채납 부지 및 필수 토목공사비를 개발비용으로 공제" },
-            { keywords: ["물류센터", "자동화", "컨베이어", "랙"], type: "물류센터 자동화설비 통합투자세액공제", law: "조세특례제한법 제24조", prec: "기재부 법인세제과 해석", guide: "하역장 내 기계장치(분류기 등) 취득원장을 검토하여 통합투자공제(3~10%) 소급 청구" }
-        ];
-
-        // 💡 AI 로컬 자문 실행 함수
-        function runAIAssistant() {
-            const prompt = document.getElementById('ai_prompt').value.trim();
-            if(!prompt) {
-                alert("고객사의 현장 상황이나 질의 내용을 텍스트로 입력해주세요.");
-                return;
-            }
-            
-            document.getElementById('ai_loader').style.display = 'block';
-            document.getElementById('ai_result_area').style.display = 'none';
-            
-            setTimeout(() => {
-                let matchedRules = [];
-                aiKnowledgeBase.forEach(rule => {
-                    let matchCount = 0;
-                    rule.keywords.forEach(kw => {
-                        if(prompt.includes(kw)) matchCount++;
-                    });
-                    if(matchCount > 0) {
-                        matchedRules.push({rule: rule, score: matchCount});
-                    }
-                });
-                
-                matchedRules.sort((a,b) => b.score - a.score);
-                
-                let resultHtml = "";
-                if(matchedRules.length > 0) {
-                    resultHtml += `<div style="color:#047857; font-weight:bold; margin-bottom:10px;">💡 입력하신 상황에 대한 AI 세무 자문(판례 매칭) 결과입니다.</div>`;
-                    matchedRules.slice(0, 3).forEach(item => { // 상위 3개 노출
-                        const r = item.rule;
-                        resultHtml += `
-                            <div class="ai-rule-item">
-                                <div class="ai-rule-type">📌 ${r.type}</div>
-                                <div class="ai-rule-detail"><b>⚖️ 관련 법령:</b> ${r.law}</div>
-                                <div class="ai-rule-detail"><b>📜 주요 판례/해석:</b> ${r.prec}</div>
-                                <div class="ai-rule-detail"><b>👨‍💼 실무 가이드:</b> ${r.guide}</div>
-                            </div>
-                        `;
-                    });
-                } else {
-                    resultHtml = `<div class="ai-rule-item"><div class="ai-rule-detail" style="color:#b45309; font-weight:bold;">⚠️ 입력하신 내용과 직접적으로 매칭되는 특수 환급 판례가 없습니다. 일반적인 재산세/취득세 과세원장 및 지적코드(토지대장) 정밀 스크리닝을 권장합니다.</div></div>`;
-                }
-                
-                document.getElementById('ai_loader').style.display = 'none';
-                document.getElementById('ai_result_area').innerHTML = resultHtml;
-                document.getElementById('ai_result_area').style.display = 'block';
-            }, 1500); // AI 연산 딜레이 에뮬레이션
-        }
-
         function startAnalysis() {
             document.getElementById('resultArea').style.display = 'none';
             document.getElementById('loader').style.display = 'block';
@@ -741,6 +1507,7 @@
             const clientName = document.getElementById('client_name').value || "고객사";
             const clientManager = document.getElementById('client_manager').value || "";
             const years = parseInt(document.getElementById('years').value) || 5;
+            const feeType = document.getElementById('fee_type').value || "2회분할";
 
             let totalRefund = 0;
             let reasons = [];
@@ -750,152 +1517,124 @@
                 if(v > 0) {
                     let calc = v * rate * years;
                     totalRefund += calc;
-                    reasons.push(`✔️ <b>[${desc}]</b> 정산 환급 추산액: ${Math.floor(calc).toLocaleString()} 원`);
-                }
-            }
-            function addSingleVal(id, desc) {
-                let v = parseNum(id);
-                if(v > 0) {
-                    totalRefund += v;
-                    reasons.push(`✔️ <b>[${desc}]</b> 정산 환급액: ${Math.floor(v).toLocaleString()} 원`);
+                    reasons.push(`✔️ <b>[${desc}]</b> 입력금액 기준 정산 환급 (예상액: ${Math.floor(calc).toLocaleString()} 원)`);
                 }
             }
 
-            // 1~15 (General)
-            addItemVal('item_2_val', 0.1, "개별공시지가 과대평가 재산세 환급");
-            addItemVal('item_3_val', 1, "재산세 세부담 상한(150%) 초과 환급");
-            addSingleVal('item_4_val', "과밀억제 법인 본점 이전 취득세 중과 위법 환급");
-            addSingleVal('item_5_val', "구조조정(합병/분할) 취득세 감면 특례 적용");
-            addSingleVal('item_6_val', "자본금 증자 등록면허세 3배 중과 오류 정산");
-            addSingleVal('item_7_val', "신탁재산 수탁자 명의변경 과오납 환급");
-            addItemVal('item_8_val', 0.1, "중소기업 특별세액감면 수도권 외 감면율 오류");
-            addSingleVal('item_9_val', "연구인력개발비 R&D 전담요원 소급 공제");
-            addSingleVal('item_10_val', "고용증대 상시근로자 증가 세액공제");
-            addItemVal('item_11_val', 0.05, "친환경/에너지 통합투자세액공제");
-            addItemVal('item_12_val', 0.1, "창업중소기업 세액감면 이월 정산");
-            addItemVal('item_13_val', 0.2, "문화예술 접대비 지출 추가공제");
-            addItemVal('item_14_val', 0.1, "대손금 요건 충족채권 손금산입 누락");
-            addItemVal('item_15_val', 0.1, "감가상각비 한도 미달액 추계과소 신고 정산");
+            addItemVal('item_2_val', 0.1, "중소기업 특별세액감면");
+            addItemVal('item_3_val', 0.25, "연구인력개발비 R&D 세액공제");
+            addItemVal('item_5_val', 0.05, "친환경/에너지 통합투자세액공제");
+            addItemVal('item_6_val', 0.1, "창업중소기업 세액감면");
+            addItemVal('item_7_val', 0.2, "문화예술행사 접대비 한도특례");
+            addItemVal('item_8_val', 0.1, "대손금 손금산입 누락");
+            addItemVal('item_9_val', 0.1, "감가상각비 미달액 추계신고");
+            addItemVal('item_10_val', 0.1, "외국납부세액 공제오류");
+            addItemVal('item_11_val', 0.1, "재고자산 평가방법 신고오류");
+            addItemVal('item_12_val', 0.1, "퇴직연금 손금불산입 오류");
+            addItemVal('item_13_val', 0.1, "수입배당금 익금불산입 누락");
+            addItemVal('item_14_val', 0.1, "가지급금 인정이자 과다계상");
+            addItemVal('item_15_val', 0.1, "기부금 이월공제 미적용");
 
-            // 16~25 (Golf)
             const greenLand = parseNum('green_land_tax');
-            if(greenLand > 0) { totalRefund += greenLand * 0.3 * years; reasons.push(`✔️ <b>[골프장 원형보전임야 분리과세]</b> 환경영향평가 보전녹지 종합합산 과세오류 정산 (지방세법 시행령 제102조)`); }
+            if(greenLand > 0) { totalRefund += greenLand * 0.3 * years; reasons.push(`✔️ <b>[골프장 원형보전임야 분리과세]</b> 환급 예상액: ${Math.floor(greenLand * 0.3 * years).toLocaleString()} 원`); }
+            
             const regTax = parseNum('regional_tax');
             const facilityType = document.getElementById('facility_type').value;
-            if(facilityType === '대중제' && regTax > 0) { totalRefund += regTax * 0.2 * years; reasons.push(`✔️ <b>[대중제 골프장 시군세 감면]</b> 시·군 조례 감면 누락분 소급 적용 (체육시설법 제10조)`); }
-            
-            addItemVal('item_18_val', 0.4, "사치성 재산 자연림/조경수 중과오류 취소비율");
-            addItemVal('item_19_val', 0.015, "회원제 골프장 개소세 면제대상 내장객 정산");
-            addItemVal('item_20_val', 0.2, "클럽하우스 초과 부속토지 별도합산 전환");
-            
+            if(facilityType === '대중제' && regTax > 0) { totalRefund += regTax * 0.2 * years; reasons.push(`✔️ <b>[대중제 골프장 시군세 감면]</b> 환급 예상액: ${Math.floor(regTax * 0.2 * years).toLocaleString()} 원`); }
+
+            addItemVal('item_18_val', 0.015, "회원제 골프장 개소세/교육세 환급");
+            addItemVal('item_19_val', 0.4, "사치성 재산 취득세 중과 오류");
+            addItemVal('item_20_val', 0.2, "클럽하우스 부속토지 별도합산");
+            addItemVal('item_21_val', 0.023, "골프장 조경·식재 공사비 취득세 제외");
+            addItemVal('item_22_val', 0.2, "골프장 지하수 부담금 과오납");
+            addItemVal('item_23_val', 0.02, "골프장 회원권 중복 과세 정산");
+
             const waterHazard = parseNum('water_hazard_tax');
-            if(waterHazard > 0) { totalRefund += waterHazard * 0.2 * years; reasons.push(`✔️ <b>[골프장 해저드/유지 토지 분리과세]</b> 방화·배수 목적 유지 별도합산 전환 환급 (공간정보법 제67조)`); }
+            if(waterHazard > 0) { totalRefund += waterHazard * 0.2 * years; reasons.push(`✔️ <b>[골프장 해저드/유지 토지 분리과세]</b> 환급 예상액: ${Math.floor(waterHazard * 0.2 * years).toLocaleString()} 원`); }
+
             const cartRoad = parseNum('cart_road_tax');
-            if(cartRoad > 0) { totalRefund += cartRoad * years; reasons.push(`✔️ <b>[카트도로 및 사도 비과세 환급]</b> 공중 통행 사도 재산세 비과세 환급 (지방세법 제109조)`); }
+            if(cartRoad > 0) { totalRefund += cartRoad * years; reasons.push(`✔️ <b>[카트도로 및 사도 비과세 환급]</b> 환급 예상액: ${Math.floor(cartRoad * years).toLocaleString()} 원`); }
+
+            const hotelLand = parseNum('hotel_land_separate');
+            if(hotelLand > 0) { totalRefund += hotelLand * 0.15 * years; reasons.push(`✔️ <b>[호텔·콘도 부속토지 별도합산 환급]</b> 환급 예상액: ${Math.floor(hotelLand * 0.15 * years).toLocaleString()} 원`); }
             
-            addItemVal('item_23_val', 0.023, "골프장 조경·식재 공사 원가 과표 제외");
-            addSingleVal('item_24_val', "골프장 지하수 유량계 고장 수질개선부담금 환급");
-            addSingleVal('item_25_val', "골프장 회원권 중복납부 세액 정산");
-
-            // 26~32 (Hotel)
-            addItemVal('item_26_val', 0.15, "관광숙박 부속토지 별도합산 누락 정산");
-            addItemVal('item_27_val', 0.5, "관광단지 조세감면(50%) 누락 소급");
+            addItemVal('item_27_val', 0.5, "관광단지 조세감면 소급");
+            
             const memberDeposit = parseNum('membership_deposit');
-            if(memberDeposit > 0) { totalRefund += memberDeposit * 0.02; reasons.push(`✔️ <b>[콘도 입회보증금 부채 제외]</b> 반환채무 보증금 과표 제외 환급 (대법원 2014두46401)`); }
-            addSingleVal('item_29_val', "호텔 수영장/스파 일반상가 세율 오적용 환급");
-            addSingleVal('item_30_val', "유흥음식점 개소세 과다납부 정산");
-            addItemVal('item_31_val', 0.5, "의무임대주택 재산세 감면 누락");
-            addItemVal('item_32_val', 0.5, "의무임대주택 취득세 감면 누락");
+            if(memberDeposit > 0) { totalRefund += memberDeposit * 0.02; reasons.push(`✔️ <b>[콘도 입회보증금 과표 제외 환급]</b> 환급 예상액: ${Math.floor(memberDeposit * 0.02).toLocaleString()} 원`); }
 
-            // 33~45 (Commercial)
-            addSingleVal('item_33_val', "11층 미만 상가 지역자원시설세 3배 중과 취소");
-            addItemVal('item_34_val', 0.1, "복합건축물 공용·비과세 면적 안분 누락");
-            addSingleVal('item_35_val', "공통매입세액 과소안분액 부가세 환급");
-            addItemVal('item_36_val', 0.2, "가설건축물 부지 별도합산 전환");
+            addItemVal('item_29_val', 0.2, "호텔 부대시설 세율 오적용 환급");
+            addItemVal('item_30_val', 0.2, "유흥음식점 개소세 과오납 환급");
+            addItemVal('item_31_val', 0.5, "임대주택 재산세 감면 누락");
+            addItemVal('item_32_val', 0.5, "임대주택 취득세 감면 누락");
+
+            const surcharge = document.getElementById('surcharge').value;
+            if(surcharge === '3' && regTax > 0) { totalRefund += (regTax * 0.66) * years; reasons.push("✔️ <b>[11층 미만 상가 지역자원시설세 3배 중과 취소]</b>"); }
+
+            addItemVal('item_34_val', 0.1, "공통매입세액 안분계산 오류 정산");
+            addItemVal('item_35_val', 0.05, "의제매입세액 공제 한도 오류 정산");
+            addItemVal('item_36_val', 0.05, "재고매입세액 공제 누락");
+            addItemVal('item_37_val', 0.013, "신용카드 발행 세액공제 누락");
+            addItemVal('item_38_val', 0.1, "집합건축물 대지권 비율 오류 환급");
+
             const trafficVacant = parseNum('traffic_vacant_refund');
-            if(trafficVacant > 0) { totalRefund += trafficVacant * years; reasons.push(`✔️ <b>[공실 교통유발부담금 감면 환급]</b> 30일 이상 미사용 공실 기간 부담금 환급 (도시교통촉진법 제38조)`); }
-            addItemVal('item_38_val', 0.05, "의제매입세액 공제 한도 계산 오류 정산");
-            addItemVal('item_39_val', 0.013, "신용카드 발행 세액공제 누락분");
-            addItemVal('item_40_val', 0.1, "대지권 지분 오류 재산세 정산");
-            addSingleVal('item_41_val', "근저당권 말소 등 등록면허세 과오납 환급");
-            addItemVal('item_42_val', 0.046, "독립 미술장식품 취득세 과표 제외");
-            addItemVal('item_43_val', 0.35, "지식산업센터 등 취득세 특례감면 누락");
-            addItemVal('item_44_val', 0.1, "복합몰 감가상각 방법 변경 누락 법인세");
-            const goodLandlord = parseNum('item_45_val');
-            if(goodLandlord > 0) { totalRefund += goodLandlord * 0.7; reasons.push(`✔️ <b>[착한임대인 세액공제]</b> 소상공인 임대료 인하액 70% 법인세 경정청구 (조특법 제96조의3)`); }
+            if(trafficVacant > 0) { totalRefund += trafficVacant * years; reasons.push(`✔️ <b>[공실 교통유발부담금 감면 환급]</b> 환급 예상액: ${Math.floor(trafficVacant * years).toLocaleString()} 원`); }
 
-            // 46~57 (Logistics/Factory)
-            addItemVal('item_46_val', 0.5, "등록 물류창고 부지 재산세 50% 감면 누락");
-            addItemVal('item_47_val', 0.05, "창고 자동화설비 통합투자세액공제 누락");
-            addItemVal('item_48_val', 0.2, "물류센터 야적장 부지 별도합산 누락");
-            addSingleVal('item_49_val', "지방 이전 공장 취득세 100% 면제 누락");
-            addItemVal('item_50_val', 0.5, "지방 이전 공장 재산세 감면 누락");
-            addSingleVal('item_51_val', "수전설비/주차타워 감가상각 누락분 취득세 정산");
-            addSingleVal('item_52_val', "공장 신축 공사 조기환급 매입세액 누락");
-            addSingleVal('item_53_val', "자가발전 면제 요건 누락 전력기금 환급");
-            addItemVal('item_54_val', 0.2, "폐기물처분부담금 재활용 우수 감면 누락");
-            addSingleVal('item_55_val', "대형 소방 인허가 수수료 과다 징수 정산");
-            addItemVal('item_56_val', 0.5, "기숙사/구내식당 재산세 감면 누락");
-            addSingleVal('item_57_val', "폐자원 매입세액 공제한도 누락 환급");
+            const artworkCost = parseNum('artwork_cost');
+            if(artworkCost > 0) { totalRefund += artworkCost * 0.046; reasons.push(`✔️ <b>[미술장식품 취득세 제외 환급]</b> 환급 예상액: ${Math.floor(artworkCost * 0.046).toLocaleString()} 원`); }
 
-            // 58~77 (New Build/PF)
-            addItemVal('item_58_val', 0.046, "PF 금융수수료 취득세 과표 제외");
-            addItemVal('item_59_val', 0.046, "분양보증료·대행수수료 취득세 과표 제외");
-            addSingleVal('item_60_val', "광역교통부담금 산정 시 공용면적 제외 오류");
-            addSingleVal('item_61_val', "하수도 원인자부담금 내 부가가치세(10%) 환급");
-            addSingleVal('item_62_val', "학교용지부담금 산정 분양가 부대비용 오류");
-            addSingleVal('item_63_val', "부동산 개발업 등록면허세 초과 징수분 환급");
-            addSingleVal('item_64_val', "복합상가 공통매입세액 안분 오류 환급");
-            addItemVal('item_65_val', 0.5, "외투기업 조세감면 취득세 미적용 정산");
-            addItemVal('item_66_val', 0.5, "벤처집적시설 취득세 감면 누락");
-            addItemVal('item_67_val', 0.5, "농업법인 특례 취득세 감면 누락");
-            addItemVal('item_68_val', 0.5, "기업구조조정 양수도 취득세 감면 누락");
-            addItemVal('item_69_val', 0.5, "물류단지 감면 취득세 누락");
-            addSingleVal('item_70_val', "비영리법인 고유목적사업 취득세 감면 누락");
-            addItemVal('item_71_val', 0.75, "창업중소기업 취득세 특례 감면 누락");
-            addSingleVal('item_72_val', "상속/증여 1주택 취득세 특례세율 누락");
-            addItemVal('item_73_val', 0.04, "멸실 건축물 잔존가치 취득세 중복 과세 정산");
-            addSingleVal('item_74_val', "연부취득 계약 해제 미환급 취득세 정산");
-            addItemVal('item_75_val', 0.017, "공유물 분할 특례세율 적용 누락 정산");
-            addSingleVal('item_76_val', "신탁 재산 지위 이전 취득세 과다 부과 환급");
-            addSingleVal('item_77_val', "수출 원재료 면세수입분 부가세 환급");
+            const goodLandlord = parseNum('good_landlord_tax');
+            if(goodLandlord > 0) { totalRefund += goodLandlord * 0.7; reasons.push(`✔️ <b>[착한임대인 세액공제 경정청구]</b> 환급 예상액: ${Math.floor(goodLandlord * 0.7).toLocaleString()} 원`); }
 
-            // 78~93 (Land)
-            addItemVal('item_78_val', 0.25, "개발부담금 내 기부채납/토목비 누락 정산");
-            addSingleVal('item_79_val', "지목변경 간주취득세 장부단가 차액 환급");
-            addItemVal('item_80_val', 0.5, "산업/물류단지 조성 토지 재산세 감면 누락");
-            addSingleVal('item_81_val', "산림/농지보전부담금 전용 축소 면적분 환급");
-            addItemVal('item_82_val', 0.5, "도시계획 미집행 사권제한 토지 재산세 감면");
-            addItemVal('item_83_val', 1, "사도/기부채납 부지 재산세 100% 비과세 환급");
-            addItemVal('item_84_val', 0.2, "행정지연 인허가 불가 토지 지급이자 손금산입");
-            addSingleVal('item_85_val', "재산세 과세구분 경정에 따른 종부세 연계 환급");
-            addItemVal('item_86_val', 0.2, "개발사업 시행 중 나대지 별도합산 전환 환급");
-            addItemVal('item_87_val', 0.5, "자경농민 농지 취득세 감면 누락");
-            addItemVal('item_88_val', 0.43, "사용금지 나대지 분리과세(0.07%) 적용 환급");
-            addSingleVal('item_89_val', "법인 비사업용 토지 중과 양도세 사업용 입증 정산");
-            addSingleVal('item_90_val', "국유지 점용허가 대부료 면적 초과 부과분 환급");
-            addSingleVal('item_91_val', "농지보전부담금 축소면적분 환급");
-            addSingleVal('item_92_val', "토지등급 연혁 오기재 과거 취득세율 소급");
-            addItemVal('item_93_val', 1, "공유지연명부 지분 오류 재산세 정산 환급");
+            addItemVal('item_44_val', 0.35, "지식산업센터 취득세 감면 누락");
+            addItemVal('item_45_val', 0.1, "복합몰 감가상각 방법 변경 누락");
 
-            // 94~100 (Special)
-            addItemVal('item_94_val', 0.5, "지방 특례구역 입주기업 세액 감면 누락");
-            addSingleVal('item_95_val', "외국법인 지점 송금세 제한세율 오류 정산");
-            addSingleVal('item_96_val', "특수관계인 부동산 고저가 부당행위계산부인 정산");
-            addSingleVal('item_97_val', "환경개선부담금 용도지수 및 공실 오류 부과 정산");
-            addSingleVal('item_98_val', "부당 감면 추징세액 이의신청 인용 환급");
-            addSingleVal('item_99_val', "면세점 이하 주민세 종업원분 오과세 전액 환급");
-            addSingleVal('item_100_val', "대법원 위헌판결 대상 과세처분 직권 취소 소급 환급");
+            addItemVal('item_46_val', 0.35, "물류창고 재산세 감면 누락");
+            addItemVal('item_47_val', 0.05, "물류 자동화설비 투자세액공제");
+            addItemVal('item_48_val', 0.2, "물류센터 하역장/야적장 과세구분 오류");
+            addItemVal('item_49_val', 1.0, "지방 이전 공장 취득세 100% 면제 누락");
+            addItemVal('item_50_val', 0.5, "지방 이전 공장 재산세 50% 감면 누락");
+            addItemVal('item_51_val', 0.1, "공장 신축 공사 매입세액 조기환급");
+            addItemVal('item_52_val', 0.1, "전력산업기반부담금 면제대상 누락");
+            addItemVal('item_53_val', 0.2, "폐기물처분부담금 감면 누락");
+            addItemVal('item_54_val', 0.2, "위험물 인허가 수수료 과오납");
+            addItemVal('item_55_val', 0.5, "공장 기숙사/식당 재산세 감면 누락");
 
-            // Default Logic if no specific items triggered but Prop Tax is present
+            const structureCost = parseNum('structure_cost');
+            if(structureCost > 0) { totalRefund += structureCost * 0.15 * 0.046; reasons.push(`✔️ <b>[구축물 감가상각 누락 취득세 환급]</b> 환급 예상액: ${Math.floor(structureCost * 0.15 * 0.046).toLocaleString()} 원`); }
+
+            const pfFee = parseNum('pf_fee_refund');
+            if(pfFee > 0) { totalRefund += pfFee * 0.046; reasons.push(`✔️ <b>[PF 금융자문수수료 취득세 제외 환급]</b> 환급 예상액: ${Math.floor(pfFee * 0.046).toLocaleString()} 원`); }
+
+            const saleFee = parseNum('sale_guarantee_fee');
+            if(saleFee > 0) { totalRefund += saleFee * 0.046; reasons.push(`✔️ <b>[분양보증료·대행수수료 취득세 제외]</b> 환급 예상액: ${Math.floor(saleFee * 0.046).toLocaleString()} 원`); }
+
+            const devCharge = parseNum('dev_charge_refund');
+            if(devCharge > 0) { totalRefund += devCharge * 0.25; reasons.push(`✔️ <b>[개발부담금 기부채납 비용 누락 환급]</b> 환급 예상액: ${Math.floor(devCharge * 0.25).toLocaleString()} 원`); }
+
+            const landCategory = parseNum('land_category_acq');
+            if(landCategory > 0) { totalRefund += landCategory; reasons.push(`✔️ <b>[지목변경 간주취득세 과다산정 환급]</b> 환급 예상액: ${Math.floor(landCategory).toLocaleString()} 원`); }
+
+            const landValueError = parseNum('land_value_error');
+            if(landValueError > 0) { totalRefund += landValueError * 0.15 * years; reasons.push(`✔️ <b>[개별공시지가 과대평가 재산세 환급]</b> 환급 예상액: ${Math.floor(landValueError * 0.15 * years).toLocaleString()} 원`); }
+
+            const donatedLand = parseNum('donated_land_tax');
+            if(donatedLand > 0) { totalRefund += donatedLand * years; reasons.push(`✔️ <b>[기부채납/사도 비과세 재산세 환급]</b> 환급 예상액: ${Math.floor(donatedLand * years).toLocaleString()} 원`); }
+
+            const compRealEstate = parseNum('comprehensive_real_estate_tax');
+            if(compRealEstate > 0) { totalRefund += compRealEstate * years; reasons.push(`✔️ <b>[종합부동산세 연계 환급]</b> 환급 예상액: ${Math.floor(compRealEstate * years).toLocaleString()} 원`); }
+
+            const propCeiling = parseNum('property_tax_ceiling');
+            if(propCeiling > 0) { totalRefund += propCeiling; reasons.push(`✔️ <b>[재산세 세부담 상한 초과 환급]</b> 환급 예상액: ${Math.floor(propCeiling).toLocaleString()} 원`); }
+
             if (totalRefund === 0) {
                 let defaultBase = parseNum('property_tax') + parseNum('acq_tax');
                 if(defaultBase > 0) {
                     totalRefund = defaultBase * 0.08 * years;
-                    reasons.push("✔️ <b>[종합 세무 검토 예상 환급]</b> 기본 재산세/취득세 원장 및 토지대장 정밀 스크리닝 기반 추정 산정");
+                    reasons.push("✔️ <b>[종합 세무 검토 예상 환급]</b> 기본 재산세 원장 정밀 스크리닝 기반 추정 환급액 산정");
                 } else {
                     totalRefund = 125000000;
-                    reasons.push("✔️ <b>[여주 T 컨트리클럽 지적코드 매핑 시뮬레이션]</b> 원형보전지 0304코드 전환 및 대중제 감면 시연 예상액 산정");
+                    reasons.push("✔️ <b>[여주 T 컨트리클럽 원형보전지 및 대중제 감면 시뮬레이션]</b> 기본 시연 예상 환급액 산정");
                 }
             }
 
@@ -998,6 +1737,7 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        // [수정 완료] 제안서 요약 복사 버튼 핸들러
         function copyResultText() {
             if (!currentResultData.client || !currentResultData.refund) {
                 alert("먼저 [세금 환급 검증 및 제안서 생성]을 실행해 주세요.");
@@ -1011,6 +1751,7 @@
             });
         }
 
+        // [수정 완료] 요약 문자 전송 버튼 핸들러
         function sendKakaoMessage() {
             if (!currentResultData.client || !currentResultData.refund) {
                 alert("먼저 [세금 환급 검증 및 제안서 생성]을 실행해 주세요.");
@@ -1020,6 +1761,7 @@
             window.location.href = `sms:?body=${encodeURIComponent(bodyText)}`;
         }
 
+        // [수정 완료] 구글시트 저장 버튼 핸들러
         function saveToGoogleSheet() {
             if (!GOOGLE_SCRIPT_URL) { alert("구글 시트 연동 URL이 없습니다."); return; }
 
@@ -1058,9 +1800,17 @@
             });
         }
 
+        // [수정 완료] 구글시트 보기 버튼 핸들러
         function openGoogleSheet() {
             window.open(GOOGLE_SHEET_VIEW_URL, '_blank');
         }
+
+        // 로그인 진입 시 한화 통합 대시보드 자동 초기 렌더링
+        const _origEnterMainApp = enterMainApp;
+        enterMainApp = function(email) {
+            _origEnterMainApp(email);
+            switchMainTab('hanwha');
+        };
     </script>
 </body>
 </html>

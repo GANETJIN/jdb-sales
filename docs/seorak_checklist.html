@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[공식 협조전] 한화호텔앤드리조트(주) 설악사업본부 현장 실사 및 증빙 수집 체크리스트</title>
+<style>
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #E2E8F0;
+    font-family: 'Malgun Gothic', '맑은 고딕', 'Pretendard', 'Noto Sans KR', AppleGothic, sans-serif;
+    color: #1E293B;
+    line-height: 1.5;
+    font-size: 9.1pt;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: #0F172A;
+    color: #FFFFFF;
+    padding: 10px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+  .toolbar-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .toolbar-badge {
+    background-color: #2563EB;
+    color: #FFFFFF;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .toolbar-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    border: none;
+    border-radius: 5px;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-edit {
+    background-color: #334155;
+    color: #F8FAFC;
+    border: 1px solid #475569;
+  }
+  .btn-edit.active {
+    background-color: #D97706;
+    border-color: #F59E0B;
+    color: #FFFFFF;
+  }
+  .btn-print { background-color: #2563EB; color: #FFFFFF; }
+  .btn-print:hover { background-color: #1D4ED8; }
+  .btn-word { background-color: #0D9488; color: #FFFFFF; }
+  .btn-word:hover { background-color: #0F766E; }
+  .btn-save { background-color: #475569; color: #FFFFFF; }
+  .btn-save:hover { background-color: #334155; }
+
+  .edit-notice {
+    display: none;
+    background-color: #FEF3C7;
+    color: #92400E;
+    text-align: center;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    border-bottom: 1px solid #F59E0B;
+  }
+  .edit-notice.show { display: block; }
+
+  .document-wrapper { padding: 24px 0 48px; }
+  .a4-page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto 24px auto;
+    background-color: #FFFFFF;
+    padding: 15mm 15mm 18mm 15mm;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.15);
+    position: relative;
+  }
+  .editable-active .a4-page { outline: 2px dashed #F59E0B; }
+
+  .doc-top-bar {
+    border-top: 3.5px solid #1B365D;
+    border-bottom: 1px solid #1B365D;
+    padding: 7px 0 5px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .org-name { font-size: 10.5pt; font-weight: 800; color: #1B365D; letter-spacing: 0.3px; }
+  .doc-class { font-size: 8.3pt; color: #475569; font-weight: 600; }
+
+  .header-center { text-align: center; margin-bottom: 13px; }
+  .doc-main-title {
+    font-size: 15.2pt;
+    font-weight: 800;
+    color: #0F172A;
+    margin: 4px 0 5px 0;
+    letter-spacing: -0.4px;
+    line-height: 1.28;
+  }
+  .doc-subtitle { font-size: 8.9pt; color: #475569; margin: 0; font-weight: 600; }
+
+  .annex-header {
+    background-color: #1B365D;
+    color: #FFFFFF;
+    padding: 8px 13px;
+    border-radius: 4px;
+    margin-bottom: 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .annex-tag {
+    background-color: #F59E0B;
+    color: #0F172A;
+    font-weight: 800;
+    font-size: 8.4pt;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-right: 8px;
+  }
+  .annex-title-text { font-size: 11pt; font-weight: 800; letter-spacing: -0.2px; }
+  .annex-priority {
+    font-size: 8.2pt;
+    font-weight: 700;
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+
+  .meta-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 11px;
+    font-size: 8.4pt;
+    border-top: 2px solid #1B365D;
+    border-bottom: 1.5px solid #1B365D;
+  }
+  .meta-table th, .meta-table td {
+    border: 1px solid #CBD5E1;
+    padding: 5px 8px;
+    vertical-align: middle;
+    line-height: 1.38;
+  }
+  .meta-table th {
+    background-color: #F1F5F9;
+    color: #1B365D;
+    font-weight: 700;
+    width: 17%;
+    text-align: left;
+  }
+  .meta-table td { width: 33%; color: #0F172A; }
+
+  .section-title {
+    font-size: 10.5pt;
+    font-weight: 800;
+    color: #1B365D;
+    border-left: 4px solid #1B365D;
+    padding: 3px 0 3px 9px;
+    margin: 12px 0 7px 0;
+    background: linear-gradient(90deg, #F1F5F9 0%, rgba(241, 245, 249, 0) 100%);
+    page-break-after: avoid;
+  }
+  .subsection-title {
+    font-size: 9.3pt;
+    font-weight: 700;
+    color: #1E293B;
+    margin: 9px 0 4px 0;
+    padding-bottom: 2px;
+    border-bottom: 1px dashed #CBD5E1;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 6.5px 0; text-align: justify; }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 10px 0;
+    font-size: 8.1pt;
+    page-break-inside: auto;
+  }
+  .data-table thead { display: table-header-group; }
+  .data-table tr { page-break-inside: avoid; }
+  .data-table th, .data-table td {
+    border: 1px solid #CBD5E1;
+    padding: 4.8px 6px;
+    vertical-align: middle;
+    line-height: 1.36;
+  }
+  .data-table th {
+    background-color: #1B365D;
+    color: #FFFFFF;
+    font-weight: 700;
+    text-align: center;
+  }
+  .data-table tbody tr:nth-child(even) { background-color: #F8FAFC; }
+  .data-table tr.subtotal-row td {
+    background-color: #E2E8F0 !important;
+    font-weight: 700;
+    color: #0F172A;
+    border-top: 1px solid #64748B;
+    border-bottom: 1px solid #64748B;
+  }
+  .data-table tr.total-row td {
+    background-color: #DBEAFE !important;
+    font-weight: 800;
+    color: #1B365D;
+    border-top: 1.5px solid #1B365D;
+    border-bottom: 1.5px solid #1B365D;
+  }
+
+  .text-center { text-align: center !important; }
+  .text-right { text-align: right !important; }
+  .font-bold { font-weight: 700; }
+
+  .badge {
+    display: inline-block;
+    padding: 1.5px 6px;
+    border-radius: 3px;
+    font-size: 7.4pt;
+    font-weight: 700;
+    text-align: center;
+  }
+  .badge-blue { background-color: #DBEAFE; color: #1D4ED8; border: 1px solid #93C5FD; }
+  .badge-green { background-color: #DCFCE7; color: #15803D; border: 1px solid #86EFAC; }
+  .badge-red { background-color: #FEE2E2; color: #B91C1C; border: 1px solid #FCA5A5; }
+  .badge-amber { background-color: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+
+  .callout-box {
+    background-color: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-left: 4px solid #2563EB;
+    padding: 7px 11px;
+    margin: 6px 0 9px 0;
+    font-size: 8.4pt;
+    page-break-inside: avoid;
+  }
+  .callout-box-warn {
+    background-color: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-left: 4px solid #D97706;
+    padding: 7px 11px;
+    margin: 0 0 10px 0;
+    font-size: 8.3pt;
+    page-break-inside: avoid;
+  }
+  .callout-box-green {
+    background-color: #F0FDF4;
+    border: 1px solid #BBF7D0;
+    border-left: 4px solid #16A34A;
+    padding: 7px 11px;
+    margin: 6px 0 9px 0;
+    font-size: 8.4pt;
+    page-break-inside: avoid;
+  }
+  .callout-title { font-weight: 700; color: #1B365D; margin-bottom: 2px; display: block; }
+
+  ul.styled-list, ol.styled-list { margin: 3px 0 8px 0; padding-left: 17px; }
+  ul.styled-list li, ol.styled-list li { margin-bottom: 3.8px; line-height: 1.42; }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 8px 0 12px 0;
+  }
+  .photo-card {
+    border: 1px solid #94A3B8;
+    border-radius: 4px;
+    overflow: hidden;
+    page-break-inside: avoid;
+  }
+  .photo-slot {
+    height: 44mm;
+    background-color: #F8FAFC;
+    border-bottom: 1px dashed #CBD5E1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #64748B;
+    font-size: 8.2pt;
+    text-align: center;
+    padding: 8px;
+  }
+  .photo-meta {
+    padding: 5px 8px;
+    font-size: 7.9pt;
+    background-color: #FFFFFF;
+    line-height: 1.45;
+  }
+
+  .check-box {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border: 1.3px solid #334155;
+    border-radius: 2px;
+    vertical-align: middle;
+    cursor: pointer;
+    text-align: center;
+    line-height: 11px;
+    font-size: 10px;
+    font-weight: 800;
+    color: #1D4ED8;
+  }
+
+  .doc-footer-sign {
+    margin-top: 13px;
+    padding-top: 11px;
+    border-top: 1.5px solid #1B365D;
+    page-break-inside: avoid;
+  }
+  .sign-date { text-align: center; font-size: 9.4pt; font-weight: 700; margin-bottom: 9px; letter-spacing: 1px; }
+  .sign-grid { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 9px; }
+  .sign-box {
+    flex: 1;
+    border: 1px solid #CBD5E1;
+    background-color: #F8FAFC;
+    padding: 7px 10px;
+    border-radius: 4px;
+    font-size: 8.3pt;
+    line-height: 1.52;
+  }
+  .seal-box {
+    display: inline-block;
+    border: 1px solid #94A3B8;
+    color: #64748B;
+    font-size: 8pt;
+    padding: 0px 6px;
+    margin-left: 6px;
+    border-radius: 2px;
+  }
+  .recipient-line {
+    font-size: 12.5pt;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: 2.5px;
+    text-align: left;
+    margin-top: 7px;
+  }
+  .page-footer {
+    position: absolute;
+    bottom: 9mm;
+    left: 15mm;
+    right: 15mm;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.7pt;
+    color: #64748B;
+    border-top: 1px solid #E2E8F0;
+    padding-top: 4px;
+  }
+  @page { size: A4 portrait; margin: 0; }
+  @media print {
+    body { background-color: #FFFFFF; }
+    .no-print { display: none !important; }
+    .document-wrapper { padding: 0; }
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0;
+      box-shadow: none;
+      outline: none !important;
+      page-break-after: always;
+    }
+    .a4-page:last-child { page-break-after: auto; }
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-title">
+      <span class="toolbar-badge">A4 공식 협조전 & 체크리스트</span>
+      <span>설악사업본부(시설·총무팀) 현장 실사 및 필수 증빙 수집 요청 공문</span>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" id="btnEdit" class="btn btn-edit" onclick="toggleEdit()">✏️ 편집 모드: OFF</button>
+      <button type="button" class="btn btn-print" onclick="window.print()">🖨️ 인쇄 / PDF 저장</button>
+      <button type="button" class="btn btn-word" onclick="exportToWord('설악사업본부_현장실사_및_증빙수집_협조전_체크리스트')">📄 워드(.doc) 변환</button>
+      <button type="button" class="btn btn-save" onclick="saveHtml('설악사업본부_현장실사_및_증빙수집_협조전_체크리스트')">💾 편집본 HTML 저장</button>
+    </div>
+  </div>
+  <div id="editNotice" class="edit-notice no-print">
+    편집 모드가 활성화되었습니다. 회신 기한, 현장 실사 일시, 담당자 연락처 및 체크박스를 클릭하여 직접 수정·체크할 수 있습니다.
+  </div>
+
+  <div id="documentRoot" class="document-wrapper">
+    <!-- ==================== 1페이지: 공식 협조전 개요 및 R&R ==================== -->
+    <div class="a4-page">
+      <div class="doc-top-bar">
+        <div class="org-name">제이디비컨설팅 주식회사 · 조세환급컨설팅본부</div>
+        <div class="doc-class">업무협조전 (문서번호: 제2026-JDB-설악-협조01호)</div>
+      </div>
+
+      <div class="header-center">
+        <h1 class="doc-main-title">설악사업본부 보유세 경정청구 추진을 위한<br>기초 자료 제출 및 현장 실사 업무 협조 요청</h1>
+        <p class="doc-subtitle">[인허가 도면(원형보전지 구적도)·건축물대장·리모델링 이력 확보 및 5대 핵심쟁점 현장 채증]</p>
+      </div>
+
+      <div class="section-title">1. 공문 기본 정보 (수신·발신 및 프로젝트 개요)</div>
+      <table class="meta-table">
+        <tr>
+          <th>수 신</th>
+          <td><strong>한화호텔앤드리조트 주식회사</strong><br>설악사업본부장 (지원·시설·총무·골프운영팀)</td>
+          <th>참 조</th>
+          <td>한화호텔앤드리조트(주) 본사 재무·세무팀<br>(대표이사: <strong>김 형 조</strong> / 101-81-30747)</td>
+        </tr>
+        <tr>
+          <th>발 신</th>
+          <td><strong>제이디비컨설팅 주식회사</strong><br>대표이사: <strong>이 진 영</strong> (383-86-02625)</td>
+          <th>시행일 / 회신기한</th>
+          <td>시행일: 2026. 12. 07.<br>회신기한: <strong>2026. 12. 18.(금) 17:00 限</strong></td>
+        </tr>
+        <tr>
+          <th>발신 기관 주소</th>
+          <td colspan="3">경기도 여주시 세종로 255, 102동 902호 (조세환급컨설팅본부)</td>
+        </tr>
+        <tr>
+          <th>협조 요청 목적</th>
+          <td colspan="3">설악사업본부(속초시 장사동·노학동, 고성군 토성면 신평리·원암리) 2026년도 재산세 과세내역 5종 정밀 진단 결과 도출된 <strong>예상 환급액 총 13억 3,923만 원(지방세 4.47억 + 국세 종부세 8.92억)</strong>의 확실한 경정청구 인용을 위한 공부 대사 및 현장 증빙 확보</td>
+        </tr>
+      </table>
+
+      <div class="section-title">2. 업무 협조 배경 및 부서별 자료 준비 R&amp;R</div>
+      <p>
+        1. 귀 사업본부의 무궁한 발전을 기원합니다.<br>
+        2. 당사는 한화호텔앤드리조트(주) 전사 보유세(재산세·지역자원시설세·종합부동산세) 경정청구 수행기관으로서 설악사업본부 과세내역 5종에 대한 1차 정밀 검토를 완료하였습니다. 관할 지자체(속초시청·고성군청) 세무과 및 국세청의 실사 대응과 경정청구 인용률을 극대화하기 위하여, 아래 부서별 자료 협조 및 현장 실사 일정 조율을 정중히 요청드립니다.
+      </p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width:17%;">담당 부서</th>
+            <th style="width:37%;">핵심 요청 자료 (지목·용도지수 검증용)</th>
+            <th style="width:28%;">연계 핵심쟁점 (5대 쟁점)</th>
+            <th style="width:18%;">제출 형태 / 기한</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-bold text-center">시설팀<br>(건축·기계·소방)</td>
+            <td>장사동 24-1·24 건축물대장(총괄·전유·변동사항), 층별 평면도, 방화구획 도면, 소방시설 완비증명서, 최근 10년 리모델링 공사 계약서·준공내역서, 워터피아 구축물 현황</td>
+            <td><strong>쟁점 ②</strong> 소방분 300% 중과 취소<br><strong>쟁점 ④</strong> 신축연도·용도지수 정정<br><strong>쟁점 ⑤</strong> 시설물 이중과세 제거</td>
+            <td class="text-center">PDF 스캔본 또는<br>현장 열람<br>(12/18 限)</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-center">총무팀 /<br>대관·인허가 담당</td>
+            <td>설악 유원지·워터피아 사업계획승인서, 단지 전체 배치도 및 지적중첩도, 장사동 24·노학동 도로(14)·구거(12) 공중 통행 현황, 사원숙소(노학동) 입주 현황</td>
+            <td><strong>쟁점 ①</strong> 부속토지 별도합산 전환<br><strong>쟁점 ③</strong> 유원지 분리·사도 비과세<br><strong>쟁점 ④</strong> 사원용 기숙사 구분 검토</td>
+            <td class="text-center">PDF·CAD 도면<br>및 엑셀<br>(12/18 限)</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-center">골프장운영팀<br>(설악프라자CC)</td>
+            <td>설악프라자CC 최초·변경 사업계획승인서, <strong>원형보전지 구적도(지적중첩도)</strong>, 환경영향평가 협의서, 산지이용구분도 (고성군 신평리 93-3·93-4, 원암리 일대)</td>
+            <td><strong>쟁점 ③</strong> 골프장 원형보전지 임야 분리과세(0.2%) 전환 및 종부세 환급 (최우선)</td>
+            <td class="text-center">PDF·도면 사본<br>및 현장 안내<br>(12/18 限)</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-center">재무·세무팀<br>(사업본부·본사)</td>
+            <td>2021~2025년 재산세·지역자원시설세 과세내역서 및 납부영수증, 2021~2025년 종부세 신고서·납부확인서, 장사동 24(3동) 2026.7. 수시분 고지서, 유형자산 관리대장</td>
+            <td><strong>전 쟁점(①~⑤)</strong> 최근 5개년 과오납 세액 확정 및 국세(종부세) 연동 경정청구</td>
+            <td class="text-center">엑셀·PDF 파일<br>(이메일 회신)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="section-title">3. 향후 자료 대사 및 현장 실사 추진 일정 (안)</div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width:18%;">구분</th>
+            <th style="width:22%;">예정 일정</th>
+            <th style="width:40%;">주요 진행 내용</th>
+            <th style="width:20%;">협조 사항</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-bold text-center">1차 자료 회신</td>
+            <td class="text-center">2026. 12. 07. ~ 12. 18.</td>
+            <td>부서별 인허가 도면, 건축물대장, 리모델링 내역 및 최근 5개년 과세자료 1차 확보·대사</td>
+            <td class="text-center">담당자별 이메일 송부</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-center">현장 실사 및 채증</td>
+            <td class="text-center">2026. 12. 21. ~ 12. 23.<br>(중 1~2일 협의)</td>
+            <td>설악 쏘라노·워터피아·설악프라자CC 현장 동행 실사 (원형보전지·사도·지하 기계실·폐쇄 구관 촬영)</td>
+            <td class="text-center">시설팀·골프장 담당자 동행</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-center">경정청구서 접수</td>
+            <td class="text-center">2026. 12. 말 ~ 2027. 01. 초</td>
+            <td>속초시청·고성군청 정식 경정청구 접수 및 세무과 대면 소명 ➔ 지방세 결정 즉시 관할 세무서 종부세 청구</td>
+            <td class="text-center">법인인감 날인·위임장 발급</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="page-footer">
+        <span>제이디비컨설팅(주) — 한화호텔앤드리조트(주) 설악사업본부 현장 실사 및 증빙 수집 협조전</span>
+        <span>- 1 / 4 -</span>
+      </div>
+    </div>
+
+    <!-- ==================== 2페이지: [체크리스트 A] 필수 수집 서류 16종 ==================== -->
+    <div class="a4-page">
+      <div class="doc-top-bar">
+        <div class="org-name">제이디비컨설팅 주식회사 · [체크리스트 A] 필수 증빙서류 수집 목록</div>
+        <div class="doc-class">문서번호: 제2026-JDB-설악-협조01호</div>
+      </div>
+
+      <div class="section-title">4. [체크리스트 A] 지목·도면·대장·세무 필수 수집 서류 목록 (16종)</div>
+      <p>
+        아래 목록은 관할 지자체 및 국세청 심사 시 경정청구 인용 여부를 결정짓는 핵심 입증자료입니다. 확보된 서류는 우측 확인란(<code>☐</code>)을 클릭하여 체크 표시해 주시기 바랍니다.
+      </p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width:6%;">No</th>
+            <th style="width:11%;">중요도</th>
+            <th style="width:11%;">관련 쟁점</th>
+            <th style="width:29%;">요청 증빙서류 명칭</th>
+            <th style="width:13%;">담당 부서</th>
+            <th style="width:23%;">핵심 확인 포인트 (발급처)</th>
+            <th style="width:7%;">확보</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-center">1</td>
+            <td class="text-center"><span class="badge badge-red">최우선</span></td>
+            <td class="text-center font-bold">쟁점 ③</td>
+            <td class="font-bold">설악프라자CC 사업계획승인서 및 원형보전지 구적도</td>
+            <td class="text-center">골프장운영팀</td>
+            <td>고성 신평리 93-3·93-4·원암리 원형보전지 지정 면적 대사</td>
+            <td class="text-center"><span class="check-box" onclick="toggleCheck(this)"></span></td>
+          </tr>
+          <tr>
+            <td class="text-center">2</td>
+            <td class="text-center"><span class="badge badge-red">최우선</span></td>
+            <td class="text-center font-bold">쟁점 ③</td>
+            <td class="font-bold">골프장·유원지 환경영향평가 협의서 사본</td>
+            <td class="text-center">골프장·총무팀</td>
+            <td>원형보전지 의무 보존 조건 및 개발제한 구역 명시 조항</td>
+            <td class="text-center"><span class="check-box" onclick="toggleCheck(this)"></span></td>
+          </tr>
+          <tr>
+            <td class="text-center">3</td>
+            <td class="text-center"><span class="badge badge-red">최우선</span></td>
+            <td class="text-center font-bold">쟁점 ①·③</td>
+            <td class="font-bold">설악 쏘라노·워터피아·유원지 전체 배치도(지적중첩도)</td>
+            <td class="text-center">총무·시설팀</td>
+            <td>장사동 11·24, 노학동 1006-8·1011-8 필지 경계 및 부속시설 위치</td>
+            <td class="text-center"><span class="check-box" onclick="toggleCheck(this)"></span></td>
+          </tr>
+          <tr>
+            <td class="text-center">4</td>
+            <td class="text-center"><span class="badge badge-red">최우선</span></td>
+            <td class="text-center font-bold">쟁점 ①·③</td>
+            <td class="font-bold">고성·속초 핵심 필지 토지이용계획확인원 및 산지이용구분도</td>
+            <td class="text-center">총무팀<br>(대행 가능)</td>
+            <td>용도지역별 적용배율(3~7배) 및 공익용 산지 지정 여부 확인</td>
+            <td class="text-center"><span class="check-box" onclick="toggleCheck(this)"></span></td>
+          </tr>
+          <tr>
+            <td class="text-center">5</td>
+            <td class="text-center"><span class="badge badge-red">최우선</span></td>
+            <td class="text-center font-bold">쟁점 ②·④</td>
+            <td class="font-bold">장사동 24-1·24 건축물대장 (총괄표제부·표제부·전유부)</td>
+            <td class="text-center">시설팀<br>(대행 가능)</td>
+            <td>최초 신축연도(1982~89년), 변동사항(대수선 vs 개축), 동별 층수</td>
+            <td class="text-center"><span class="check-box" onclick="toggleCheck(this)"></span></td>
+          </tr>
+          <tr>
+            <td class="text-center">6</td>
+            <td class="text-center"><span class="badge badge-red">최우선</span></td>
+            <td class="text-center font-bold">쟁점 ④</td>
+            <td class="font-bold">최근 10~15년 리모델링 공사 계약서·준공내역서·신고필증</td>
+            <td class="text-center">시설팀</td>
+            <td>2011년 등 리모델링이 주요 구조부 변경 없는 단순 개보수임 입증</td>
+            <td class="text-center"><span class="check-box" onclick="toggleCheck(this)"></span></td>
+          </tr>
+          <tr>
+            <td class="text-center">7</td>
+            <td class="text-center"><span class="badge badge-blue">필수</span></td>
+            <td class="text-center font-bold">쟁점 ②·④</td>
+            <td class="font-bold">콘도·워터피아 층별 평면도, 용도 구적표 및 방화구획 도면</td>
+            <td class="text-center">시설팀</td>
+            <td>지하 기계실·창고·주차장 면적 분리 및 워터피아 구조 분리 입증</td>
+            <td class="text-center"><span class="check-box" onclick="toggleCheck(this)"></span></td>
+          </tr>
+          <tr>
+            <td class="text-center">8</td>
+            <td class="text-center"><span class="badge badge-blue">필수</span></td>
+            <td class="text-center font-bold">쟁점 ②</td>
+            <td class="font-bold">소방시설 완비증명서 및 최근 소방안전점검 결과서</td>
+            <td class="text-center">시설팀(소방)</td>
+            <td>동별 스프링클러·방화구획 및 10층 이하 저층동 중과 배제 근거</td>
+            <td class="text-center"><span class="check-box" onclick="toggleCheck(this)"></span></td>
+          </tr>
+          <tr>
+            <td class="text-center">9</td>
+            <td class="text-center"><span class="badge badge-blue">필수</span></td>
+            <td class="text-center font-bold">쟁점 ③</td>
+            <td class="font-bold">장사동·노학동 도로(14)·구거(12) 공중 통행 입증 자료</td>
+            <td class="text-center">총무팀</td>
+            <td>시내버스 노선 경유, 도로명 주소 부여, 차단기 미설치 확인서</td>
+            <td class="text-center"><span class="check-box" onclick="toggleCheck(this)"></span></td>
+          </tr>
+          <tr>
+            <td class="text-center">10</td>
+            <td class="text-center"><span class="badge badge-blue">필수</span></td>
+            <td class="text-center font-bold">쟁점 ④</td>
+            <td class="font-bold">노후 구관 폐쇄·유휴 시설 내부 품의서 또는 운영 중단 기록</td>
+            <td class="text-center">시설·지원팀</td>
+            <td>장기 미사용·폐쇄 시설물 가감산율 특례(-25% 등) 적용 증빙</td>
+            <td class="text-center"><span class="check-box" onclick="toggleCheck(this)"></span></td>
+          </tr>
+          <tr>
+            <td class="text-center">11</td>
+            <td class="text-center"><span class="badge badge-blue">필수</span></td>
+            <td class="text-center font-bold">쟁점 ⑤</td>
+            <td class="font-bold">설악사업본부 회계상 유형자산(구축물·기계장치) 관리대장</td>
+            <td class="text-center">재무·시설팀</td>
+            <td>워터피아 설비·조경 구축물 이중과세 및 멸실·철거 자산 대사</td>
+            <td class="text-center"><span class="check-box" onclick="toggleCheck(this)"></span></td>
+          </tr>
+          <tr>
+            <td class="text-center">12</td>
+            <td class="text-center"><span class="badge badge-blue">필수</span></td>
+            <td class="text-center font-bold">쟁점 ⑤</td>
+            <td class="font-bold">장사동 24(3동 등) 2026년 7월 수시분 고지서 및 지분변동 내역</td>
+            <td class="text-center">재무·총무팀</td>
+            <td>2024~2025년 소급 부과 사유, 가산세 포함 여부 및 세율 검증</td>
+            <td class="text-center"><span class="check-box" onclick="toggleCheck(this)"></span></td>
+          </tr>
+          <tr>
+            <td class="text-center">13</td>
+            <td class="text-center"><span class="badge badge-blue">필수</span></td>
+            <td class="text-center font-bold">전 쟁점</td>
+            <td class="font-bold">최근 5개년(2021~2025년) 속초·고성 재산세 과세내역서(엑셀)</td>
+            <td class="text-center">재무·세무팀</td>
+            <td>위택스(WeTax) 또는 지자체 발급 연도별 과세내역 및 납부확인서</td>
+            <td class="text-center"><span class="check-box" onclick="toggleCheck(this)"></span></td>
+          </tr>
+          <tr>
+            <td class="text-center">14</td>
+            <td class="text-center"><span class="badge badge-blue">필수</span></td>
+            <td class="text-center font-bold">종부세 연동</td>
+            <td class="font-bold">최근 5개년(2021~2025년) 종합부동산세 신고서·결정결의서</td>
+            <td class="text-center">본사 세무팀</td>
+            <td>속초·고성 토지 합산 내역, 공제재산세액 및 기납부세액 대사</td>
+            <td class="text-center"><span class="check-box" onclick="toggleCheck(this)"></span></td>
+          </tr>
+          <tr>
+            <td class="text-center">15</td>
+            <td class="text-center"><span class="badge badge-amber">중요</span></td>
+            <td class="text-center font-bold">쟁점 ④</td>
+            <td class="font-bold">노학동 사원숙소(1011-8, 1056-6 등) 종업원 입주 현황</td>
+            <td class="text-center">총무팀</td>
+            <td>기숙사(건축물분) vs 사택(주택분) 유불리 및 종부세 합산배제 확인</td>
+            <td class="text-center"><span class="check-box" onclick="toggleCheck(this)"></span></td>
+          </tr>
+          <tr>
+            <td class="text-center">16</td>
+            <td class="text-center"><span class="badge badge-amber">중요</span></td>
+            <td class="text-center font-bold">접수 서류</td>
+            <td class="font-bold">경정청구 위임장, 법인인감증명서, 사업자등록증, 환급계좌사본</td>
+            <td class="text-center">본사 세무팀</td>
+            <td>속초시청·고성군청·관할 세무서 정식 접수용 (접수 직전 준비)</td>
+            <td class="text-center"><span class="check-box" onclick="toggleCheck(this)"></span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="page-footer">
+        <span>제이디비컨설팅(주) — 한화호텔앤드리조트(주) 설악사업본부 [체크리스트 A] 필수 증빙서류 목록</span>
+        <span>- 2 / 4 -</span>
+      </div>
+    </div>
+
+    <!-- ==================== 3페이지: [체크리스트 B] 5대 핵심쟁점별 현장 실사 점검표 ==================== -->
+    <div class="a4-page">
+      <div class="doc-top-bar">
+        <div class="org-name">제이디비컨설팅 주식회사 · [체크리스트 B] 5대 핵심쟁점 현장 실사 점검표</div>
+        <div class="doc-class">문서번호: 제2026-JDB-설악-협조01호</div>
+      </div>
+
+      <div class="section-title">5. [체크리스트 B] 5대 핵심쟁점별 현장 실사 동선 및 사진 채증 가이드</div>
+      <p>
+        현장 실사 당일(1~2일 소요) 아래 5개 권역별 점검 항목에 따라 현황을 확인하고, 과세관청 제출용 <strong>현장 사진대지(GPS 위치·촬영일자 표시 권장)</strong>를 체계적으로 촬영합니다.
+      </p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width:13%;">핵심쟁점</th>
+            <th style="width:20%;">실사 구역 (지번)</th>
+            <th style="width:34%;">현장 필수 점검 항목 (확인 포인트)</th>
+            <th style="width:26%;">필수 사진 촬영 컷 (채증 기준)</th>
+            <th style="width:7%;">완료</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-center font-bold"><span class="badge badge-red">1순위</span><br>별도합산 전환</td>
+            <td class="font-bold">속초시 노학동 1006-8,<br>1011-8, 장사동 24 일대</td>
+            <td>• 본관·워터피아와 인접 필지 간 물리적 연결성<br>• 주차장·진입로·조경·산책로·완충녹지 실사용 여부<br>• 무단 경작 또는 외부 타 용도 전용 부재 확인</td>
+            <td>① 리조트 본관과 쟁점 필지가 함께 나오는 광각 전경<br>② 투숙객 산책로·주차장·조경 시설 근접 컷</td>
+            <td class="text-center"><span class="check-box" onclick="toggleCheck(this)"></span></td>
+          </tr>
+          <tr>
+            <td class="text-center font-bold"><span class="badge badge-red">2순위</span><br>소방분 중과취소</td>
+            <td class="font-bold">속초시 장사동 24-1·24<br>(쏘라노·구관·워터피아)</td>
+            <td>• 각 동별 실제 지상 층수(10층 이하 vs 11층 이상)<br>• 워터피아와 콘도 숙박동 간 구조적 분리·방화구획<br>• 지하 기계실·창고·식음시설의 비숙박 용도 현황</td>
+            <td>① 10층 이하 저층동 외부 전경(층수 식별)<br>② 워터피아 수중시설 내부 및 연결통로 방화문<br>③ 지하 기계실·창고 안내 표지판</td>
+            <td class="text-center"><span class="check-box" onclick="toggleCheck(this)"></span></td>
+          </tr>
+          <tr>
+            <td class="text-center font-bold"><span class="badge badge-blue">3순위</span><br>원형보전지·사도</td>
+            <td class="font-bold">고성 토성면 신평리 93-3,<br>93-4, 원암리 / 속초 장사동 11·24 도로·구거</td>
+            <td>• 원형보전지 임야의 자연림 원형 보존 상태 확인<br>• 골프장 코스·부대시설과 원형보전지 경계 구분<br>• 도로(14)·구거(12) 차단기 유무 및 일반 차량 통행</td>
+            <td>① 신평리 93-3·93-4 자연림 경계 전경(항공·지상)<br>② 사도 진입부(차단기 없음, 일반 차량·버스 통행)<br>③ 공공용 구거·하천 배수로 현황</td>
+            <td class="text-center"><span class="check-box" onclick="toggleCheck(this)"></span></td>
+          </tr>
+          <tr>
+            <td class="text-center font-bold"><span class="badge badge-blue">4순위</span><br>용도지수·잔존가치</td>
+            <td class="font-bold">속초시 장사동 24-1(82년),<br>24(89년) 및 노학동 숙소</td>
+            <td>• 2011년 등 리모델링 구간의 기존 골조(기둥·보) 존치<br>• 지하 기계실·보일러실·창고·주차장 실사용 면적<br>• 영업 중단·폐쇄된 노후 부대시설(유휴시설) 상태</td>
+            <td>① 기존 철근콘크리트 구조부(노후 설비·배관)<br>② 폐쇄·출입통제된 구관 유휴 공간 내부<br>③ 노학동 사원숙소 외관 및 기숙사 현판</td>
+            <td class="text-center"><span class="check-box" onclick="toggleCheck(this)"></span></td>
+          </tr>
+          <tr>
+            <td class="text-center font-bold"><span class="badge badge-amber">5순위</span><br>시설물 이중과세</td>
+            <td class="font-bold">설악 워터피아·골프장<br>및 장사동 24(3동)</td>
+            <td>• 워터피아 여과·배관설비의 건축물 일체 여부<br>• 테마 조경물·이동식 물놀이 기구 고정 구조 확인<br>• 철거·멸실되어 현장에 존재하지 않는 노후 시설물</td>
+            <td>① 워터피아 비열거 테마 조경물·이동식 놀이기구<br>② 건축물 일체 냉난방·배관 설비<br>③ 철거·멸실된 시설물 기존 부지 전경</td>
+            <td class="text-center"><span class="check-box" onclick="toggleCheck(this)"></span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout-box">
+        <span class="callout-title">▶ 현장 실사 사진 촬영 시 유의사항 (지자체·국세청 심사 대응 팁)</span>
+        1. 스마트폰 촬영 시 <strong>'카메라 설정 ➔ 위치 태그(GPS) 켜기'</strong> 또는 타임스탬프 앱을 활용하여 촬영 일자와 좌표가 기록되도록 촬영합니다.<br>
+        2. 사도(비과세) 사진은 <strong>외부 일반 차량이나 시내버스, 지역 주민이 제한 없이 통행하는 모습</strong>과 <strong>차단기·통행금지 표지판이 없는 진입부 전경</strong>이 함께 담겨야 설득력이 극대화됩니다.<br>
+        3. 원형보전지 임야는 골프장 잔디(페어웨이)와 구분되는 <strong>수목 밀집 자연림 경계선</strong>이 명확히 보이도록 촬영합니다.
+      </div>
+
+      <div class="page-footer">
+        <span>제이디비컨설팅(주) — 한화호텔앤드리조트(주) 설악사업본부 [체크리스트 B] 현장 실사 점검표</span>
+        <span>- 3 / 4 -</span>
+      </div>
+    </div>
+
+    <!-- ==================== 4페이지: [별지] 현장 사진대지 표준 서식 및 회신 서명란 ==================== -->
+    <div class="a4-page">
+      <div class="doc-top-bar">
+        <div class="org-name">제이디비컨설팅 주식회사 · [별지] 현장 실사 사진대지 표준 서식</div>
+        <div class="doc-class">문서번호: 제2026-JDB-설악-협조01호</div>
+      </div>
+
+      <div class="section-title">6. [별지] 과세관청 제출용 현장 실사 사진대지 표준 양식 (예시)</div>
+      <div class="photo-grid">
+        <div class="photo-card">
+          <div class="photo-slot">
+            <strong>[사진 1 부착란]</strong><br>고성군 토성면 신평리 93-3 · 93-4<br>골프장 원형보전지(자연림) 경계 전경
+          </div>
+          <div class="photo-meta">
+            <strong>• 관련 쟁점:</strong> 쟁점 ③ (원형보전지 분리과세 0.2%)<br>
+            <strong>• 소재지/촬영일:</strong> 고성군 토성면 신평리 / 2026. 12. __.<br>
+            <strong>• 현황 요약:</strong> 환경영향평가상 의무 보존 자연림 원형 유지
+          </div>
+        </div>
+        <div class="photo-card">
+          <div class="photo-slot">
+            <strong>[사진 2 부착란]</strong><br>속초시 노학동 1006-8 · 1011-8 · 장사동 24<br>리조트 본관 연계 부속토지(조경·주차·동선)
+          </div>
+          <div class="photo-meta">
+            <strong>• 관련 쟁점:</strong> 쟁점 ① (건축물 부속토지 별도합산)<br>
+            <strong>• 소재지/촬영일:</strong> 속초시 노학동·장사동 / 2026. 12. __.<br>
+            <strong>• 현황 요약:</strong> 투숙객 동선·조경·주차장 등 본관 효용 제공
+          </div>
+        </div>
+        <div class="photo-card">
+          <div class="photo-slot">
+            <strong>[사진 3 부착란]</strong><br>속초시 장사동 24 · 노학동 도로(14)·구거(12)<br>차단기 없는 일반 공중 자유 통행 현황
+          </div>
+          <div class="photo-meta">
+            <strong>• 관련 쟁점:</strong> 쟁점 ③ (공중 통행 사도·구거 비과세)<br>
+            <strong>• 소재지/촬영일:</strong> 속초시 장사동·노학동 / 2026. 12. __.<br>
+            <strong>• 현황 요약:</strong> 외부 차량·인근 주민 상시 자유 통행 제공
+          </div>
+        </div>
+        <div class="photo-card">
+          <div class="photo-slot">
+            <strong>[사진 4 부착란]</strong><br>속초시 장사동 24-1 · 24 건축물<br>저층동·워터피아·지하 기계실·폐쇄 유휴시설
+          </div>
+          <div class="photo-meta">
+            <strong>• 관련 쟁점:</strong> 쟁점 ②·④ (소방분 중과 배제·용도지수)<br>
+            <strong>• 소재지/촬영일:</strong> 속초시 장사동 24-1·24 / 2026. 12. __.<br>
+            <strong>• 현황 요약:</strong> 비숙박 수중시설·지하 기계실·유휴공간 확인
+          </div>
+        </div>
+      </div>
+
+      <div class="callout-box-green">
+        <span class="callout-title">✔ 자료 회신 및 현장 실사 일정 협의 연락처</span>
+        • <strong>자료 회신 방법:</strong> 스캔 PDF 및 엑셀 파일을 담당 컨설턴트 이메일로 일괄 송부 (대용량 도면은 현장 실사 시 USB 수령 또는 열람)<br>
+        • <strong>수행기관 담당자:</strong> 제이디비컨설팅 주식회사 조세환급컨설팅본부 (담당: 김성진 / 연락처·이메일 편집 모드에서 입력)
+      </div>
+
+      <div class="doc-footer-sign">
+        <div class="sign-date">2026년 12월 07일</div>
+        <div class="sign-grid">
+          <div class="sign-box">
+            <strong>[수신처 / 의뢰사]</strong><br>
+            법인명: <strong>한화호텔앤드리조트 주식회사</strong><br>
+            대표이사: <strong>김 형 조</strong> (101-81-30747)<br>
+            수신부서: 설악사업본부 지원·시설·총무·골프운영팀<br>
+            참조부서: 본사 재무·세무팀
+          </div>
+          <div class="sign-box">
+            <strong>[발신처 / 컨설팅 수행기관]</strong><br>
+            법인명: <strong>제이디비컨설팅 주식회사</strong><br>
+            대표이사: <strong>이 진 영</strong> <span class="seal-box">(인)</span><br>
+            사업자등록번호: <strong>383-86-02625</strong><br>
+            주소: 경기도 여주시 세종로 255, 102동 902호
+          </div>
+        </div>
+        <div class="recipient-line">한화호텔앤드리조트(주) 설악사업본부장 &nbsp;귀 하</div>
+      </div>
+
+      <div class="page-footer">
+        <span>제이디비컨설팅(주) — 한화호텔앤드리조트(주) 설악사업본부 현장 실사 및 증빙 수집 협조전</span>
+        <span>- 4 / 4 -</span>
+      </div>
+    </div>
+  </div>
+  
+<script>
+  let isEditable = false;
+  function toggleEdit() {
+    isEditable = !isEditable;
+    const root = document.getElementById('documentRoot');
+    const btn = document.getElementById('btnEdit');
+    const notice = document.getElementById('editNotice');
+    root.contentEditable = isEditable ? 'true' : 'false';
+    if (isEditable) {
+      root.classList.add('editable-active');
+      btn.classList.add('active');
+      btn.textContent = '✏️ 편집 모드: ON';
+      notice.classList.add('show');
+    } else {
+      root.classList.remove('editable-active');
+      btn.classList.remove('active');
+      btn.textContent = '✏️ 편집 모드: OFF';
+      notice.classList.remove('show');
+    }
+  }
+  function toggleCheck(el) {
+    el.textContent = el.textContent === '✓' ? '' : '✓';
+  }
+  function exportToWord(filename) {
+    const clone = document.getElementById('documentRoot').cloneNode(true);
+    clone.querySelectorAll('.no-print').forEach(el => el.remove());
+    const content = clone.innerHTML;
+    const styleTags = Array.from(document.querySelectorAll('style')).map(s => s.innerHTML).join('\n');
+    const wordHtml = `
+      <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+      <head><meta charset="utf-8"><title>${filename}</title>
+      <style>
+        @page Section1 { size: 210mm 297mm; margin: 15mm 15mm 15mm 15mm; }
+        div.Section1 { page: Section1; }
+        ${styleTags}
+        body { background: #FFFFFF !important; }
+        .a4-page { width: 100% !important; min-height: auto !important; padding: 0 !important; margin: 0 0 24px 0 !important; box-shadow: none !important; }
+        .page-footer { position: static !important; margin-top: 12px; }
+      </style></head>
+      <body><div class="Section1">${content}</div></body></html>
+    `;
+    const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename + '.doc';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+  function saveHtml(filename) {
+    const wasEditable = isEditable;
+    if (wasEditable) toggleEdit();
+    const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename + '_수정본.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    if (wasEditable) toggleEdit();
+  }
+</script>
+
+</body>
+</html>

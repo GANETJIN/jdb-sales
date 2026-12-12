@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>거제시청 제출용 지방세(재산세) 이의신청서·경정청구서 공식 패키지(10필지 전수 완결판) - 한화호텔앤드리조트(주)</title>
+<style>
+  :root {
+    --navy: #15284b;
+    --gold: #b89328;
+    --border-dark: #1e293b;
+    --border-mid: #64748b;
+    --bg-gray: #f1f5f9;
+    --bg-dark-cell: #cbd5e1;
+    --text: #0f172a;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #cbd5e1;
+    font-family: 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', sans-serif;
+    color: var(--text);
+    font-size: 8.8pt;
+    line-height: 1.48;
+  }
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--navy);
+    color: #ffffff;
+    padding: 10px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.28);
+  }
+  .toolbar-title { font-size: 13px; font-weight: 700; color: #facc15; }
+  .toolbar-btns { display: flex; gap: 7px; flex-wrap: wrap; }
+  .btn {
+    border: none; border-radius: 5px; padding: 6px 13px;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+    font-family: inherit; color: #fff;
+  }
+  .btn-edit { background: #d97706; }
+  .btn-edit.active { background: #dc2626; }
+  .btn-word { background: #059669; }
+  .btn-print { background: #0284c7; }
+  .btn-save { background: #475569; }
+
+  .edit-notice {
+    display: none; background: #fef3c7; color: #92400e;
+    text-align: center; padding: 7px; font-size: 12px; font-weight: 700;
+    border-bottom: 1px solid #f59e0b;
+  }
+
+  .doc-container { padding: 20px 0 40px; }
+  .a4-page {
+    width: 210mm; min-height: 297mm;
+    margin: 0 auto 20px auto;
+    background: #ffffff;
+    padding: 12.5mm 14mm 14mm 14mm;
+    box-shadow: 0 4px 20px rgba(15,23,42,0.18);
+    position: relative;
+  }
+  .editable-on [contenteditable="true"] {
+    outline: 1.5px dashed #f59e0b;
+    background-color: #fffbeb !important;
+  }
+
+  .form-law-header {
+    font-size: 8pt; color: #334155; margin-bottom: 4px;
+    display: flex; justify-content: space-between;
+  }
+  .form-title {
+    text-align: center; font-size: 15.5pt; font-weight: 900;
+    letter-spacing: 3px; margin: 2px 0 5px 0; color: #000;
+  }
+  .form-note { font-size: 7.5pt; color: #475569; margin-bottom: 6px; }
+
+  table.gov-table {
+    width: 100%; border-collapse: collapse; margin-bottom: 8px; font-size: 8.2pt;
+  }
+  table.gov-table th, table.gov-table td {
+    border: 1px solid #334155; padding: 4.5px 6px; vertical-align: middle;
+  }
+  table.gov-table th { background-color: #f1f5f9; font-weight: 700; text-align: center; color: #0f172a; }
+  table.gov-table .dark-cell { background-color: #cbd5e1; color: #334155; }
+  table.gov-table .sec-col {
+    background-color: #e2e8f0; font-weight: 800; text-align: center; width: 7%; line-height: 1.3;
+  }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .ctr { text-align: center; }
+
+  .gov-claim-box {
+    border: 1px solid #334155; border-top: none;
+    padding: 10px 14px; margin-top: -8px; margin-bottom: 8px; font-size: 8.6pt;
+  }
+  .gov-sign-right { text-align: right; margin-top: 8px; line-height: 1.75; }
+  .gov-recipient { font-size: 11.5pt; font-weight: 800; letter-spacing: 2px; margin-top: 6px; }
+  .cut-line {
+    border-top: 1.2px dashed #475569; margin: 10px 0 8px 0;
+    text-align: center; font-size: 7.2pt; color: #64748b;
+  }
+
+  .annex-top {
+    border-top: 3.5px solid var(--navy); border-bottom: 1.5px solid var(--navy);
+    padding: 5.5px 0; display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 10px;
+  }
+  .annex-top .left { font-weight: 800; color: var(--navy); font-size: 9.8pt; }
+  .annex-top .right { font-size: 7.8pt; color: #475569; font-weight: 600; }
+
+  .annex-title {
+    background: var(--navy); color: #fff; text-align: center;
+    padding: 8px 12px; border-left: 5px solid var(--gold); border-right: 5px solid var(--gold);
+    margin-bottom: 10px;
+  }
+  .annex-title h2 { margin: 0; font-size: 12.2pt; letter-spacing: 0.8px; }
+  .annex-title p { margin: 3px 0 0 0; font-size: 7.8pt; color: #e2e8f0; }
+
+  h3.sec-h {
+    font-size: 10pt; font-weight: 800; color: var(--navy);
+    border-left: 4px solid var(--navy); padding: 2.5px 0 2.5px 8px;
+    background: linear-gradient(90deg, #f1f5f9 0%, rgba(241,245,249,0) 100%);
+    margin: 10px 0 5.5px 0; page-break-after: avoid;
+  }
+  h4.sub-h { font-size: 8.8pt; font-weight: 700; color: #1e293b; margin: 7px 0 3.5px 0; page-break-after: avoid; }
+
+  p { margin: 0 0 5.5px 0; text-align: justify; }
+  ul.blist { margin: 3px 0 7px 0; padding-left: 16px; }
+  ul.blist li { margin-bottom: 3px; text-align: justify; }
+
+  .callout {
+    background: #f8fafc; border: 1px solid #94a3b8; border-left: 4px solid #0284c7;
+    padding: 6.5px 10px; margin: 5px 0 9px 0; font-size: 8.2pt; page-break-inside: avoid;
+  }
+  .callout-gold {
+    background: #fdfaf0; border: 1px solid #d97706; border-left: 4px solid var(--gold);
+    padding: 6.5px 10px; margin: 5px 0 9px 0; font-size: 8.2pt; page-break-inside: avoid;
+  }
+
+  table.data-tbl {
+    width: 100%; border-collapse: collapse; margin: 5px 0 9px 0; font-size: 7.45pt; page-break-inside: avoid;
+  }
+  table.data-tbl th, table.data-tbl td { border: 1px solid #64748b; padding: 3.8px 4.5px; vertical-align: middle; }
+  table.data-tbl th { background: var(--navy); color: #fff; text-align: center; font-weight: 700; }
+  table.data-tbl tbody tr:nth-child(even) { background: #f8fafc; }
+  table.data-tbl tr.sum-row td { background: #e2e8f0; font-weight: 800; color: var(--navy); }
+  .emph { color: #b91c1c; font-weight: 700; }
+  .blue-emph { color: #0369a1; font-weight: 700; }
+
+  .case-box { border: 1px solid #64748b; border-radius: 3px; margin-bottom: 8.5px; page-break-inside: avoid; }
+  .case-head { background: #f1f5f9; border-bottom: 1.5px solid var(--navy); padding: 4.5px 9px; font-weight: 800; color: var(--navy); font-size: 8.6pt; }
+  .case-body { padding: 6.5px 9px; font-size: 7.9pt; line-height: 1.46; }
+
+  .photo-card {
+    border: 1.5px solid #334155;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    page-break-inside: avoid;
+  }
+  .photo-head {
+    background: #f1f5f9;
+    border-bottom: 1px solid #334155;
+    padding: 4.5px 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+    color: var(--navy);
+    font-size: 8.3pt;
+  }
+  .photo-slot {
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .photo-slot img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: none;
+  }
+  .photo-placeholder {
+    text-align: center;
+    color: #64748b;
+    font-size: 8.2pt;
+    padding: 10px;
+  }
+  .photo-caption {
+    background: #ffffff;
+    border-top: 1px solid #cbd5e1;
+    padding: 5px 9px;
+    font-size: 7.7pt;
+    line-height: 1.42;
+  }
+
+  .page-num {
+    position: absolute; bottom: 7mm; left: 14mm; right: 14mm;
+    display: flex; justify-content: space-between;
+    font-size: 7.4pt; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 3px;
+  }
+
+  @page { size: A4 portrait; margin: 0; }
+  @media print {
+    body { background: #fff !important; }
+    .no-print { display: none !important; }
+    .doc-container { padding: 0; }
+    .a4-page { width: 210mm; min-height: 297mm; margin: 0; box-shadow: none; page-break-after: always; }
+    .a4-page:last-child { page-break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar no-print">
+  <div class="toolbar-title">🏛️ 거제시청 제출용 공식 패키지 (v3 완결판) — 핵심 10필지(과표 97.4%) 전수 현황 입증 &amp; 증빙사진 11장 완비</div>
+  <div class="toolbar-btns">
+    <button type="button" id="editBtn" class="btn btn-edit" onclick="toggleEdit()">✏️ 내용 직접 수정</button>
+    <button type="button" class="btn btn-word" onclick="exportToWord()">📝 워드(.doc) 저장</button>
+    <button type="button" class="btn btn-print" onclick="window.print()">🖨️ A4 정식 인쇄 / PDF 저장</button>
+    <button type="button" class="btn btn-save" onclick="saveHtml()">💾 수정본 HTML 저장</button>
+  </div>
+</div>
+<div id="editNotice" class="edit-notice no-print">
+  편집 모드가 활성화되었습니다. 처분통지일, 계좌번호, 청구일자 등을 클릭해 수정하고, 5~9페이지 사진 영역을 클릭해 이미지를 교체·삽입할 수 있습니다.
+</div>
+
+<div class="doc-container" id="documentRoot">
+
+  <!-- ==================== 1페이지: [별지 제56호서식] 이의신청서 ==================== -->
+  <div class="a4-page">
+    <div class="form-law-header">
+      <span>■ 지방세기본법 시행규칙 [별지 제56호서식]</span>
+      <span>(2026년 9월 정기분 재산세 90일 이내 불복 제기용)</span>
+    </div>
+    <div class="form-title">이 의 신 청 서</div>
+    <div class="form-note">※ 색상이 어두운 난은 신청인이 작성하지 아니합니다. (처분통지일로부터 90일 이내 거제시장에게 제출)</div>
+
+    <table class="gov-table">
+      <tr>
+        <th class="dark-cell" style="width:14%;">접수번호</th>
+        <td class="dark-cell" style="width:22%;"></td>
+        <th class="dark-cell" style="width:14%;">접수일</th>
+        <td class="dark-cell" style="width:22%;"></td>
+        <th style="width:14%;">처리기간</th>
+        <td class="ctr" style="width:14%;"><b>90일</b></td>
+      </tr>
+    </table>
+
+    <table class="gov-table">
+      <tr>
+        <td rowspan="4" class="sec-col">납<br>세<br>자<br>등</td>
+        <th style="width:18%;">성명(법인명)</th>
+        <td style="width:30%;" contenteditable="false"><b>한화호텔앤드리조트(주)</b></td>
+        <th style="width:20%;">주민(법인)등록번호</th>
+        <td style="width:25%;" contenteditable="false">110111-0249709</td>
+      </tr>
+      <tr>
+        <th>상호(대표자)</th>
+        <td contenteditable="false">김형조</td>
+        <th>사업자등록번호</th>
+        <td contenteditable="false">101-81-30747</td>
+      </tr>
+      <tr>
+        <th>주소(영업소)</th>
+        <td colspan="3" contenteditable="false">경상남도 거제시 장목면 거제북로 2501-40 (한화리조트 거제벨버디어)</td>
+      </tr>
+      <tr>
+        <th>전화번호</th>
+        <td contenteditable="false">1670-9977</td>
+        <th>전자우편주소</th>
+        <td contenteditable="false"></td>
+      </tr>
+      <tr>
+        <td rowspan="4" class="sec-col">대<br>리<br>인</td>
+        <th>성명(법인명)</th>
+        <td contenteditable="false"><b>제이디비컨설팅주식회사</b></td>
+        <th>주민(법인)등록번호</th>
+        <td contenteditable="false">131211-0067279</td>
+      </tr>
+      <tr>
+        <th>상호(대표자)</th>
+        <td contenteditable="false">이진영</td>
+        <th>사업자등록번호</th>
+        <td contenteditable="false">383-86-02625</td>
+      </tr>
+      <tr>
+        <th>주소(영업소)</th>
+        <td colspan="3" contenteditable="false">경기도 여주시 세종로 255, 102동 902호</td>
+      </tr>
+      <tr>
+        <th>전화번호</th>
+        <td contenteditable="false">010-7765-7790</td>
+        <th>전자우편주소</th>
+        <td contenteditable="false">jw3709@naver.com</td>
+      </tr>
+      <tr>
+        <td rowspan="5" class="sec-col">신<br>청<br>내<br>용</td>
+        <th>① 처분청</th>
+        <td colspan="3" contenteditable="false"><b>거제시장 (거제시청 세무과)</b></td>
+      </tr>
+      <tr>
+        <th>② 처분통지를 받은<br>연월일</th>
+        <td colspan="3" contenteditable="false">2026년 9월 11일 <i>(※ 실제 고지서 수령일로 수정)</i></td>
+      </tr>
+      <tr>
+        <th>③ 통지된 사항 또는<br>처분의 내용</th>
+        <td colspan="3" contenteditable="false">2026년 9월 정기분 재산세(토지, 과세번호 047405) 총 <b>96,959,550원</b> (본세 80,799,630원, 지방교육세 16,159,920원) 중 종합합산 12필지(10,087.00㎡, 과표 2,924,553,730원) 부과(고지) 처분</td>
+      </tr>
+      <tr>
+        <th>④ 불복의 사유<br><i>(상세: 별지 기재)</i></th>
+        <td colspan="3" contenteditable="false">
+          거가대교관광지(한화리조트 거제벨버디어) 지구단위계획구역 내 계획관리지역(적용배율 7배) 편입 12필지(핵심 10필지 전수 현장 사진 입증 완료: 주차장·설비동 배후 석축 옹벽·완충녹지, 주 진입도로·내부도로, 진입로변 조경·안전시설, 해안 경관녹지)에 대한 종합합산(0107·0108) 처분을 취소하고 <b>별도합산(0201)</b>으로 경정 요청 (별지 1~4 및 증빙 1-1~1-5 참조)
+        </td>
+      </tr>
+      <tr>
+        <th>⑤ 결정서 전자송달</th>
+        <td colspan="3" contenteditable="false">신청 <b>[ V ]</b> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 신청하지 않음 [ &nbsp; ]</td>
+      </tr>
+    </table>
+
+    <div class="gov-claim-box" contenteditable="false">
+      「지방세기본법」 제90조 및 같은 법 시행령 제59조제1항에 따라 위와 같이 이의신청합니다.
+      <div class="gov-sign-right">
+        2026년 12월 &nbsp;&nbsp;일<br>
+        신청인 : <b>한화호텔앤드리조트(주) 대표이사 김형조</b> &nbsp;&nbsp;(서명 또는 인)
+      </div>
+      <div class="gov-recipient">거 제 시 장 &nbsp;귀 하</div>
+    </div>
+
+    <table class="gov-table">
+      <tr>
+        <th style="width:16%;">첨부서류</th>
+        <td style="width:68%;" contenteditable="false">
+          1. 불복사유서(별지 1), 쟁점 12필지 전수 명세·세액산출표(별지 2) 각 1부<br>
+          2. 핵심 10필지 전수 현장 위성·로드뷰·항공뷰 현황사진(증빙 1-1 ~ 1-5, 총 11컷) 1식<br>
+          3. 거제시 고시 제2021-407호, 토지이용계획확인원 10필지, 관련 판례·법령(별지 3~4) 각 1부
+        </td>
+        <th style="width:16%;">수수료<br>없 음</th>
+      </tr>
+      <tr>
+        <th>위 임 장</th>
+        <td colspan="2" contenteditable="false">
+          위 이의신청에 관한 모든 권한을 위의 대리인(<b>제이디비컨설팅주식회사 대표이사 이진영</b>)에게 위임합니다.<br>
+          <div style="text-align:right; margin-top:4px;">위임자 : <b>한화호텔앤드리조트(주) 대표이사 김형조</b> &nbsp;(인)</div>
+        </td>
+      </tr>
+    </table>
+
+    <div class="cut-line">--------------------------------------- 자 르 는 선 ---------------------------------------</div>
+
+    <table class="gov-table" style="margin-bottom:0;">
+      <tr>
+        <th colspan="4" style="font-size:9pt;">이 의 신 청 서 &nbsp;접 수 증 &nbsp;&nbsp;(접수번호 : 제 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;호)</th>
+      </tr>
+      <tr>
+        <th style="width:18%;">성명(법인명)</th>
+        <td style="width:32%;" contenteditable="false">한화호텔앤드리조트(주) 대표자 김형조</td>
+        <th style="width:16%;">주소(영업소)</th>
+        <td style="width:34%;" contenteditable="false">경남 거제시 장목면 거제북로 2501-40</td>
+      </tr>
+      <tr>
+        <th>접수자</th>
+        <td></td>
+        <th>접수일자</th>
+        <td>2026년 12월 &nbsp;&nbsp;일</td>
+      </tr>
+    </table>
+
+    <div class="page-num">
+      <span>거제시청 제출용 공식 패키지 (v3 완결판) — [별지 제56호서식] 이의신청서</span>
+      <span>- 1 / 11 -</span>
+    </div>
+  </div>
+
+  <!-- ==================== 2페이지: [별지 제14호서식] 경정청구서 ==================== -->
+  <div class="a4-page">
+    <div class="form-law-header">
+      <span>■ 지방세기본법 시행규칙 [별지 제14호서식] &lt;개정 2019. 12. 31.&gt;</span>
+      <span>(직권경정 요청 / 5개년 소급 병행용)</span>
+    </div>
+    <div class="form-title">지방세 과세표준 및 세액 등의 결정 또는 경정 청구서</div>
+    <div class="form-note">※ 색상이 어두운 난은 신청인이 작성하지 아니하며, 지급계좌의 예금주와 납세자는 동일해야 합니다.</div>
+
+    <table class="gov-table">
+      <tr>
+        <th class="dark-cell" style="width:14%;">접수번호</th>
+        <td class="dark-cell" style="width:22%;"></td>
+        <th class="dark-cell" style="width:14%;">접수일</th>
+        <td class="dark-cell" style="width:22%;"></td>
+        <th style="width:14%;">처리기간</th>
+        <td class="ctr" style="width:14%;"><b>2개월</b></td>
+      </tr>
+    </table>
+
+    <table class="gov-table">
+      <tr>
+        <td rowspan="5" class="sec-col">납<br>세<br>자</td>
+        <th style="width:18%;">성명(법인명)</th>
+        <td style="width:30%;" contenteditable="false"><b>한화호텔앤드리조트(주)</b></td>
+        <th style="width:20%;">주민(법인)등록번호</th>
+        <td style="width:25%;" contenteditable="false">110111-0249709</td>
+      </tr>
+      <tr>
+        <th>상호(대표자)</th>
+        <td contenteditable="false">김형조</td>
+        <th>사업자등록번호</th>
+        <td contenteditable="false">101-81-30747</td>
+      </tr>
+      <tr>
+        <th>주소(영업소)</th>
+        <td colspan="3" contenteditable="false">경상남도 거제시 장목면 거제북로 2501-40 (한화리조트 거제벨버디어)</td>
+      </tr>
+      <tr>
+        <th>전화번호</th>
+        <td contenteditable="false">1670-9977 (대리인: 010-7765-7790)</td>
+        <th>전자우편주소</th>
+        <td contenteditable="false">jw3709@naver.com</td>
+      </tr>
+      <tr>
+        <th>지급계좌 (은행명)</th>
+        <td contenteditable="false">OOO은행 <i>(법인 명의 계좌 기재)</i></td>
+        <th>계좌번호</th>
+        <td contenteditable="false">OOO-OOOO-OOOO-OO</td>
+      </tr>
+      <tr>
+        <td rowspan="8" class="sec-col">결<br>정<br>또<br>는<br>경<br>정<br>청<br>구<br>내<br>용</td>
+        <th>법정신고일(납기)</th>
+        <td contenteditable="false">2026년 9월 30일</td>
+        <th>최초고지(신고)일</th>
+        <td contenteditable="false">2026년 9월 11일</td>
+      </tr>
+      <tr>
+        <th>경정청구 대상<br>(과세물건)</th>
+        <td colspan="3" contenteditable="false">경남 거제시 장목면 농소리 산16, 22, 22-2, 22-5, 34-10, 36-1, 21, 22-7, 22-14, 34-9, 산6-4, 22-9 (종합합산 12필지, 10,087.00㎡)</td>
+      </tr>
+      <tr>
+        <th>구 분</th>
+        <th style="width:20%;">과세표준 (원)</th>
+        <th style="width:18%;">산출세액 (원)</th>
+        <th style="width:20%;">납부(환급)세액 (원)</th>
+      </tr>
+      <tr>
+        <th rowspan="3">( 재산 ) 세<br><i>(토지분 본세)</i></th>
+        <td class="num" contenteditable="false">당초: 27,377,102,429</td>
+        <td class="num" contenteditable="false">80,799,630</td>
+        <td class="num" contenteditable="false">80,799,630</td>
+      </tr>
+      <tr>
+        <td class="num" contenteditable="false">경정: 27,377,102,429</td>
+        <td class="num blue-emph" contenteditable="false">78,125,070</td>
+        <td class="num blue-emph" contenteditable="false">78,125,070</td>
+      </tr>
+      <tr>
+        <td class="num" contenteditable="false">증감: 0 <i>(유형 전환)</i></td>
+        <td class="num emph" contenteditable="false">△ 2,674,560</td>
+        <td class="num emph" contenteditable="false">△ 2,674,560</td>
+      </tr>
+      <tr>
+        <th rowspan="2">( 지방교육 ) 세<br><i>(부가세목 20%)</i></th>
+        <td class="num" contenteditable="false">당초: 80,799,630</td>
+        <td class="num" contenteditable="false">16,159,920</td>
+        <td class="num" contenteditable="false">16,159,920</td>
+      </tr>
+      <tr>
+        <td class="num" contenteditable="false">경정: 78,125,070</td>
+        <td class="num blue-emph" contenteditable="false">15,625,010</td>
+        <td class="num emph" contenteditable="false">증감: △ 534,910</td>
+      </tr>
+      <tr>
+        <th colspan="2">결정 또는 경정청구 이유<br><i>(내용이 많은 경우 별지 기재)</i></th>
+        <td colspan="2" contenteditable="false">거가대교관광지 지구단위계획구역 내 계획관리지역(7배 배율) 12필지(핵심 10필지 전수 현황 사진 입증 완료) 종합합산(0107·0108) ➔ 별도합산(0201) 경정 (지방세 환급액 <b>3,209,470원</b>)</td>
+        <td contenteditable="false"><b>사유발생일</b><br>2026. 09. 11.</td>
+      </tr>
+    </table>
+
+    <div class="gov-claim-box" contenteditable="false">
+      「지방세기본법」 제50조 및 같은 법 시행령 제31조에 따라 위와 같이 결정 또는 경정을 청구합니다.
+      <div class="gov-sign-right">
+        2026년 12월 &nbsp;&nbsp;일<br>
+        청구인 : <b>한화호텔앤드리조트(주) 대표이사 김형조</b> &nbsp;&nbsp;(서명 또는 인)
+      </div>
+      <div class="gov-recipient">거 제 시 장 &nbsp;귀 하</div>
+    </div>
+
+    <table class="gov-table">
+      <tr><th colspan="4">위 임 장</th></tr>
+      <tr>
+        <td colspan="4" contenteditable="false">
+          위 납세자는 아래 "위임받은 자"에게 과세표준 및 세액 등의 결정 또는 경정의 청구를 위임합니다.<br>
+          <div style="display:flex; justify-content:space-between; margin-top:4px;">
+            <span>위임자(납세자): 한화호텔앤드리조트(주) 김형조 (인)</span>
+            <span>위임받은 자(청구인): 제이디비컨설팅(주) 이진영 (인)</span>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <th style="width:16%;">성명(법인명)</th>
+        <td style="width:34%;" contenteditable="false">제이디비컨설팅주식회사 (대표 이진영)</td>
+        <th style="width:20%;">법인(사업자)등록번호</th>
+        <td style="width:30%;" contenteditable="false">131211-0067279 (383-86-02625)</td>
+      </tr>
+      <tr>
+        <th>주소(영업소)</th>
+        <td contenteditable="false">경기도 여주시 세종로 255, 102동 902호</td>
+        <th>전화번호 / 관계</th>
+        <td contenteditable="false">010-7765-7790 / 세무컨설팅 대리인</td>
+      </tr>
+    </table>
+
+    <div class="page-num">
+      <span>거제시청 제출용 공식 패키지 (v3 완결판) — [별지 제14호서식] 지방세 경정청구서</span>
+      <span>- 2 / 11 -</span>
+    </div>
+  </div>
+
+  <!-- ==================== 3페이지: [별지 1] 불복(경정청구) 사유서 ==================== -->
+  <div class="a4-page">
+    <div class="annex-top">
+      <span class="left">[별지 1] 불복 및 경정청구 사유서</span>
+      <span class="right">청구인: 한화호텔앤드리조트(주) | 대리인: 제이디비컨설팅(주)</span>
+    </div>
+
+    <div class="annex-title">
+      <h2>2026년 재산세(토지분) 종합합산 과세 처분 취소 및 별도합산 경정 사유서</h2>
+      <p>핵심 10필지 전수(과세표준 97.4%) 현장 현황 입증 완료 — 경남 거제시 장목면 농소리 12필지 (10,087.00㎡)</p>
+    </div>
+
+    <h3 class="sec-h">1. 처분(과세) 개요 및 청구 취지</h3>
+    <p contenteditable="false">
+      처분청(거제시장)은 2026년 9월 정기분 토지 재산세(과세번호 <code>047405</code>)를 부과함에 있어, 청구법인 소유 <b>한화리조트 거제 벨버디어(거가대교관광지)</b> 단지 내부 및 연접 12필지(총 면적 10,087.00㎡, 과세표준 2,924,553,730원, 추정 개별공시지가 41억 7,793만 원)에 대하여 건축물 부속토지 바닥면적 배율 초과(<code>0107</code>) 또는 현황 '잡종지(<code>28</code>)' 분류(<code>0108</code>)를 이유로 <b>종합합산과세</b>(본세 14,372,768원)를 적용하였습니다.
+    </p>
+    <p contenteditable="false">
+      그러나 쟁점 토지는 처분청이 직접 고시한 <b>거가대교관광지 지구단위계획구역 내 계획관리지역(적용배율 7배)</b> 편입 부지이며, 핵심 10필지 전수(과표 97.4%)에 대한 최신 위성·로드뷰·항공뷰 현황 검증 결과 리조트 본관·주차장·진입도로와 공간적·구조적·경제적 일체를 이루는 건축물 부속토지임이 명백하므로, <b>별도합산(0201) 경정 및 국세청(종합부동산세 과세자료) 즉시 연계 통보</b>를 청구합니다.
+    </p>
+
+    <h3 class="sec-h">2. 처분의 위법·부당성 (4대 핵심 법리 및 10필지 전수 현황 입증)</h3>
+
+    <h4 class="sub-h">가. [배율 초과 0107의 명백한 계산 오류] 계획관리지역 적용배율 '7배' 및 거제시 고시 제2021-407호 기준</h4>
+    <ul class="blist" contenteditable="false">
+      <li>처분청은 <code>장목면 농소리 22번지</code>(전체 6,341.00㎡) 중 3,500.00㎡만 별도합산(<code>0201</code>)으로 인정하고 나머지 <b>2,841.00㎡</b>를 배율 초과(<code>0107</code>)로 종합합산 과세하였습니다.</li>
+      <li>그러나 첨부된 <b>토지이용계획확인원</b>상 핵심 10필지 전부는 <b>도시지역 외 '계획관리지역'</b>이므로 「지방세법 시행령」 제101조 제2항상 <b>적용배율 7배</b>가 적용됩니다. <b>거제시 고시 제2021-407호</b>상 총 건축면적(<b>16,957.95㎡</b>) × 7배 = <b>118,705.65㎡</b>로 전체 관광지 면적(<b>108,166㎡</b>)을 상회하므로 배율 초과(<code>0107</code>) 사유 자체가 성립할 수 없습니다.</li>
+    </ul>
+
+    <h4 class="sub-h">나. [과세 모순] 리조트 본관과 동일한 공시지가 단가(446,500원/㎡) 적용과 '잡종지' 분류의 자기모순</h4>
+    <ul class="blist" contenteditable="false">
+      <li>처분청은 핵심 10필지 전부에 대해 리조트 본관 대지(<code>0025-0000</code>)와 완전히 동일한 <b>446,500원/㎡</b>의 리조트 사업용 단가를 적용하면서도, 과세유형 단계에서는 비사업용 '잡종지(<code>28</code>)' 종합합산(지방세 0.5% + 종부세 3.0% 한계)을 부과하는 명백한 이중 잣대를 적용하고 있습니다.</li>
+    </ul>
+
+    <h4 class="sub-h">다. [핵심 10필지 전수 현황 입증 — 증빙 1-1 ~ 1-5] 방치된 잡종지가 아닌 4대 필수 부속토지 유형</h4>
+    <ul class="blist" contenteditable="false">
+      <li><b>① 주차장·설비동 배후 석축 옹벽 및 법면(완충녹지) — <code>산16</code>(3,896㎡), <code>34-10</code>(373㎡):</b> 분묘 이장 완료 후 리조트 야외 주차장 및 기계·설비동 뒤편을 지지하는 <b>2단 석축 옹벽, 관목 조경수 및 배수 법면</b>으로 조성되어 시설 안전 유지에 구조적으로 필수 불가결한 부속토지임.</li>
+      <li><b>② 리조트 주 진입도로·내부도로 및 주차장 진입 동선 — <code>22</code>(2,841㎡), <code>34-9</code>(6㎡):</b> 아스팔트 포장된 <b>주 진입도로·내부도로, 보행로, '지하주차장' 진입 안내표지판 및 단지 안내 토템</b>이 설치되어 본관 및 주차장으로 직결되는 핵심 영업 부속토지임.</li>
+      <li><b>③ 진입도로변 적극적 조경·안전·기반시설 완충녹지 — <code>22-2</code>(1,007㎡), <code>22-5</code>(393㎡), <code>21</code>(155㎡), <code>22-7</code>(94㎡), <code>22-14</code>(82㎡):</b> 주 진입도로 양측 경계석 안쪽으로 <b>월동 보온 관리 야자수(<code>22-5</code>), 지주목 조경 소나무·옥외 소화전(<code>22-2</code>), 가로등·안전 펜스(<code>21</code>·<code>22-7</code>), 팜파스그라스 조경·기반시설 맨홀·경계 펜스(<code>22-14</code>)</b>가 설치·관리 중임.</li>
+      <li><b>④ 본관·해변 연접 해안 경관녹지 — <code>36-1</code>(268㎡):</b> 본관·야외수영장·해변 동남측에 밀착된 해안 반도형 수림·경관녹지(산책 구역)로 지구단위계획상 녹지용지에 해당함.</li>
+    </ul>
+
+    <h4 class="sub-h">라. [최신 대법원 판례 및 심판례] 실질적 이용현황 및 공간적·경제적 일체성 기준</h4>
+    <div class="callout" contenteditable="false">
+      <b>▶ 대법원 2026. 6. 25. 선고 2026두30351(병합) 판결:</b> 건축물과 별개 필지이거나 물리적으로 떨어져 있더라도 <b>실질적 이용현황</b>상 건축물의 효용과 편익에 제공되면 <b>별도합산(건축물 부속토지)</b>으로 인정.<br>
+      <b>▶ 조심2021지2309(2022.09.07. 취소) · 조심2021지5827(2022.09.29.):</b> 공부상 농지·임야라도 동일 구내에 연접해 공간적·경제적 일체를 이루고 적용배율(7배) 이내라면 별도합산과세대상에 해당.
+    </div>
+
+    <div class="page-num">
+      <span>거제시청 제출용 공식 패키지 (v3 완결판) — [별지 1] 불복 및 경정청구 사유서</span>
+      <span>- 3 / 11 -</span>
+    </div>
+  </div>
+
+  <!-- ==================== 4페이지: [별지 2] 쟁점 12필지 명세표 및 세액 산출 ==================== -->
+  <div class="a4-page">
+    <div class="annex-top">
+      <span class="left">[별지 2] 쟁점 12필지 전수 명세표(10필지 현황 입증 완료) 및 경정세액 산출표</span>
+      <span class="right">과세번호: 047405 (2026년 9월 정기분)</span>
+    </div>
+
+    <h3 class="sec-h">1. 쟁점 종합합산 12필지 전수 명세 및 현장 현황·지구단위계획 대조표</h3>
+    <table class="data-tbl">
+      <thead>
+        <tr>
+          <th style="width:4%;">No</th>
+          <th style="width:12%;">지번<br>(장목면 농소리)</th>
+          <th style="width:11%;">공부➔현황<br>지목</th>
+          <th style="width:7.5%;">면적<br>(㎡)</th>
+          <th style="width:8.5%;">공시지가<br>(원/㎡)</th>
+          <th style="width:11.5%;">과세표준<br>(원)</th>
+          <th style="width:8.5%;">당초세액<br>(원)</th>
+          <th style="width:5.5%;">코드</th>
+          <th style="width:31.5%;">현장 현황 입증 완료 내역 및 증빙 번호<br>(전 필지 계획관리지역 7배 · 지구단위계획 편입)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="ctr">1</td>
+          <td><code>산 0016-0000</code></td>
+          <td class="ctr">27묘➔28잡</td>
+          <td class="num">3,896.00</td>
+          <td class="num">446,500</td>
+          <td class="num">1,217,694,800</td>
+          <td class="num">5,984,381</td>
+          <td class="ctr">0108</td>
+          <td>주차장 배후 2단 석축 옹벽·관목 완충녹지 [증빙 1-1]</td>
+        </tr>
+        <tr>
+          <td class="ctr">2</td>
+          <td><code>0022-0000</code> <i>(초과)</i></td>
+          <td class="ctr">08대➔08대</td>
+          <td class="num">2,841.00</td>
+          <td class="num">446,500</td>
+          <td class="num">887,954,550</td>
+          <td class="num">4,363,867</td>
+          <td class="ctr">0107</td>
+          <td>리조트 주 진입도로·내부도로·안내표지판 [증빙 1-2]</td>
+        </tr>
+        <tr>
+          <td class="ctr">3</td>
+          <td><code>0022-0002</code></td>
+          <td class="ctr">01전➔28잡</td>
+          <td class="num">1,007.00</td>
+          <td class="num">446,500</td>
+          <td class="num">314,737,850</td>
+          <td class="num">1,546,784</td>
+          <td class="ctr">0108</td>
+          <td>지주목 조경 소나무·안전 펜스·옥외 소화전 [증빙 1-2]</td>
+        </tr>
+        <tr>
+          <td class="ctr">4</td>
+          <td><code>0022-0005</code></td>
+          <td class="ctr">01전➔28잡</td>
+          <td class="num">393.00</td>
+          <td class="num">446,500</td>
+          <td class="num">122,832,150</td>
+          <td class="num">603,660</td>
+          <td class="ctr">0108</td>
+          <td>월동 보온 관리 야자수 식재 진입 경관조경 [증빙 1-3]</td>
+        </tr>
+        <tr>
+          <td class="ctr">5</td>
+          <td><code>0034-0010</code></td>
+          <td class="ctr">01전➔28잡</td>
+          <td class="num">373.00</td>
+          <td class="num">446,500</td>
+          <td class="num">116,581,150</td>
+          <td class="num">572,940</td>
+          <td class="ctr">0108</td>
+          <td>주차장·설비동 배후 석축 옹벽·법면·조경 [증빙 1-3]</td>
+        </tr>
+        <tr>
+          <td class="ctr">6</td>
+          <td><code>0036-0001</code></td>
+          <td class="ctr">02답➔28잡</td>
+          <td class="num">268.00</td>
+          <td class="num">446,500</td>
+          <td class="num">83,763,400</td>
+          <td class="num">411,656</td>
+          <td class="ctr">0108</td>
+          <td>본관·해변 연접 해안 반도형 경관·산책녹지 [증빙 1-4]</td>
+        </tr>
+        <tr>
+          <td class="ctr">7</td>
+          <td><code>0021-0000</code></td>
+          <td class="ctr">27묘➔28잡</td>
+          <td class="num">155.00</td>
+          <td class="num">446,500</td>
+          <td class="num">48,445,250</td>
+          <td class="num">238,084</td>
+          <td class="ctr">0108</td>
+          <td>진입로변 안전 펜스·소나무 경관 완충녹지 [증빙 1-4]</td>
+        </tr>
+        <tr>
+          <td class="ctr">8</td>
+          <td><code>0022-0007</code></td>
+          <td class="ctr">01전➔28잡</td>
+          <td class="num">94.00</td>
+          <td class="num">446,500</td>
+          <td class="num">29,379,700</td>
+          <td class="num">144,387</td>
+          <td class="ctr">0108</td>
+          <td>진입로변 가로등·안전 펜스·조경수목 녹지 [증빙 1-5]</td>
+        </tr>
+        <tr>
+          <td class="ctr">9</td>
+          <td><code>0022-0014</code></td>
+          <td class="ctr">01전➔28잡</td>
+          <td class="num">82.00</td>
+          <td class="num">446,500</td>
+          <td class="num">25,629,100</td>
+          <td class="num">125,954</td>
+          <td class="ctr">0108</td>
+          <td>팜파스그라스 조경·기반시설 맨홀·펜스 [증빙 1-5]</td>
+        </tr>
+        <tr>
+          <td class="ctr">10</td>
+          <td><code>0034-0009</code></td>
+          <td class="ctr">02답➔28잡</td>
+          <td class="num">6.00</td>
+          <td class="num">446,500</td>
+          <td class="num">1,875,300</td>
+          <td class="num">9,216</td>
+          <td class="ctr">0108</td>
+          <td>지하주차장 안내표지판·조경 자투리 녹지 [증빙 1-5]</td>
+        </tr>
+        <tr class="sum-row">
+          <td colspan="3" class="ctr">핵심 10필지 소계 (과표 97.4% 입증)</td>
+          <td class="num">9,115.00</td>
+          <td class="ctr">446,500 동일</td>
+          <td class="num">2,848,893,250</td>
+          <td class="num">14,000,929</td>
+          <td class="ctr">10필지</td>
+          <td>10필지 전수 토지이용계획원·현장사진 입증 완료</td>
+        </tr>
+        <tr>
+          <td class="ctr">11</td>
+          <td><code>산 0006-0004</code></td>
+          <td class="ctr">05임➔28잡</td>
+          <td class="num">906.00</td>
+          <td class="num">111,200</td>
+          <td class="num">70,523,040</td>
+          <td class="num">346,586</td>
+          <td class="ctr">0108</td>
+          <td>단지 경계 연접 부지 (현장 실사 병행 확인)</td>
+        </tr>
+        <tr>
+          <td class="ctr">12</td>
+          <td><code>0022-0009</code></td>
+          <td class="ctr">05임➔28잡</td>
+          <td class="num">66.00</td>
+          <td class="num">111,200</td>
+          <td class="num">5,137,440</td>
+          <td class="num">25,248</td>
+          <td class="ctr">0108</td>
+          <td>단지 경계 연접 부지 (현장 실사 병행 확인)</td>
+        </tr>
+        <tr class="sum-row">
+          <td colspan="3" class="ctr">종합합산 12필지 총계</td>
+          <td class="num">10,087.00</td>
+          <td class="ctr">-</td>
+          <td class="num">2,924,553,730</td>
+          <td class="num">14,372,768*</td>
+          <td class="ctr">12필지</td>
+          <td>*시군계 반올림·절사 합계 일치</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="sec-h">2. 별도합산 전환 시 2026년 재산세(토지분) 및 국세(종부세) 경정 세액 산출표</h3>
+    <table class="data-tbl">
+      <thead>
+        <tr>
+          <th style="width:22%;">구 분</th>
+          <th style="width:19%;">당초 고지액 (원)</th>
+          <th style="width:19%;">12필지 전량 전환 시</th>
+          <th style="width:20%;">증감(환급)액 (원)</th>
+          <th style="width:20%;">비 고 (산출 근거)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="ctr"><b>종합합산 과세표준</b></td>
+          <td class="num">2,924,553,730</td>
+          <td class="num">0</td>
+          <td class="num emph">△ 2,924,553,730</td>
+          <td>별도합산(0201)으로 이관</td>
+        </tr>
+        <tr>
+          <td class="ctr"><b>별도합산 과세표준</b></td>
+          <td class="num">15,306,085,499</td>
+          <td class="num">18,230,639,229</td>
+          <td class="num blue-emph">+ 2,924,553,730</td>
+          <td>10억 초과 구간 0.4% 적용</td>
+        </tr>
+        <tr>
+          <td class="ctr">분리과세 과세표준</td>
+          <td class="num">9,146,463,200</td>
+          <td class="num">9,146,463,200</td>
+          <td class="num">0</td>
+          <td>0351 임야 7필지 유지</td>
+        </tr>
+        <tr>
+          <td class="ctr"><b>재산세 본세 합계</b></td>
+          <td class="num">80,799,630</td>
+          <td class="num blue-emph">78,125,070</td>
+          <td class="num emph">△ 2,674,560</td>
+          <td>10원 미만 절사 기준</td>
+        </tr>
+        <tr>
+          <td class="ctr"><b>지방교육세 (20%)</b></td>
+          <td class="num">16,159,920</td>
+          <td class="num blue-emph">15,625,010</td>
+          <td class="num emph">△ 534,910</td>
+          <td>본세의 20% 연동 감액</td>
+        </tr>
+        <tr class="sum-row">
+          <td class="ctr">지방세 연간 총계</td>
+          <td class="num">96,959,550</td>
+          <td class="num blue-emph">93,750,080</td>
+          <td class="num emph">△ 3,209,470</td>
+          <td>핵심 10필지 전환 시 △3,360,250원</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout-gold" contenteditable="false">
+      <b>※ 국세(종합부동산세) 연동 환급 효과 및 통보 요청:</b> 지방세 과세유형이 종합합산에서 별도합산으로 경정되어 국세청에 통보되면, 공시지가 41.78억 원에 대한 토지분 종합부동산세 순세율이 연 3.18%에서 연 0.504%로 인하되어 <b>연간 약 1억 1,180만 원(5개년 소급 시 약 5억 5,900만 원)의 국세 환급</b>이 추가 발생합니다.
+    </div>
+
+    <div class="page-num">
+      <span>거제시청 제출용 공식 패키지 (v3 완결판) — [별지 2] 쟁점 12필지 명세 및 경정세액 산출표</span>
+      <span>- 4 / 11 -</span>
+    </div>
+  </div>
+
+  <!-- ==================== 5페이지: [증빙 1-1] 농소리 산16 ==================== -->
+  <div class="a4-page">
+    <div class="annex-top">
+      <span class="left">[증빙 1-1] 핵심 필지 현황 사진 ① — 농소리 산16번지 (3,896㎡)</span>
+      <span class="right">위성사진(지적경계) 및 2026년 2월 최신 로드뷰</span>
+    </div>
+        <div class="photo-card">
+      <div class="photo-head">
+        <span>사진 ①-1. 장목면 농소리 산16번지(3,896㎡) 항공 위성사진 및 지적 경계</span>
+        <span class="no-print" style="font-size:7.3pt; color:#0284c7;">(아래 영역 클릭 ➔ 사진 첨부)</span>
+      </div>
+      <div class="photo-slot" style="height:90mm;" onclick="document.getElementById('fileImg1').click()">
+        <img id="previewImg1" alt="사진 ①-1. 장목면 농소리 산16번지(3,896㎡) 항공 위성사진 및 지적 경계">
+        <div class="photo-placeholder" id="ph1" >
+          <b>[클릭하여 image_aa54b0.jpg 사진을 삽입하세요]</b><br>
+          인쇄/PDF 저장 전 클릭해 이미지를 선택하면 A4 비율에 맞춰 자동 배치됩니다.
+        </div>
+        <input type="file" id="fileImg1" accept="image/*" style="display:none" onchange="loadPhoto(this, 'previewImg1', 'ph1')">
+      </div>
+      <div class="photo-caption" contenteditable="false">
+        <b>■ 확인 내용:</b> <code>농소리 산16번지</code>(파란색 경계)는 한화리조트 거제 벨버디어 야외 주차장 바로 북측 경계에 밀착 연접하여, 주차장 및 본관 부지(<code>25 대</code>)와 공간적·기능적 일체를 이루는 지구단위계획구역 내 녹지용지임.
+      </div>
+    </div>
+        <div class="photo-card">
+      <div class="photo-head">
+        <span>사진 ①-2. 장목면 농소리 산16번지 지상 현황 (2026년 2월 최신 로드뷰)</span>
+        <span class="no-print" style="font-size:7.3pt; color:#0284c7;">(아래 영역 클릭 ➔ 사진 첨부)</span>
+      </div>
+      <div class="photo-slot" style="height:90mm;" onclick="document.getElementById('fileImg2').click()">
+        <img id="previewImg2" alt="사진 ①-2. 장목면 농소리 산16번지 지상 현황 (2026년 2월 최신 로드뷰)">
+        <div class="photo-placeholder" id="ph2" >
+          <b>[클릭하여 image_aa5547.jpg 사진을 삽입하세요]</b><br>
+          인쇄/PDF 저장 전 클릭해 이미지를 선택하면 A4 비율에 맞춰 자동 배치됩니다.
+        </div>
+        <input type="file" id="fileImg2" accept="image/*" style="display:none" onchange="loadPhoto(this, 'previewImg2', 'ph2')">
+      </div>
+      <div class="photo-caption" contenteditable="false">
+        <b>■ 확인 내용:</b> 기존 분묘는 이장 완료되었으며, 현재 리조트 야외 주차장 바로 뒤편을 지지하는 <b>2단 석축 옹벽 및 관목 조경수가 식재·관리되는 완충녹지(법면)</b>로 조성됨. 주차장·본관의 토사 유실 방지 및 안전 유지를 위한 필수 건축물 부속토지임.
+      </div>
+    </div>
+    <div class="page-num">
+      <span>거제시청 제출용 공식 패키지 (v3 완결판) — [증빙 1-1] 농소리 산16번지 현황 사진</span>
+      <span>- 5 / 11 -</span>
+    </div>
+  </div>
+
+  <!-- ==================== 6페이지: [증빙 1-2] 농소리 22, 22-2 ==================== -->
+  <div class="a4-page">
+    <div class="annex-top">
+      <span class="left">[증빙 1-2] 핵심 필지 현황 사진 ② — 농소리 22번지 · 22-2번지</span>
+      <span class="right">지적편집도 위성사진 및 최신 거리뷰</span>
+    </div>
+        <div class="photo-card">
+      <div class="photo-head">
+        <span>사진 ②. 장목면 농소리 22번지(초과분 2,841㎡ / 전체 6,341㎡) 주 진입도로·내부도로</span>
+        <span class="no-print" style="font-size:7.3pt; color:#0284c7;">(아래 영역 클릭 ➔ 사진 첨부)</span>
+      </div>
+      <div class="photo-slot" style="height:90mm;" onclick="document.getElementById('fileImg3').click()">
+        <img id="previewImg3" alt="사진 ②. 장목면 농소리 22번지(초과분 2,841㎡ / 전체 6,341㎡) 주 진입도로·내부도로">
+        <div class="photo-placeholder" id="ph3" >
+          <b>[클릭하여 image_ab1b81.jpg 사진을 삽입하세요]</b><br>
+          인쇄/PDF 저장 전 클릭해 이미지를 선택하면 A4 비율에 맞춰 자동 배치됩니다.
+        </div>
+        <input type="file" id="fileImg3" accept="image/*" style="display:none" onchange="loadPhoto(this, 'previewImg3', 'ph3')">
+      </div>
+      <div class="photo-caption" contenteditable="false">
+        <b>■ 확인 내용:</b> 아스팔트 포장된 <b>리조트 주 진입도로·내부도로, 보행로, 단지 안내 표지판 및 진입로변 조경 법면</b>으로 조성되어 본관(<code>25 대</code>) 및 주차장으로 직결됨. 지구단위계획상 공공시설용지(내부도로)이며 계획관리지역 7배 배율 이내로 <code>0107</code> 배율 초과는 명백한 계산 오류임.
+      </div>
+    </div>
+        <div class="photo-card">
+      <div class="photo-head">
+        <span>사진 ③. 장목면 농소리 22-2번지(1,007㎡) 진입도로변 조경·안전시설 완충녹지</span>
+        <span class="no-print" style="font-size:7.3pt; color:#0284c7;">(아래 영역 클릭 ➔ 사진 첨부)</span>
+      </div>
+      <div class="photo-slot" style="height:90mm;" onclick="document.getElementById('fileImg4').click()">
+        <img id="previewImg4" alt="사진 ③. 장목면 농소리 22-2번지(1,007㎡) 진입도로변 조경·안전시설 완충녹지">
+        <div class="photo-placeholder" id="ph4" >
+          <b>[클릭하여 image_ab1f44.jpg 사진을 삽입하세요]</b><br>
+          인쇄/PDF 저장 전 클릭해 이미지를 선택하면 A4 비율에 맞춰 자동 배치됩니다.
+        </div>
+        <input type="file" id="fileImg4" accept="image/*" style="display:none" onchange="loadPhoto(this, 'previewImg4', 'ph4')">
+      </div>
+      <div class="photo-caption" contenteditable="false">
+        <b>■ 확인 내용:</b> 주 진입도로(<code>22번지</code>) 곡선 구간과 본관 대지 사이에 밀착 연접하며, 보행로 경계석 안쪽으로 <b>지주목(버팀목)이 설치된 조경 소나무, 추락 방지용 안전 펜스, 옥외 소화전(안전설비)</b>이 설치·관리 중인 필수 부속토지임.
+      </div>
+    </div>
+    <div class="page-num">
+      <span>거제시청 제출용 공식 패키지 (v3 완결판) — [증빙 1-2] 농소리 22 · 22-2번지 현황 사진</span>
+      <span>- 6 / 11 -</span>
+    </div>
+  </div>
+
+  <!-- ==================== 7페이지: [증빙 1-3] 농소리 22-5, 34-10 ==================== -->
+  <div class="a4-page">
+    <div class="annex-top">
+      <span class="left">[증빙 1-3] 핵심 필지 현황 사진 ③ — 농소리 22-5번지 · 34-10번지</span>
+      <span class="right">지적편집도 위성사진 및 최신 거리뷰</span>
+    </div>
+        <div class="photo-card">
+      <div class="photo-head">
+        <span>사진 ④. 장목면 농소리 22-5번지(393㎡) 월동 보온 관리 야자수 경관 조경지</span>
+        <span class="no-print" style="font-size:7.3pt; color:#0284c7;">(아래 영역 클릭 ➔ 사진 첨부)</span>
+      </div>
+      <div class="photo-slot" style="height:90mm;" onclick="document.getElementById('fileImg5').click()">
+        <img id="previewImg5" alt="사진 ④. 장목면 농소리 22-5번지(393㎡) 월동 보온 관리 야자수 경관 조경지">
+        <div class="photo-placeholder" id="ph5" >
+          <b>[클릭하여 image_ab2022.jpg 사진을 삽입하세요]</b><br>
+          인쇄/PDF 저장 전 클릭해 이미지를 선택하면 A4 비율에 맞춰 자동 배치됩니다.
+        </div>
+        <input type="file" id="fileImg5" accept="image/*" style="display:none" onchange="loadPhoto(this, 'previewImg5', 'ph5')">
+      </div>
+      <div class="photo-caption" contenteditable="false">
+        <b>■ 확인 내용:</b> 주 진입도로 좌측 사면에 휴양지 경관 연출용 <b>야자수 2그루가 식재되어 있으며 겨울철 동해 방지용 볏짚 보온재 및 지주목</b>까지 설치·관리 중임. 리조트가 직접 관리하는 적극적 경관 조경 부속토지임.
+      </div>
+    </div>
+        <div class="photo-card">
+      <div class="photo-head">
+        <span>사진 ⑤. 장목면 농소리 34-10번지(373㎡) 주차장·설비동 배후 석축 옹벽 및 법면</span>
+        <span class="no-print" style="font-size:7.3pt; color:#0284c7;">(아래 영역 클릭 ➔ 사진 첨부)</span>
+      </div>
+      <div class="photo-slot" style="height:90mm;" onclick="document.getElementById('fileImg6').click()">
+        <img id="previewImg6" alt="사진 ⑤. 장목면 농소리 34-10번지(373㎡) 주차장·설비동 배후 석축 옹벽 및 법면">
+        <div class="photo-placeholder" id="ph6" >
+          <b>[클릭하여 image_ab32c2.jpg 사진을 삽입하세요]</b><br>
+          인쇄/PDF 저장 전 클릭해 이미지를 선택하면 A4 비율에 맞춰 자동 배치됩니다.
+        </div>
+        <input type="file" id="fileImg6" accept="image/*" style="display:none" onchange="loadPhoto(this, 'previewImg6', 'ph6')">
+      </div>
+      <div class="photo-caption" contenteditable="false">
+        <b>■ 확인 내용:</b> 리조트 야외 주차장 및 <b>단지 기계·설비동(배관·소화전·조명등 설치 구역) 바로 뒤편을 지지하는 석축 옹벽·법면 및 조경수목 구역</b>으로, <code>산16번지</code> 옹벽과 나란히 이어져 시설 안전과 경계를 유지하는 필수 부속토지임.
+      </div>
+    </div>
+    <div class="page-num">
+      <span>거제시청 제출용 공식 패키지 (v3 완결판) — [증빙 1-3] 농소리 22-5 · 34-10번지 현황 사진</span>
+      <span>- 7 / 11 -</span>
+    </div>
+  </div>
+
+  <!-- ==================== 8페이지: [증빙 1-4] 농소리 36-1, 21 ==================== -->
+  <div class="a4-page">
+    <div class="annex-top">
+      <span class="left">[증빙 1-4] 핵심 필지 현황 사진 ④ — 농소리 36-1번지 · 21번지</span>
+      <span class="right">항공뷰 · 지적편집도 위성사진 및 최신 거리뷰</span>
+    </div>
+        <div class="photo-card">
+      <div class="photo-head">
+        <span>사진 ⑥. 장목면 농소리 36-1번지(268㎡) 본관·해변 연접 해안 반도형 경관녹지</span>
+        <span class="no-print" style="font-size:7.3pt; color:#0284c7;">(아래 영역 클릭 ➔ 사진 첨부)</span>
+      </div>
+      <div class="photo-slot" style="height:90mm;" onclick="document.getElementById('fileImg7').click()">
+        <img id="previewImg7" alt="사진 ⑥. 장목면 농소리 36-1번지(268㎡) 본관·해변 연접 해안 반도형 경관녹지">
+        <div class="photo-placeholder" id="ph7" >
+          <b>[클릭하여 image_ab3d51.jpg 사진을 삽입하세요]</b><br>
+          인쇄/PDF 저장 전 클릭해 이미지를 선택하면 A4 비율에 맞춰 자동 배치됩니다.
+        </div>
+        <input type="file" id="fileImg7" accept="image/*" style="display:none" onchange="loadPhoto(this, 'previewImg7', 'ph7')">
+      </div>
+      <div class="photo-caption" contenteditable="false">
+        <b>■ 확인 내용:</b> 리조트 본관·해변·야외수영장 바로 동남측에 돌출된 <b>해안 반도형 수림·경관녹지(산책 구역)</b>에 위치하여 투숙객 조망권과 휴양 편익을 제공하는 공간적·경제적 일체 부속토지(지구단위계획 녹지용지)임.
+      </div>
+    </div>
+        <div class="photo-card">
+      <div class="photo-head">
+        <span>사진 ⑦. 장목면 농소리 21번지(155㎡) 진입도로변 안전 펜스 및 소나무 완충녹지</span>
+        <span class="no-print" style="font-size:7.3pt; color:#0284c7;">(아래 영역 클릭 ➔ 사진 첨부)</span>
+      </div>
+      <div class="photo-slot" style="height:90mm;" onclick="document.getElementById('fileImg8').click()">
+        <img id="previewImg8" alt="사진 ⑦. 장목면 농소리 21번지(155㎡) 진입도로변 안전 펜스 및 소나무 완충녹지">
+        <div class="photo-placeholder" id="ph8" >
+          <b>[클릭하여 image_aac5a7.jpg 사진을 삽입하세요]</b><br>
+          인쇄/PDF 저장 전 클릭해 이미지를 선택하면 A4 비율에 맞춰 자동 배치됩니다.
+        </div>
+        <input type="file" id="fileImg8" accept="image/*" style="display:none" onchange="loadPhoto(this, 'previewImg8', 'ph8')">
+      </div>
+      <div class="photo-caption" contenteditable="false">
+        <b>■ 확인 내용:</b> 주 진입도로(<code>22번지</code>) 바로 우측에 연접하며 배경에 본관 건물이 바로 위치함. 기존 분묘는 이장 완료되었고, 도로변 경계석·안전 펜스 안쪽으로 <b>소나무 등 조경수목이 식재·관리되는 진입로변 완충녹지</b>임.
+      </div>
+    </div>
+    <div class="page-num">
+      <span>거제시청 제출용 공식 패키지 (v3 완결판) — [증빙 1-4] 농소리 36-1 · 21번지 현황 사진</span>
+      <span>- 8 / 11 -</span>
+    </div>
+  </div>
+
+  <!-- ==================== 9페이지: [증빙 1-5] 농소리 22-7, 22-14, 34-9 ==================== -->
+  <div class="a4-page">
+    <div class="annex-top">
+      <span class="left">[증빙 1-5] 핵심 필지 현황 사진 ⑤ — 농소리 22-7 · 22-14 · 34-9번지</span>
+      <span class="right">지적편집도 위성사진 및 최신 거리뷰 (소규모 연접 3필지)</span>
+    </div>
+        <div class="photo-card">
+      <div class="photo-head">
+        <span>사진 ⑧. 장목면 농소리 22-7번지(94㎡) 진입도로변 가로등·안전 펜스 설치 완충녹지</span>
+        <span class="no-print" style="font-size:7.3pt; color:#0284c7;">(아래 영역 클릭 ➔ 사진 첨부)</span>
+      </div>
+      <div class="photo-slot" style="height:55mm;" onclick="document.getElementById('fileImg9').click()">
+        <img id="previewImg9" alt="사진 ⑧. 장목면 농소리 22-7번지(94㎡) 진입도로변 가로등·안전 펜스 설치 완충녹지">
+        <div class="photo-placeholder" id="ph9" >
+          <b>[클릭하여 image_ab2aac.jpg 사진을 삽입하세요]</b><br>
+          인쇄/PDF 저장 전 클릭해 이미지를 선택하면 A4 비율에 맞춰 자동 배치됩니다.
+        </div>
+        <input type="file" id="fileImg9" accept="image/*" style="display:none" onchange="loadPhoto(this, 'previewImg9', 'ph9')">
+      </div>
+      <div class="photo-caption" contenteditable="false">
+        <b>■ 확인 내용:</b> 진입도로(<code>22번지</code>)와 <code>21번지</code> 사이에 띠 형태로 밀착 연접하여 <b>단지 가로등(조명), 추락 방지 안전 펜스, 조경수목</b>이 설치·관리 중인 필수 도로변 부속토지임.
+      </div>
+    </div>
+        <div class="photo-card">
+      <div class="photo-head">
+        <span>사진 ⑨. 장목면 농소리 22-14번지(82㎡) 팜파스그라스 조경·기반시설 맨홀·경계 펜스</span>
+        <span class="no-print" style="font-size:7.3pt; color:#0284c7;">(아래 영역 클릭 ➔ 사진 첨부)</span>
+      </div>
+      <div class="photo-slot" style="height:55mm;" onclick="document.getElementById('fileImg10').click()">
+        <img id="previewImg10" alt="사진 ⑨. 장목면 농소리 22-14번지(82㎡) 팜파스그라스 조경·기반시설 맨홀·경계 펜스">
+        <div class="photo-placeholder" id="ph10" >
+          <b>[클릭하여 image_ab2e0f.jpg 사진을 삽입하세요]</b><br>
+          인쇄/PDF 저장 전 클릭해 이미지를 선택하면 A4 비율에 맞춰 자동 배치됩니다.
+        </div>
+        <input type="file" id="fileImg10" accept="image/*" style="display:none" onchange="loadPhoto(this, 'previewImg10', 'ph10')">
+      </div>
+      <div class="photo-caption" contenteditable="false">
+        <b>■ 확인 내용:</b> 주 진입도로 좌측 <code>22-5번지</code> 옆에 밀착 연접하여 <b>조경용 억새(팜파스그라스) 식재, 배수·지하 기반시설 맨홀 및 후면 경계 펜스</b>가 설치·관리 중인 부속토지임.
+      </div>
+    </div>
+        <div class="photo-card">
+      <div class="photo-head">
+        <span>사진 ⑩. 장목면 농소리 34-9번지(6㎡) 지하주차장 진입 안내표지판·조경 자투리 녹지</span>
+        <span class="no-print" style="font-size:7.3pt; color:#0284c7;">(아래 영역 클릭 ➔ 사진 첨부)</span>
+      </div>
+      <div class="photo-slot" style="height:55mm;" onclick="document.getElementById('fileImg11').click()">
+        <img id="previewImg11" alt="사진 ⑩. 장목면 농소리 34-9번지(6㎡) 지하주차장 진입 안내표지판·조경 자투리 녹지">
+        <div class="photo-placeholder" id="ph11" >
+          <b>[클릭하여 image_ab2f1f.jpg 사진을 삽입하세요]</b><br>
+          인쇄/PDF 저장 전 클릭해 이미지를 선택하면 A4 비율에 맞춰 자동 배치됩니다.
+        </div>
+        <input type="file" id="fileImg11" accept="image/*" style="display:none" onchange="loadPhoto(this, 'previewImg11', 'ph11')">
+      </div>
+      <div class="photo-caption" contenteditable="false">
+        <b>■ 확인 내용:</b> 본관 대지(<code>25 대</code>)와 내부도로 사이에 끼어 있는 <b>6㎡(약 1.8평) 초소형 삼각형 필지</b>로, <b>'지하주차장' 진입 안내표지판·단지 안내 토템·조경수목</b>이 설치된 명백한 주차장·도로 부속토지임.
+      </div>
+    </div>
+    <div class="page-num">
+      <span>거제시청 제출용 공식 패키지 (v3 완결판) — [증빙 1-5] 농소리 22-7 · 22-14 · 34-9번지 현황 사진</span>
+      <span>- 9 / 11 -</span>
+    </div>
+  </div>
+
+  <!-- ==================== 10페이지: [별지 3] 관련 판례 및 결정례 발췌 ==================== -->
+  <div class="a4-page">
+    <div class="annex-top">
+      <span class="left">[별지 3] 핵심 인정 판례 및 조세심판원 결정례 발췌</span>
+      <span class="right">대법원 2026두30351 · 조심2021지2309 · 조심2021지5827</span>
+    </div>
+
+    <div class="case-box" contenteditable="false">
+      <div class="case-head">1. 대법원 2026. 6. 25. 선고 2026두30351(병합) 판결 [재산세 부과처분 취소]</div>
+      <div class="case-body">
+        <b>■ 판시 요지:</b> 지방세법상 별도합산과세대상인 '건축물의 부속토지'에 해당하는지 여부는 토지가 건축물이 서 있는 필지와 별개 필지인지 또는 도로를 사이에 두고 물리적으로 떨어져 있는지와 같은 형식적 기준만으로 판단할 것이 아니라, <b>당해 토지의 실질적 이용현황, 건축물과의 공간적·기능적 관련성 등을 종합적·객관적으로 판단하여 건축물의 효용과 편익에 제공되고 있다면 별도합산과세대상인 건축물의 부속토지로 보아야 한다.</b><br>
+        <b>■ 본 건 적용:</b> 본관 대지(<code>0025-0000</code>)와 필지가 분리되어 있더라도 거가대교관광지 지구단위계획구역 내 주차장·설비동 배후 석축 옹벽·완충녹지(<code>산16</code>·<code>34-10</code>), 주 진입도로·주차장 동선(<code>22</code>·<code>34-9</code>), 진입로변 조경·안전시설(<code>22-2</code>·<code>22-5</code>·<code>21</code>·<code>22-7</code>·<code>22-14</code>) 및 해안 경관녹지(<code>36-1</code>)로서 리조트 영업과 안전·편익에 제공되는 쟁점 토지는 명백히 별도합산과세대상에 해당함.
+      </div>
+    </div>
+
+    <div class="case-box" contenteditable="false">
+      <div class="case-head">2. 조세심판원 조심2021지2309 (2022. 09. 07. 결정) [재산세 취소]</div>
+      <div class="case-body">
+        <b>■ 쟁점:</b> 공부상 농지·임야로 이용되는 인접 토지가 건축물의 부속토지로 별도합산과세대상에 해당하는지 여부<br>
+        <b>■ 결정요지 및 이유:</b> 건축물의 부속토지란 지상정착물의 효용과 편익을 위해 사용되고 있는 토지를 말하고, 부속토지인지 여부는 <b>필지수나 공부상의 기재와 관계없이 토지의 이용현황에 따라 객관적으로 결정</b>된다. 건축물 바닥면적에 용도지역별 적용배율(7배)을 곱한 면적 범위 내에 전체 부지가 포함되고, 동일한 구내에 연접하여 경제적 일체성을 이루고 있으므로 「지방세법 시행령」 제101조 제1항에 따른 <b>별도합산과세대상</b>으로 보는 것이 타당하며, 처분청의 종합합산 과세처분은 취소한다.<br>
+        <b>■ 본 건 적용:</b> 거제 벨버디어 총 건축면적(16,957.95㎡) × 계획관리지역 적용배율 7배 = <b>118,705.65㎡</b> &gt; 전체 관광지 면적(108,166㎡)이므로, 동일 구내 연접 필지 전부가 별도합산 허용 배율 이내에 포함됨.
+      </div>
+    </div>
+
+    <div class="case-box" contenteditable="false">
+      <div class="case-head">3. 조세심판원 조심2021지5827 (2022. 09. 29. 결정) [부속토지 일체성 인정]</div>
+      <div class="case-body">
+        <b>■ 결정요지:</b> 공부상 지목이 '임야'인 인접 필지라도 당초 건축물 부지와 연접하여 하나의 경계·울타리·옹벽 내에 있고 수목 식재·조경 등으로 활용되어 건축물과 <b>공간적·경제적 일체를 이루고 있는 토지</b>라면 공부상 지목이나 필지수와 무관하게 건축물의 부속토지로 인정하여야 한다.
+      </div>
+    </div>
+
+    <div class="case-box" contenteditable="false">
+      <div class="case-head">4. 거제시 고시 제2021-407호 (2021. 12. 31. 고시) [거가대교관광지 조성계획·지구단위계획]</div>
+      <div class="case-body">
+        <b>■ 고시 내용 요약:</b> 거제시 장목면 농소리 일원 <b>108,166㎡</b>를 '거가대교관광지 관광·휴양형 지구단위계획구역'으로 지정 고시. 숙박시설지구 35,239㎡ (건축면적 <b>16,957.95㎡</b>), 공공·편익시설지구 17,118㎡(내부도로 6,341㎡ = <code>농소리 22번지</code>), 녹지 40,244㎡(<code>산16</code> 등 9필지 포함). 쟁점 핵심 10필지 전원 편입 등재.
+      </div>
+    </div>
+
+    <div class="page-num">
+      <span>거제시청 제출용 공식 패키지 (v3 완결판) — [별지 3] 핵심 인정 판례 및 고시 발췌</span>
+      <span>- 10 / 11 -</span>
+    </div>
+  </div>
+
+  <!-- ==================== 11페이지: [별지 4] 관련 법령 원문 ==================== -->
+  <div class="a4-page">
+    <div class="annex-top">
+      <span class="left">[별지 4] 관련 법령 원문</span>
+      <span class="right">지방세법 · 지방세법 시행령 · 지방세기본법</span>
+    </div>
+
+    <h3 class="sec-h">1. 「지방세법」</h3>
+    <div class="case-box" contenteditable="false">
+      <div class="case-body">
+        <b>제106조(과세대상의 구분 등)</b> ① 토지에 대한 재산세 과세대상은 다음 각 호에 따라 종합합산과세대상, 별도합산과세대상 및 분리과세대상으로 구분한다.<br>
+        1. 종합합산과세대상: 과세기준일 현재 납세의무자가 소유하고 있는 토지 중 별도합산과세대상 또는 분리과세대상이 되는 토지를 제외한 토지<br>
+        2. 별도합산과세대상: 과세기준일 현재 납세의무자가 소유하고 있는 토지 중 다음 각 목의 어느 하나에 해당하는 토지<br>
+        &nbsp;&nbsp;가. 공장용 건축물의 부속토지 등 대통령령으로 정하는 건축물의 부속토지<br>
+        &nbsp;&nbsp;나. 차고용 토지, 보세창고용 토지 등 해당 토지의 이용에 필요한 시설 등을 설치하여 업무 또는 경제활동에 활용되는 토지로서 대통령령으로 정하는 토지
+      </div>
+    </div>
+
+    <h3 class="sec-h">2. 「지방세법 시행령」</h3>
+    <div class="case-box" contenteditable="false">
+      <div class="case-body">
+        <b>제101조(별도합산과세대상 토지의 범위)</b> ① 법 제106조제1항제2호가목에서 "공장용 건축물의 부속토지 등 대통령령으로 정하는 건축물의 부속토지"란 다음 각 호의 어느 하나에 해당하는 건축물의 부속토지를 말한다.<br>
+        2. 건축물의 부속토지로서 <b>건축물의 바닥면적(건축물 외의 시설의 경우에는 그 수평투영면적을 말한다)에 제2항에 따른 용도지역별 적용배율을 곱하여 산정한 면적 범위의 토지</b><br><br>
+        ② 제1항에 적용할 용도지역별 적용배율은 다음과 같다.<br>
+        <table class="data-tbl" style="margin:5px 0; width:70%;">
+          <thead><tr><th>용도지역 구분</th><th>세부 용도지역</th><th>적용배율</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="4" class="ctr">도시지역</td><td>전용주거지역</td><td class="ctr">5배</td></tr>
+            <tr><td>준주거지역·상업지역</td><td class="ctr">3배</td></tr>
+            <tr><td>일반주거지역·공업지역·미계획지역</td><td class="ctr">4배</td></tr>
+            <tr><td>녹지지역</td><td class="ctr">7배</td></tr>
+            <tr class="sum-row"><td class="ctr">도시지역 외의 용도지역</td><td><b>계획관리지역 (본 건 해당)</b></td><td class="ctr emph">7배</td></tr>
+          </tbody>
+        </table>
+        <b>제109조(공정시장가액비율)</b> 1. 토지 및 건축물: 시가표준액의 100분의 70<br><br>
+        <b>제119조(재산세의 현황부과)</b> 재산세의 과세대상 물건이 공부상 등재 현황과 사실상의 현황이 다른 경우에는 <b>사실상 현황에 따라 재산세를 부과</b>한다.
+      </div>
+    </div>
+
+    <h3 class="sec-h">3. 「지방세기본법」</h3>
+    <div class="case-box" contenteditable="false">
+      <div class="case-body">
+        <b>제50조(경정 등의 청구)</b> ① 이 법 또는 지방세관계법에 따른 과세표준신고서를 법정신고기한까지 제출한 자는 법정신고기한이 지난 후 5년 이내에 최초신고 및 수정신고한 지방세의 과세표준 및 세액의 결정 또는 경정을 지방자치단체의 장에게 청구할 수 있다.<br>
+        <b>제90조(이의신청)</b> 이의신청은 처분이 있은 것을 안 날(처분의 통지를 받았을 때에는 그 통지를 받은 날)부터 <b>90일 이내</b>에 불복의 사유를 갖추어 시·군세의 경우에는 시장·군수에게 하여야 한다.
+      </div>
+    </div>
+
+    <div class="page-num">
+      <span>거제시청 제출용 공식 패키지 (v3 완결판) — [별지 4] 관련 법령 원문</span>
+      <span>- 11 / 11 -</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let isEditing = false;
+  function toggleEdit() {
+    isEditing = !isEditing;
+    const root = document.getElementById('documentRoot');
+    const btn = document.getElementById('editBtn');
+    const notice = document.getElementById('editNotice');
+    root.querySelectorAll('[contenteditable]').forEach(el => {
+      el.setAttribute('contenteditable', isEditing ? 'true' : 'false');
+    });
+    if (isEditing) {
+      root.classList.add('editable-on'); btn.classList.add('active');
+      btn.innerText = '✅ 수정 완료'; notice.style.display = 'block';
+    } else {
+      root.classList.remove('editable-on'); btn.classList.remove('active');
+      btn.innerText = '✏️ 내용 직접 수정'; notice.style.display = 'none';
+    }
+  }
+  function loadPhoto(input, imgId, phId) {
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById(imgId);
+        img.src = e.target.result;
+        img.style.display = 'block';
+        document.getElementById(phId).style.display = 'none';
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+  function exportToWord() {
+    if (isEditing) toggleEdit();
+    const content = document.getElementById('documentRoot').innerHTML;
+    const styles = Array.from(document.querySelectorAll('style')).map(s => s.innerHTML).join('\n');
+    const wordHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset="utf-8"><style>${styles} body{background:#fff!important;} .a4-page{width:100%!important;min-height:auto!important;padding:0!important;margin:0 0 18px 0!important;box-shadow:none!important;} .page-num{position:static!important;margin-top:10px;}</style></head><body>${content}</body></html>`;
+    const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url;
+    a.download = '거제시청_제출용_재산세_이의신청서_경정청구서_패키지_10필지완결판.doc';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+  }
+  function saveHtml() {
+    const was = isEditing; if (was) toggleEdit();
+    const full = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const blob = new Blob([full], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url;
+    a.download = '거제시청_제출용_재산세_이의신청서_경정청구서_패키지_10필지완결판.html';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    if (was) toggleEdit();
+  }
+</script>
+</body>
+</html>

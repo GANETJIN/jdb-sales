@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>한화호텔앤드리조트(주) 설악사업본부 재산세·종합부동산세 경정청구 예비검토의견서 (5대 핵심쟁점 별첨 포함)</title>
+<style>
+  /* 기본 초기화 및 인쇄 색상 보존 */
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #E2E8F0;
+    font-family: 'Malgun Gothic', '맑은 고딕', 'Pretendard', 'Noto Sans KR', AppleGothic, sans-serif;
+    color: #1E293B;
+    line-height: 1.5;
+    font-size: 9.2pt;
+  }
+
+  /* 상단 기능 툴바 (인쇄 시 숨김) */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: #0F172A;
+    color: #FFFFFF;
+    padding: 10px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+
+  .toolbar-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .toolbar-badge {
+    background-color: #2563EB;
+    color: #FFFFFF;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  .toolbar-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 5px;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .btn-edit {
+    background-color: #334155;
+    color: #F8FAFC;
+    border: 1px solid #475569;
+  }
+  .btn-edit.active {
+    background-color: #D97706;
+    border-color: #F59E0B;
+    color: #FFFFFF;
+  }
+  .btn-print {
+    background-color: #2563EB;
+    color: #FFFFFF;
+  }
+  .btn-print:hover { background-color: #1D4ED8; }
+  .btn-word {
+    background-color: #0D9488;
+    color: #FFFFFF;
+  }
+  .btn-word:hover { background-color: #0F766E; }
+  .btn-save {
+    background-color: #475569;
+    color: #FFFFFF;
+  }
+  .btn-save:hover { background-color: #334155; }
+
+  .edit-notice {
+    display: none;
+    background-color: #FEF3C7;
+    color: #92400E;
+    text-align: center;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    border-bottom: 1px solid #F59E0B;
+  }
+  .edit-notice.show {
+    display: block;
+  }
+
+  /* A4 용지 레이아웃 */
+  .document-wrapper {
+    padding: 24px 0 48px;
+  }
+
+  .a4-page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto 24px auto;
+    background-color: #FFFFFF;
+    padding: 15mm 15mm 18mm 15mm;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.15);
+    position: relative;
+  }
+
+  .editable-active .a4-page {
+    outline: 2px dashed #F59E0B;
+  }
+
+  /* 공문서 상단 바 */
+  .doc-top-bar {
+    border-top: 3.5px solid #1B365D;
+    border-bottom: 1px solid #1B365D;
+    padding: 7px 0 5px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .org-name {
+    font-size: 10.5pt;
+    font-weight: 800;
+    color: #1B365D;
+    letter-spacing: 0.3px;
+  }
+
+  .doc-class {
+    font-size: 8.3pt;
+    color: #475569;
+    font-weight: 600;
+  }
+
+  .header-center {
+    text-align: center;
+    margin-bottom: 14px;
+  }
+
+  .doc-main-title {
+    font-size: 15.5pt;
+    font-weight: 800;
+    color: #0F172A;
+    margin: 4px 0 5px 0;
+    letter-spacing: -0.4px;
+    line-height: 1.28;
+  }
+
+  .doc-subtitle {
+    font-size: 9pt;
+    color: #475569;
+    margin: 0;
+    font-weight: 600;
+  }
+
+  /* 별첨 상단 배너 */
+  .annex-header {
+    background-color: #1B365D;
+    color: #FFFFFF;
+    padding: 9px 14px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .annex-tag {
+    background-color: #F59E0B;
+    color: #0F172A;
+    font-weight: 800;
+    font-size: 8.5pt;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-right: 8px;
+  }
+  .annex-title-text {
+    font-size: 11.5pt;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+  }
+  .annex-priority {
+    font-size: 8.5pt;
+    font-weight: 700;
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+
+  /* 공문 메타 정보 테이블 */
+  .meta-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12px;
+    font-size: 8.5pt;
+    border-top: 2px solid #1B365D;
+    border-bottom: 1.5px solid #1B365D;
+  }
+
+  .meta-table th, .meta-table td {
+    border: 1px solid #CBD5E1;
+    padding: 5px 8px;
+    vertical-align: middle;
+    line-height: 1.4;
+  }
+
+  .meta-table th {
+    background-color: #F1F5F9;
+    color: #1B365D;
+    font-weight: 700;
+    width: 17%;
+    text-align: left;
+  }
+
+  .meta-table td {
+    width: 33%;
+    color: #0F172A;
+  }
+
+  /* 섹션 제목 */
+  .section-title {
+    font-size: 10.6pt;
+    font-weight: 800;
+    color: #1B365D;
+    border-left: 4px solid #1B365D;
+    padding: 3px 0 3px 9px;
+    margin: 13px 0 7px 0;
+    background: linear-gradient(90deg, #F1F5F9 0%, rgba(241, 245, 249, 0) 100%);
+    page-break-after: avoid;
+  }
+
+  .subsection-title {
+    font-size: 9.4pt;
+    font-weight: 700;
+    color: #1E293B;
+    margin: 9px 0 4px 0;
+    padding-bottom: 2px;
+    border-bottom: 1px dashed #CBD5E1;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin: 0 0 7px 0;
+    text-align: justify;
+  }
+
+  /* 일반 데이터 테이블 */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 11px 0;
+    font-size: 8.3pt;
+    page-break-inside: auto;
+  }
+
+  .data-table thead {
+    display: table-header-group;
+  }
+
+  .data-table tr {
+    page-break-inside: avoid;
+  }
+
+  .data-table th, .data-table td {
+    border: 1px solid #CBD5E1;
+    padding: 5px 6.5px;
+    vertical-align: middle;
+    line-height: 1.38;
+  }
+
+  .data-table th {
+    background-color: #1B365D;
+    color: #FFFFFF;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .data-table tbody tr:nth-child(even) {
+    background-color: #F8FAFC;
+  }
+
+  .text-center { text-align: center !important; }
+  .text-right { text-align: right !important; }
+  .font-bold { font-weight: 700; }
+
+  /* 강조 배지 */
+  .badge {
+    display: inline-block;
+    padding: 1.5px 6px;
+    border-radius: 3px;
+    font-size: 7.6pt;
+    font-weight: 700;
+    text-align: center;
+  }
+  .badge-blue {
+    background-color: #DBEAFE;
+    color: #1D4ED8;
+    border: 1px solid #93C5FD;
+  }
+  .badge-green {
+    background-color: #DCFCE7;
+    color: #15803D;
+    border: 1px solid #86EFAC;
+  }
+  .badge-red {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+    border: 1px solid #FCA5A5;
+  }
+  .badge-amber {
+    background-color: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #FCD34D;
+  }
+
+  /* 안내 / 판례 인용 박스 */
+  .callout-box {
+    background-color: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-left: 4px solid #2563EB;
+    padding: 7px 11px;
+    margin: 6px 0 9px 0;
+    font-size: 8.5pt;
+    page-break-inside: avoid;
+  }
+
+  .callout-box-green {
+    background-color: #F0FDF4;
+    border: 1px solid #BBF7D0;
+    border-left: 4px solid #16A34A;
+    padding: 7px 11px;
+    margin: 6px 0 9px 0;
+    font-size: 8.5pt;
+    page-break-inside: avoid;
+  }
+
+  .callout-title {
+    font-weight: 700;
+    color: #1B365D;
+    margin-bottom: 2px;
+    display: block;
+  }
+
+  /* 리스트 스타일 */
+  ul.styled-list, ol.styled-list {
+    margin: 3px 0 8px 0;
+    padding-left: 17px;
+  }
+
+  ul.styled-list li, ol.styled-list li {
+    margin-bottom: 4px;
+    line-height: 1.44;
+  }
+
+  /* 하단 서명 및 수신처 영역 */
+  .doc-footer-sign {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1.5px solid #1B365D;
+    page-break-inside: avoid;
+  }
+
+  .sign-date {
+    text-align: center;
+    font-size: 9.5pt;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+
+  .sign-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .sign-box {
+    flex: 1;
+    border: 1px solid #CBD5E1;
+    background-color: #F8FAFC;
+    padding: 8px 10px;
+    border-radius: 4px;
+    font-size: 8.4pt;
+    line-height: 1.55;
+  }
+
+  .seal-box {
+    display: inline-block;
+    border: 1px solid #94A3B8;
+    color: #64748B;
+    font-size: 8pt;
+    padding: 0px 6px;
+    margin-left: 6px;
+    border-radius: 2px;
+  }
+
+  .recipient-line {
+    font-size: 11.5pt;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: 1.5px;
+    text-align: left;
+    margin-top: 6px;
+  }
+
+  .page-footer {
+    position: absolute;
+    bottom: 9mm;
+    left: 15mm;
+    right: 15mm;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.8pt;
+    color: #64748B;
+    border-top: 1px solid #E2E8F0;
+    padding-top: 4px;
+  }
+
+  /* 인쇄 및 PDF 출력 최적화 */
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  @media print {
+    body {
+      background-color: #FFFFFF;
+    }
+    .no-print {
+      display: none !important;
+    }
+    .document-wrapper {
+      padding: 0;
+    }
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0;
+      box-shadow: none;
+      outline: none !important;
+      page-break-after: always;
+    }
+    .a4-page:last-child {
+      page-break-after: auto;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 상단 컨트롤 툴바 (인쇄·PDF 제외) -->
+  <div class="toolbar no-print">
+    <div class="toolbar-title">
+      <span class="toolbar-badge">A4 정식 공문서 (본문+5대 별첨)</span>
+      <span>한화호텔앤드리조트(주) 설악사업본부 조세 경정청구 예비검토의견서</span>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" id="btnEdit" class="btn btn-edit" onclick="toggleEdit()">✏️ 편집 모드: OFF</button>
+      <button type="button" class="btn btn-print" onclick="window.print()">🖨️ 인쇄 / PDF 저장</button>
+      <button type="button" class="btn btn-word" onclick="exportToWord()">📄 워드(.doc) 변환</button>
+      <button type="button" class="btn btn-save" onclick="saveHtml()">💾 편집본 HTML 저장</button>
+    </div>
+  </div>
+  <div id="editNotice" class="edit-notice no-print">
+    편집 모드가 활성화되었습니다. 본문 및 5대 핵심쟁점 별첨 내 모든 텍스트, 필지 면적, 세액 및 날짜를 클릭하여 직접 수정할 수 있습니다.
+  </div>
+
+  <!-- 본문 A4 컨테이너 -->
+  <div id="documentRoot" class="document-wrapper">
+
+    <!-- ==================== 1페이지: 본문 - 개요 및 마스터 정보 ==================== -->
+    <div class="a4-page">
+      <div class="doc-top-bar">
+        <div class="org-name">제이디비컨설팅 주식회사 · 조세환급컨설팅본부</div>
+        <div class="doc-class">한화호텔앤드리조트(주) 전사 보유세 경정청구 프로젝트 (설악사업본부)</div>
+      </div>
+
+      <div class="header-center">
+        <h1 class="doc-main-title">지방세(재산세·지역자원시설세) 및 국세(종합부동산세)<br>경정청구 및 과세유형 정정 예비검토의견서</h1>
+        <p class="doc-subtitle">[한화호텔앤드리조트(주) 설악사업본부(속초시·고성군) 2026년도 과세내역 5종 정밀 진단 및 5대 핵심쟁점 분석]</p>
+      </div>
+
+      <!-- 1. 납세의무자 및 수행기관 마스터 정보 -->
+      <div class="section-title">1. 납세의무자(의뢰사) 및 컨설팅 수행기관(대리인) 정보</div>
+      <table class="meta-table">
+        <tr>
+          <th>납세의무자(의뢰사)</th>
+          <td><strong>한화호텔앤드리조트 주식회사</strong><br>대표이사: <strong>김 형 조</strong></td>
+          <th>사업자 / 법인번호</th>
+          <td>사업자등록번호: <strong>101-81-30747</strong><br>법인등록번호: 110111-0249709</td>
+        </tr>
+        <tr>
+          <th>수행기관(대리인)</th>
+          <td><strong>제이디비컨설팅 주식회사</strong><br>대표이사: <strong>이 진 영</strong></td>
+          <th>사업자등록번호</th>
+          <td><strong>383-86-02625</strong><br>(조세환급컨설팅 전담 수행기관)</td>
+        </tr>
+        <tr>
+          <th>대리인 본점 소재지</th>
+          <td colspan="3">경기도 여주시 세종로 255, 102동 902호 (제이디비컨설팅 주식회사)</td>
+        </tr>
+        <tr>
+          <th>대상 사업장</th>
+          <td>설악사업본부 (강원특별자치도 속초시 장사동·노학동 및 고성군 토성면 신평리·원암리 일대)</td>
+          <th>문서번호 / 검토일</th>
+          <td>제2026-설악-경정-01호 / 2026. 12. 07.</td>
+        </tr>
+        <tr>
+          <th>검토 대상 세목</th>
+          <td colspan="3"><strong>지방세:</strong> 재산세(토지분·건축물분·주택분), 지역자원시설세(소방분), 지방교육세 / <strong>국세:</strong> 연동 종합부동산세(농어촌특별세 포함)</td>
+        </tr>
+        <tr>
+          <th>검토 근거 및 취지</th>
+          <td colspan="3">2026년도 속초시·고성군 재산세 과세내역서 5종을 정밀 분석하여, <strong>지목 분류 기준(현황부과 원칙)</strong> 및 <strong>건축물 용도지수·잔존가치율·중과요건</strong> 오류를 시정하고 「지방세기본법」 제50조 및 「국세기본법」 제45조의2에 따라 <strong>최근 5개년(2021~2025년) 및 2026년 귀속분 과오납 세액 환급</strong>을 청구함</td>
+        </tr>
+      </table>
+
+      <!-- 2. 설악사업본부 과세 현황 총괄 -->
+      <div class="section-title">2. 설악사업본부(속초시·고성군) 재산세 과세내역 5종 총괄 현황</div>
+      <p>
+        설악사업본부는 속초시(설악 쏘라노, 설악 워터피아, 유원지)와 고성군(설악프라자CC 골프장 및 광활한 임야)에 걸쳐 자산이 분포되어 있습니다. 특히 1982~1989년 신축 노후 건축물과 대면적 임야·유원지·체육용지가 혼재되어 있어, 과세관청의 일괄적 지목·용도 적용으로 인한 과세유형 오분류 및 시가표준액·중과세율 과다 산정 사례가 다수 포착되었습니다.
+      </p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 17%;">과세내역 구분</th>
+            <th style="width: 17%;">소재지 (법정동/리)</th>
+            <th style="width: 23%;">주요 과세 물건 현황</th>
+            <th style="width: 16%;">2026년 세액 규모</th>
+            <th style="width: 27%;">최우선 검증 결과 (지목·용도지수 기준)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-bold">① 속초시 토지분<br>(정기과세)</td>
+            <td>장사동(113),<br>노학동(107)</td>
+            <td>콘도 부속토지, 워터피아, 유원지(장사동 11번지 430,446㎡ 등)</td>
+            <td class="text-right font-bold">약 12.4억 원<br>(집계 기준)</td>
+            <td>배율 초과 종합합산(0107) → 별도합산 전환, 원형보전지 분리과세(03), 사도·구거 비과세</td>
+          </tr>
+          <tr>
+            <td class="font-bold">② 속초시 건축물분<br>(정기과세)</td>
+            <td>장사동 24-1,<br>장사동 24 등</td>
+            <td>콘도 객실(구분소유), 워터피아, 기계실·창고·부대시설</td>
+            <td class="text-right font-bold">약 2.8억 원</td>
+            <td>소방분 지역자원시설세 300% 중과 오류, 1982~89년 신축건물 잔존가치율·용도지수 과다</td>
+          </tr>
+          <tr>
+            <td class="font-bold">③ 속초시 건축물분<br>(수시과세)</td>
+            <td>장사동 24<br>(3동 등 전 호실)</td>
+            <td>2024~2026년 귀속분 소급·수시 부과 내역</td>
+            <td class="text-right font-bold">약 300만 원<br>(건별 합산)</td>
+            <td>지자체 과세 누락 소급 시 부당 가산세 여부 및 연도별 공정시장가액비율·잔존가치율 검증</td>
+          </tr>
+          <tr>
+            <td class="font-bold">④ 속초시 주택분<br>(정기과세)</td>
+            <td>노학동 1011-8,<br>1056-6 등</td>
+            <td>사원숙소(기숙사), 사택 및 부속토지</td>
+            <td class="text-right font-bold">약 30만 원<br>(1기분 기준)</td>
+            <td>종업원 공동기숙사의 건축물분·주택분 과세구분 적정성 및 지방세특례제한법 감면 검토</td>
+          </tr>
+          <tr>
+            <td class="font-bold">⑤ 고성군 토지분<br>(정기과세)</td>
+            <td>토성면 신평리(330),<br>원암리(250)</td>
+            <td>설악프라자CC 골프장 원형보전지, 임야, 잡종지</td>
+            <td class="text-right font-bold">약 3,446만 원</td>
+            <td>신평리 93-3·93-4 등 대면적 종합합산(01) 필지의 원형보전지 분리과세(03) 전환 및 종부세 환급</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 3. 최우선 검증 원칙: 지목 분류 기준 및 건축물 용도지수 정밀 대사 -->
+      <div class="section-title">3. 필지·건축물 검증 최우선 기준 (지목 분류 및 용도지수 대사 원칙)</div>
+      <p>
+        설악사업본부 과세내역 전수 검증 시 거제사업장(거제벨버디어) 경정청구에서 입증된 핵심 기준에 따라 <strong>① 토지 지목·현황 분류 기준</strong>과 <strong>② 건축물 용도지수·잔존가치율 산정 기준</strong>을 최우선으로 적용하였습니다.
+      </p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 16%;">검증 영역</th>
+            <th style="width: 26%;">과세관청 오류 유형 (현황)</th>
+            <th style="width: 32%;">최우선 검증 기준 (정정 원칙)</th>
+            <th style="width: 26%;">세율 및 과세표준 변동 효과</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-bold text-center">토지 지목 및<br>현황 분류 기준</td>
+            <td>공부상 임야(05)·잡종지(28)·도로(14)·구거(12)를 일괄 종합합산(0107·0108) 분류</td>
+            <td>「지방세법」 제106조 제3항 현황부과 원칙에 따라 <strong>① 리조트 부속토지(별도합산) ② 원형보전지(분리과세) ③ 사도·구거·묘지(비과세)</strong>로 재분류</td>
+            <td>종합합산(최고 0.5%+종부세) ➔ 별도합산(0.2~0.4%) / 분리과세(0.2%) / 비과세(0%)</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-center">건축물 용도지수<br>및 구조지수 기준</td>
+            <td>지하 기계실·보일러실·창고·주차장·옥탑을 주용도(숙박시설 고율 용도지수)로 일괄 산정</td>
+            <td>행안부 「건축물 시가표준액 조정기준」에 따라 <strong>부속시설별 실제 용도지수(창고·기계실 저율 지수)</strong> 및 실제 구조지수 분리 적용</td>
+            <td>시가표준액 15~35% 감액 ➔ 재산세·지역자원시설세·교육세 동반 감액</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-center">신축연도 및<br>잔존가치율 기준</td>
+            <td>1982~1989년 신축 건물의 단순 인테리어 개보수를 대수선으로 오인하여 신축연도 상향(2011년 등)</td>
+            <td>주요 구조부 변경 없는 리모델링은 신축연도 불변 원칙 적용 ➔ <strong>최초 신축연도 기준 최저 잔존가치율(10~20%)</strong> 원복</td>
+            <td>경과연수 37~44년 감가상각 반영으로 시가표준액 대폭 하향 경정</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="page-footer">
+        <span>제이디비컨설팅(주) — 한화호텔앤드리조트(주) 설악사업본부 조세 경정청구 예비검토의견서 (본문)</span>
+        <span>- 1 / 8 -</span>
+      </div>
+    </div>
+
+    <!-- ==================== 2페이지: 본문 - 핵심 필지·건축물 1차 진단 및 5대 쟁점 총괄 ==================== -->
+    <div class="a4-page">
+      <div class="doc-top-bar">
+        <div class="org-name">제이디비컨설팅 주식회사 · 조세환급컨설팅본부</div>
+        <div class="doc-class">문서번호: 제2026-설악-경정-01호</div>
+      </div>
+
+      <div class="section-title">4. 설악사업본부 주요 고액 필지·건축물 1차 정밀 추출 내역</div>
+      <p>
+        제출된 2026년도 과세내역서 5종에서 지목 분류 오류 및 용도지수·중과세율 오류 가능성이 높은 핵심 물건을 우선 추출한 결과는 다음과 같습니다.
+      </p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 19%;">소재지 및 지번</th>
+            <th style="width: 14%;">지목 / 용도</th>
+            <th style="width: 15%;">면적 / 과표규모</th>
+            <th style="width: 18%;">현행 과세유형</th>
+            <th style="width: 34%;">정밀 진단 의견 및 경정청구 방향</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-bold">고성군 토성면<br>신평리 93-3</td>
+            <td class="text-center">임야(05)<br>(골프장 권역)</td>
+            <td class="text-right">8,177.0㎡<br>(과표 약 12.7억)</td>
+            <td class="text-center"><span class="badge badge-red">종합합산(01)</span><br>종부세 합산 대상</td>
+            <td>설악프라자CC 사업계획승인상 <strong>원형보전지</strong> 해당 여부 대사 ➔ 분리과세(03, 0.2%) 전환 및 종부세 전액 환급</td>
+          </tr>
+          <tr>
+            <td class="font-bold">고성군 토성면<br>신평리 93-4</td>
+            <td class="text-center">임야(05)<br>(골프장 권역)</td>
+            <td class="text-right">17,956.0㎡<br>(과표 약 25.3억)</td>
+            <td class="text-center"><span class="badge badge-red">종합합산(01)</span><br>종부세 합산 대상</td>
+            <td>대면적 임야 필지로 환경영향평가상 보존임야·완충녹지 확인 ➔ 분리과세(03) 전환 시 최고 환급 효과 발생</td>
+          </tr>
+          <tr>
+            <td class="font-bold">고성군 토성면<br>원암리 일대 필지</td>
+            <td class="text-center">임야·잡종지<br>(골프장 외곽)</td>
+            <td class="text-right">다수 필지 합산<br>(과세세액 상위)</td>
+            <td class="text-center"><span class="badge badge-red">종합(01)/별도(02)</span></td>
+            <td>원형보전지 분리과세(03) 및 공중 통행 사도·구거 비과세 면적 분리 감액</td>
+          </tr>
+          <tr>
+            <td class="font-bold">속초시 장사동<br>11번지</td>
+            <td class="text-center">유원지·임야<br>(초대형 필지)</td>
+            <td class="text-right">총 430,446.0㎡<br>(과표 약 119.6억)</td>
+            <td class="text-center"><span class="badge badge-amber">분할과세 혼재</span><br>(분리·별도·종합)</td>
+            <td>별도합산(125,818㎡)·종합합산(3,209㎡) 분할 기준 검증 ➔ 유원지 시설부지·원형보전지 분리과세(03) 확대</td>
+          </tr>
+          <tr>
+            <td class="font-bold">속초시 노학동<br>1006-8, 1011-8 외</td>
+            <td class="text-center">대지·도로·구거<br>(워터피아·숙소)</td>
+            <td class="text-right">대면적 부속토지</td>
+            <td class="text-center"><span class="badge badge-red">종합·별도 혼재</span></td>
+            <td>워터피아·콘도 효용제공 토지 별도합산 전환 및 지목 도로(14)·구거(12) 비과세 감액</td>
+          </tr>
+          <tr>
+            <td class="font-bold">속초시 장사동<br>24-1 및 24번지</td>
+            <td class="text-center">콘도·워터피아<br>(1982~89 신축)</td>
+            <td class="text-right">구분소유 전 호실<br>및 부대시설</td>
+            <td class="text-center"><span class="badge badge-red">소방분 중과 /<br>신축연도 상향</span></td>
+            <td>소방분 지역자원시설세 300% 중과 취소, 최초 신축연도 잔존가치율 원복, 지하 기계실·창고 용도지수 하향</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 5. 5대 핵심쟁점 정밀 검토 요약 -->
+      <div class="section-title">5. 한화호텔앤드리조트 전사 표준 「5대 핵심쟁점」 적용 요약 (상세 내역 별첨 수록)</div>
+      <p>
+        거제사업장 등 타 사업장 경정청구 성공 사례를 기반으로 수립된 <strong>5대 핵심쟁점(1순위~5순위)</strong>을 설악사업본부에 동일하게 적용하며, 각 쟁점별 법령·대법원 판례·환급 가능성·현장 확인 사항 및 필수 증빙서류는 <strong>[별첨 1] ~ [별첨 5]</strong>에 정밀 수록하였습니다.
+      </p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 11%;">우선순위</th>
+            <th style="width: 25%;">5대 핵심쟁점 명칭</th>
+            <th style="width: 24%;">핵심 법령 및 대표 판례</th>
+            <th style="width: 22%;">설악사업본부 적용 타겟</th>
+            <th style="width: 18%;">환급 가능성</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-center font-bold"><span class="badge badge-red">1순위</span></td>
+            <td class="font-bold">종합합산 토지의<br>별도합산 전환</td>
+            <td>지방세법 §106①2, 시행령 §101<br><strong>대법원 2026두30351</strong></td>
+            <td>장사동·노학동 배율 초과(0107) 및 인접 잡종지(0108) 필지</td>
+            <td class="text-center font-bold" style="color:#15803D;">매우 높음<br>(재산세+종부세)</td>
+          </tr>
+          <tr>
+            <td class="text-center font-bold"><span class="badge badge-red">2순위</span></td>
+            <td class="font-bold">소방분 지역자원시설세<br>300% 중과 취소</td>
+            <td>지방세법 §146②·③, 시행령 §138<br><strong>대법원 2018두36523</strong></td>
+            <td>장사동 24-1·24 콘도 구분호실 및 워터피아·부대시설</td>
+            <td class="text-center font-bold" style="color:#15803D;">매우 높음<br>(초과세액 전액)</td>
+          </tr>
+          <tr>
+            <td class="text-center font-bold"><span class="badge badge-blue">3순위</span></td>
+            <td class="font-bold">임야·원형보전지 분리과세<br>및 비과세 원복</td>
+            <td>지방세법 §106①3, §109③1<br><strong>대법원 2017두51310</strong></td>
+            <td>고성 신평리 93-3·93-4, 원암리, 속초 장사동 11 임야·사도</td>
+            <td class="text-center font-bold" style="color:#15803D;">최상 (핵심)<br>(종부세 연쇄환급)</td>
+          </tr>
+          <tr>
+            <td class="text-center font-bold"><span class="badge badge-blue">4순위</span></td>
+            <td class="font-bold">건축물 용도지수·잔존가치율<br>및 가감산율 누락 검증</td>
+            <td>지방세법 시행령 §4, 조정기준<br><strong>대법원 2019두44218</strong></td>
+            <td>1982~89년 신축 건물 리모델링 연도 상향 및 지하·유휴시설</td>
+            <td class="text-center font-bold" style="color:#1D4ED8;">높음<br>(시가표준 감액)</td>
+          </tr>
+          <tr>
+            <td class="text-center font-bold"><span class="badge badge-amber">5순위</span></td>
+            <td class="font-bold">시설물 과세 적격성 정정<br>및 수시분 소급 검증</td>
+            <td>지방세법 §6, 시행령 §5·§6<br><strong>대법원 2016두55421</strong></td>
+            <td>워터피아 설비·구축물 이중과세 및 장사동 24 수시분 가산세</td>
+            <td class="text-center font-bold" style="color:#1D4ED8;">중상<br>(이중과세 제거)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="page-footer">
+        <span>제이디비컨설팅(주) — 한화호텔앤드리조트(주) 설악사업본부 조세 경정청구 예비검토의견서 (본문)</span>
+        <span>- 2 / 8 -</span>
+      </div>
+    </div>
+
+    <!-- ==================== 3페이지: 본문 - 추진 일정, 결론 및 서명란 ==================== -->
+    <div class="a4-page">
+      <div class="doc-top-bar">
+        <div class="org-name">제이디비컨설팅 주식회사 · 조세환급컨설팅본부</div>
+        <div class="doc-class">문서번호: 제2026-설악-경정-01호</div>
+      </div>
+
+      <div class="section-title">6. 단계별 경정청구 추진 로드맵 및 실행 일정</div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 15%;">추진 단계</th>
+            <th style="width: 15%;">소요 기간</th>
+            <th style="width: 42%;">주요 수행 업무 내용</th>
+            <th style="width: 28%;">산출물 및 관련 기관</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-bold text-center">1단계<br>기초 대장·도면 대사</td>
+            <td class="text-center">착수 후<br>1 ~ 2주</td>
+            <td>고성군(신평리·원암리)·속초시(장사동·노학동) 토지이용계획확인원, 골프장·유원지 사업계획승인도면(원형보전지 구적도), 건축물대장(총괄표제부·전유부) 및 리모델링 공사 내역 전수 대사</td>
+            <td>필지별·호실별 과세오류 추출 명세서 (한화 설악사업본부 협조)</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-center">2단계<br>현장 실사 및 채증</td>
+            <td class="text-center">착수 후<br>3주 차</td>
+            <td>설악 쏘라노·워터피아·설악프라자CC 현장 방문을 통한 원형보전지 경계, 일반 공중 통행 사도(私道), 방화구획 및 소방시설 완비 현황, 지하 기계실·폐쇄 유휴시설 실사 및 사진 채증</td>
+            <td>현장 현황 사진대지 및 지적도·항공사진 중첩 도면</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-center">3단계<br>환급세액 확정 및<br>지방세 경정청구</td>
+            <td class="text-center">착수 후<br>4 ~ 5주</td>
+            <td>최근 5개년(2021~2025년) 및 2026년 귀속분 환급세액 정밀 산출 후 속초시장 및 고성군수 대상 정식 「지방세 경정청구서」 및 「과세유형 직권경정 의견서」 접수·세무과 대면 소명</td>
+            <td>지방세 경정청구서 패키지 (속초시청·고성군청 세무과)</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-center">4단계<br>국세(종부세) 연동<br>경정청구 및 환급</td>
+            <td class="text-center">지방세 결정<br>통지 즉시</td>
+            <td>지자체의 과세유형 변경(종합합산 ➔ 별도합산·분리과세·비과세) 결정통지서 수령 즉시 관할 세무서 대상 최근 5개년 종합부동산세(농어촌특별세 포함) 연동 경정청구 일괄 접수 및 환급금 수령</td>
+            <td>종합부동산세 경정청구서 및 환급결정통지서 (관할 세무서)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="section-title">7. 종합 검토 결론 및 의뢰사 협조 요청</div>
+      <p>
+        한화호텔앤드리조트(주) 설악사업본부는 업력 40년 이상의 노후 건축물과 대규모 골프장·유원지 임야를 동시에 보유하고 있어, 단순 세율 오류를 넘어 <strong>지목·용도지수·소방분 중과·신축연도 상향·종합부동산세 연동 환급</strong>까지 전방위적인 조세 경정청구 여력이 매우 큰 사업장입니다.
+      </p>
+      <p>
+        당사는 거제사업장 등 한화호텔앤드리조트 타 사업장의 정밀 검토 노하우와 최신 대법원 판례(<code>2026두30351</code> 등) 논리를 완벽히 적용하여, <strong>[별첨 1] ~ [별첨 5]의 5대 핵심쟁점별 입증 패키지</strong>를 신속히 완성하겠습니다. 원활한 1단계 자료 대사를 위하여 설악사업본부 시설·총무팀의 인허가 도면 및 건축물대장 열람 협조를 요청드립니다.
+      </p>
+
+      <div class="callout-box">
+        <span class="callout-title">▶ 별첨 구성 안내 (본문 후면 수록 — 5대 핵심쟁점 정밀 분석서)</span>
+        <strong>[별첨 1]</strong> 1순위 쟁점: 종합합산 토지의 별도합산 전환 (대법원 2026두30351 판례 및 배율 검증)<br>
+        <strong>[별첨 2]</strong> 2순위 쟁점: 소방분 지역자원시설세 300% 중과 취소 (화재위험건축물 중과 배제 논리)<br>
+        <strong>[별첨 3]</strong> 3순위 쟁점: 임야 및 골프장·유원지 원형보전지의 분리과세(0.2%) 전환 및 비과세 원복<br>
+        <strong>[별첨 4]</strong> 4순위 쟁점: 건축물 용도지수·잔존가치율 오류 시정 및 가감산율 누락 검증<br>
+        <strong>[별첨 5]</strong> 5순위 쟁점: 시설물(구축물·설비) 과세 적격성 정정 및 수시분 소급 부과 검증
+      </div>
+
+      <!-- 하단 서명 및 의뢰사·수행기관 고정 마스터 블록 -->
+      <div class="doc-footer-sign">
+        <div class="sign-date">2026년 12월 07일</div>
+        <div class="sign-grid">
+          <div class="sign-box">
+            <strong>[납세의무자 / 의뢰사]</strong><br>
+            법인명: <strong>한화호텔앤드리조트 주식회사</strong><br>
+            대표이사: <strong>김 형 조</strong><br>
+            사업자등록번호: <strong>101-81-30747</strong><br>
+            대상사업장: 설악사업본부 (속초시·고성군)
+          </div>
+          <div class="sign-box">
+            <strong>[컨설팅 수행기관 / 세무대리]</strong><br>
+            법인명: <strong>제이디비컨설팅 주식회사</strong><br>
+            대표이사: <strong>이 진 영</strong> <span class="seal-box">(인)</span><br>
+            사업자등록번호: <strong>383-86-02625</strong><br>
+            주소: 경기도 여주시 세종로 255, 102동 902호
+          </div>
+        </div>
+        <div class="recipient-line">한화호텔앤드리조트 주식회사 (재무·세무팀 / 설악사업본부) &nbsp;귀 중</div>
+      </div>
+
+      <div class="page-footer">
+        <span>제이디비컨설팅(주) — 한화호텔앤드리조트(주) 설악사업본부 조세 경정청구 예비검토의견서 (본문)</span>
+        <span>- 3 / 8 -</span>
+      </div>
+    </div>
+
+    <!-- ==================== 4페이지: [별첨 1] 1순위 핵심쟁점 ==================== -->
+    <div class="a4-page">
+      <div class="doc-top-bar">
+        <div class="org-name">제이디비컨설팅 주식회사 · 5대 핵심쟁점 정밀 별첨</div>
+        <div class="doc-class">한화호텔앤드리조트(주) 설악사업본부 [별첨 1]</div>
+      </div>
+
+      <div class="annex-header">
+        <div>
+          <span class="annex-tag">별첨 1</span>
+          <span class="annex-title-text">핵심쟁점 ① : 종합합산 토지(0107·0108)의 별도합산(0201) 전환</span>
+        </div>
+        <div class="annex-priority">환급 우선순위: 1순위</div>
+      </div>
+
+      <div class="subsection-title">1. 쟁점 개요 및 설악사업본부 과세 현황</div>
+      <p>
+        속초시 장사동(<code>11번지</code>, <code>24번지</code> 일대) 및 노학동(<code>1006-8</code>, <code>1011-8</code> 일대), 고성군 토성면 일대 리조트·워터피아·골프장 부속토지 중 지목이 잡종지(<code>28</code>)·임야(<code>05</code>)·유원지(<code>23</code>)로 되어 있거나 건축물 바닥면적 배율을 초과(<code>0107</code>) 또는 공부상 지목과 다르게 직권 분류(<code>0108</code>)되어 <strong>종합합산과세대상</strong>으로 부과된 필지들을 <strong>별도합산과세대상(0201)</strong>으로 전환하는 쟁점입니다.
+      </p>
+
+      <div class="subsection-title">2. 관련 법령 및 최신 대법원 판례 근거</div>
+      <ul class="styled-list">
+        <li><strong>「지방세법」 제106조 제1항 제2호 가목 및 제3항:</strong> 건축물의 부속토지로서 대통령령으로 정하는 기준면적 이내의 토지는 별도합산과세대상으로 하며, 재산세 과세대상 물건이 공부상 등재 현황과 사실상의 현황이 다른 경우에는 <strong>사실상의 현황</strong>에 따라 재산세를 부과합니다.</li>
+        <li><strong>「지방세법 시행령」 제101조 제1항·제2항 및 제119조:</strong> 건축물 부속토지 기준면적 산정 시 용도지역별 적용배율(자연녹지·계획관리·보전관리지역 등 3배~7배)을 정확히 적용하여야 하며, 리조트 단지 전체의 총괄 건축물 바닥면적을 기준으로 부속토지 범위를 산정해야 합니다.</li>
+      </ul>
+      <div class="callout-box">
+        <span class="callout-title">▶ 핵심 대법원 판례 — 대법원 2026. 6. 25. 선고 2026두30351(병합) 판결 / 대법원 2015두49320 판결</span>
+        "토지가 건축물과 별개 필지이거나 도로·하천 등을 사이에 두고 물리적으로 떨어져 있더라도, 형식적 필지 구분이 아닌 <strong>실질적 이용현황을 종합·객관적으로 판단하여 건축물의 효용과 편익에 제공되고 있다면</strong> 지방세법상 별도합산과세대상인 <strong>'건축물의 부속토지'</strong>에 해당한다. 또한 리조트 본관과 동일한 개별공시지가 단가를 적용하면서 과세유형만 잡종지(종합합산)로 분류하는 것은 실질과세 원칙에 반한다."
+      </div>
+
+      <div class="subsection-title">3. 설악사업본부 적용 논리 및 환급 가능성 분석</div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 22%;">구분</th>
+            <th style="width: 39%;">과세관청 처분 (오류 내역)</th>
+            <th style="width: 39%;">경정청구 정정 논리 및 기대효과</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-bold">필지별 배율 및<br>지목 분류 오류</td>
+            <td>지상 건축물이 없는 인접 필지를 개별 필지 단위로 끊어 나대지·잡종지(종합합산 0108)로 과세</td>
+            <td>설악 쏘라노·워터피아·클럽하우스와 단일 사업장을 이루는 진입로·주차장·조경·산책로·완충녹지는 모두 <strong>건축물 부속토지(별도합산 0201)</strong>로 통합 산정</td>
+          </tr>
+          <tr>
+            <td class="font-bold">지방세 및 국세<br>환급 가능성</td>
+            <td>재산세 누진세율(0.2~0.5%) 부과 및 종합부동산세 합산(과표 5억 초과 시 1.0~3.0% 중과)</td>
+            <td><strong>[환급 가능성: 매우 높음]</strong> 재산세 세율 인하 차액 환급은 물론, 별도합산 전환 시 종부세 공제금액(80억 원) 적용으로 <strong>최근 5개년 종합부동산세 전액 환급</strong> 가능</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="subsection-title">4. 현장 확인 사항 및 필수 증빙서류 목록</div>
+      <div class="callout-box-green">
+        <span class="callout-title">✔ 현장 실사 확인 사항 및 제출 필수 증빙서류</span>
+        <strong>[현장 확인 사항]</strong> ① 쟁점 필지와 리조트 본관·워터피아 간의 물리적 연결성 및 투숙객 동선 확인 ② 조경시설, 야외 휴게공간, 옥외 주차장, 진입도로, 안전펜스 설치 현황 ③ 타 용도(무단 경작·외부 임대 등) 전용 여부 확인<br>
+        <strong>[필수 증빙서류]</strong> ① 설악 쏘라노·워터피아·설악프라자CC 전체 배치도 및 지적도 중첩 도면 ② 토지이용계획확인원 및 용도지역별 적용배율 산출 내역서 ③ 쟁점 필지별 현장 현황 사진대지 및 항공사진 ④ 건축물대장 총괄표제부(바닥면적 합계 증빙)
+      </div>
+
+      <div class="page-footer">
+        <span>제이디비컨설팅(주) — 한화호텔앤드리조트(주) 설악사업본부 [별첨 1] 1순위 핵심쟁점 정밀 검토</span>
+        <span>- 4 / 8 -</span>
+      </div>
+    </div>
+
+    <!-- ==================== 5페이지: [별첨 2] 2순위 핵심쟁점 ==================== -->
+    <div class="a4-page">
+      <div class="doc-top-bar">
+        <div class="org-name">제이디비컨설팅 주식회사 · 5대 핵심쟁점 정밀 별첨</div>
+        <div class="doc-class">한화호텔앤드리조트(주) 설악사업본부 [별첨 2]</div>
+      </div>
+
+      <div class="annex-header">
+        <div>
+          <span class="annex-tag">별첨 2</span>
+          <span class="annex-title-text">핵심쟁점 ② : 소방분 지역자원시설세 300%(200%) 중과 취소</span>
+        </div>
+        <div class="annex-priority">환급 우선순위: 2순위</div>
+      </div>
+
+      <div class="subsection-title">1. 쟁점 개요 및 설악사업본부 과세 현황</div>
+      <p>
+        속초시 장사동 <code>24-1</code>(설악 쏘라노 및 구관)과 장사동 <code>24</code>(콘도 및 워터피아·부대시설)의 건축물분 재산세 고지 내역에서 함께 부과되는 <strong>지역자원시설세(소방분)</strong>가 표준세율(0.04%~0.12%)이 아닌 <strong>화재위험건축물 중과세율(표준세율의 200% 또는 300%)</strong>로 일괄 부과된 오류를 적발하여 초과 납부 세액을 환급받는 쟁점입니다.
+      </p>
+
+      <div class="subsection-title">2. 관련 법령 및 대법원 판례·조세심판원 결정례</div>
+      <ul class="styled-list">
+        <li><strong>「지방세법」 제146조 제2항 제2호 및 제3항:</strong> 저유장, 주유소, 정유소, 백화점, 호텔, 콘도미니엄 등 대통령령으로 정하는 화재위험건축물에 대하여는 표준세율의 100분의 200 또는 100분의 300을 적용하되, <strong>과세기준일 현재 실제 사용 용도와 방화구획·구분소유 여부</strong>에 따라 중과 대상을 엄격히 한정합니다.</li>
+        <li><strong>「지방세법 시행령」 제138조 제1항:</strong> 4층 이상 10층 이하 건축물(200% 중과) 및 11층 이상 건축물(300% 중과) 중 숙박시설(호텔·콘도)에 해당하더라도, <strong>구분소유된 개별 호실의 전용면적·층수 기준</strong> 및 <strong>비숙박 부대시설(기계실·창고·워터피아·저층 부속동)</strong>에 대해서는 고층 숙박시설 중과세율을 확대 적용할 수 없습니다.</li>
+      </ul>
+      <div class="callout-box">
+        <span class="callout-title">▶ 핵심 판례 및 결정례 — 대법원 2018두36523 판결 / 조심 2020지1452 결정</span>
+        "조세법률주의 원칙상 중과세율 적용 요건은 엄격하게 해석하여야 하며, 하나의 단지 내에 여러 동의 건축물이 존재하거나 구분소유권이 성립된 콘도미니엄의 경우, <strong>11층 이상 고층동에 적용되는 300% 중과세율을 저층동(10층 이하), 지하층 부속시설(기계실·주차장), 비숙박 체육·수영시설(워터피아)에까지 일괄 확대 적용하여 부과한 처분은 위법</strong>하다."
+      </div>
+
+      <div class="subsection-title">3. 설악사업본부 적용 논리 및 환급 가능성 분석</div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 22%;">검증 대상 시설</th>
+            <th style="width: 39%;">과세관청 처분 (중과 오류)</th>
+            <th style="width: 39%;">경정청구 정정 논리 및 기대효과</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-bold">저층 콘도동(10층 이하)<br>및 지하 부속시설</td>
+            <td>단지 내 최고층수(11층 이상)를 기준으로 전 동·전 호실에 300% 중과세율 일괄 적용</td>
+            <td>동별·층별 건축물대장 기준 10층 이하 동은 200%로 감액, 지하 기계실·창고·관리사무소·식당 등 비숙박 면적은 <strong>일반 표준세율(100%)</strong>로 환원</td>
+          </tr>
+          <tr>
+            <td class="font-bold">설악 워터피아 및<br>독립 부대시설동</td>
+            <td>콘도 부속시설이라는 이유로 숙박시설(화재위험건축물) 300% 중과세율 적용</td>
+            <td>워터피아(수영장·온천시설)는 화재위험이 극히 낮은 수중·체육시설로서 중과 대상 제외 ➔ <strong>[환급 가능성: 매우 높음] 중과 초과분(200%p) 전액 환급</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="subsection-title">4. 현장 확인 사항 및 필수 증빙서류 목록</div>
+      <div class="callout-box-green">
+        <span class="callout-title">✔ 현장 실사 확인 사항 및 제출 필수 증빙서류</span>
+        <strong>[현장 확인 사항]</strong> ① 각 동별 실제 지상 층수(10층 이하 vs 11층 이상) 및 방화구획 분리 여부 ② 지하층(기계실·보일러실·창고·세탁실·직원휴게실) 및 저층부 식음·부대시설의 실제 이용 현황 ③ 워터피아 건물과 콘도 본관 간의 구조적 분리 여부<br>
+        <strong>[필수 증빙서류]</strong> ① 장사동 24-1·24 전체 건축물대장(표제부 및 층별·호실별 전유부) ② 건축물 층별 평면도 및 방화구획 도면 ③ 소방시설 완비증명서 및 화재안전점검 필증 ④ 2021~2026년 지역자원시설세 과세내역 상세 명세서
+      </div>
+
+      <div class="page-footer">
+        <span>제이디비컨설팅(주) — 한화호텔앤드리조트(주) 설악사업본부 [별첨 2] 2순위 핵심쟁점 정밀 검토</span>
+        <span>- 5 / 8 -</span>
+      </div>
+    </div>
+
+    <!-- ==================== 6페이지: [별첨 3] 3순위 핵심쟁점 ==================== -->
+    <div class="a4-page">
+      <div class="doc-top-bar">
+        <div class="org-name">제이디비컨설팅 주식회사 · 5대 핵심쟁점 정밀 별첨</div>
+        <div class="doc-class">한화호텔앤드리조트(주) 설악사업본부 [별첨 3]</div>
+      </div>
+
+      <div class="annex-header">
+        <div>
+          <span class="annex-tag">별첨 3</span>
+          <span class="annex-title-text">핵심쟁점 ③ : 임야·원형보전지 분리과세(0.2%) 전환 및 비과세 원복</span>
+        </div>
+        <div class="annex-priority">환급 우선순위: 3순위 (종부세 연쇄환급)</div>
+      </div>
+
+      <div class="subsection-title">1. 쟁점 개요 및 설악사업본부 과세 현황</div>
+      <p>
+        고성군 토성면 신평리(<code>93-3</code> 8,177㎡, <code>93-4</code> 17,956㎡ 등) 및 원암리 일대 설악프라자CC 골프장 권역 임야와 속초시 장사동(<code>11번지</code> 430,446㎡ 중 일부) 유원지 권역 임야가 <strong>종합합산(01)</strong> 또는 <strong>별도합산(02)</strong>으로 과세되고 있으며, 장사동·노학동 일대 지목 <strong>도로(14)·구거(12)·하천</strong> 부지가 과세대상에 혼입된 오류를 시정하는 쟁점입니다.
+      </p>
+
+      <div class="subsection-title">2. 관련 법령 및 대법원 판례·심판례</div>
+      <ul class="styled-list">
+        <li><strong>「지방세법」 제106조 제1항 제3호 및 동법 시행령 제102조 제5항:</strong> 「체육시설의 설치·이용에 관한 법률」에 따른 회원제 골프장 및 「관광진흥법」에 따른 유원지 조성사업 시 환경영향평가·인허가 조건에 따라 의무적으로 원형을 보존하는 <strong>원형보전지(임야)</strong>와 산지관리법상 공익용 산지는 <strong>분리과세대상(03, 단일세율 0.2%)</strong>에 해당합니다.</li>
+        <li><strong>「지방세법」 제109조 제3항 제1호 및 동법 시행령 제108조:</strong> 일반 공중의 자유로운 통행에 제공될 목적으로 개설한 사도(私道), 공공용 하천·제방·구거 및 실제 분묘가 존치 중인 묘지(<code>27</code>)는 <strong>재산세 전액 비과세 대상</strong>입니다.</li>
+      </ul>
+      <div class="callout-box">
+        <span class="callout-title">▶ 핵심 판례 및 심판례 — 대법원 2017두51310 판결 / 조심 2016지1045 · 조심 2021지0892 결정</span>
+        "골프장 또는 유원지 조성사업의 사업계획승인 및 환경영향평가 협의 내용에 따라 개발이 제한되고 원형대로 보존하여야 하는 <strong>원형보전지 임야는 골프장 회원제 원형보전지 분리과세(0.2%) 대상</strong>에 해당하며, 불특정 다수인 및 인근 주민의 통행이 제한 없이 허용되는 진입도로(사도)와 공공용 구거 부지는 재산세 비과세 대상이므로 과세대상에서 제외하여야 한다."
+      </div>
+
+      <div class="subsection-title">3. 설악사업본부 적용 논리 및 환급 가능성 분석</div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 22%;">구분</th>
+            <th style="width: 39%;">과세관청 처분 (오류 내역)</th>
+            <th style="width: 39%;">경정청구 정정 논리 및 기대효과</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-bold">골프장·유원지<br>원형보전지 임야</td>
+            <td>고성 신평리 93-3·93-4, 원암리, 속초 장사동 11 임야를 종합합산(01)으로 부과</td>
+            <td>인허가 도면(원형보전지 구적도) 대사를 통해 <strong>분리과세(03, 0.2%)</strong> 전환 ➔ 재산세 차액 환급 + <strong>종부세 과세대상 완전 제외</strong></td>
+          </tr>
+          <tr>
+            <td class="font-bold">공중 통행 사도·<br>하천·구거 부지</td>
+            <td>장사동 24·노학동 일대 도로(14)·구거(12) 지목 필지를 유원지·콘도 부지에 합산 과세</td>
+            <td>차단기 없이 일반 차량·주민이 자유 통행하는 도로 및 하천·구거 면적 <strong>전액 비과세(0%)</strong> 경정 ➔ 최근 5개년 재산세·종부세 전액 환급</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="subsection-title">4. 현장 확인 사항 및 필수 증빙서류 목록</div>
+      <div class="callout-box-green">
+        <span class="callout-title">✔ 현장 실사 확인 사항 및 제출 필수 증빙서류</span>
+        <strong>[현장 확인 사항]</strong> ① 고성 신평리·원암리 및 속초 장사동 11번지 원형보전지 경계(자연림 상태 유지 및 인위적 훼손 부재 확인) ② 장사동·노학동 도로(14)·구거(12) 필지의 일반인·차량 자유 통행 여부(차단기·통행료 징수 부재 확인)<br>
+        <strong>[필수 증빙서류]</strong> ① 설악프라자CC 및 설악 유원지 최초·변경 사업계획승인서 및 <strong>원형보전지 구적도(지적중첩도)</strong> ② 환경영향평가 협의서 사본 ③ 산지이용구분도 및 토지이용계획확인원 ④ 사도·구거 현황 사진 및 시내버스·일반차량 통행 증빙 자료
+      </div>
+
+      <div class="page-footer">
+        <span>제이디비컨설팅(주) — 한화호텔앤드리조트(주) 설악사업본부 [별첨 3] 3순위 핵심쟁점 정밀 검토</span>
+        <span>- 6 / 8 -</span>
+      </div>
+    </div>
+
+    <!-- ==================== 7페이지: [별첨 4] 4순위 핵심쟁점 ==================== -->
+    <div class="a4-page">
+      <div class="doc-top-bar">
+        <div class="org-name">제이디비컨설팅 주식회사 · 5대 핵심쟁점 정밀 별첨</div>
+        <div class="doc-class">한화호텔앤드리조트(주) 설악사업본부 [별첨 4]</div>
+      </div>
+
+      <div class="annex-header">
+        <div>
+          <span class="annex-tag">별첨 4</span>
+          <span class="annex-title-text">핵심쟁점 ④ : 건축물 용도지수·잔존가치율 오류 및 가감산율 누락 검증</span>
+        </div>
+        <div class="annex-priority">환급 우선순위: 4순위</div>
+      </div>
+
+      <div class="subsection-title">1. 쟁점 개요 및 설악사업본부 과세 현황</div>
+      <p>
+        속초시 장사동 <code>24-1</code>(1982~1983년 신축) 및 장사동 <code>24</code>(1989년 신축) 콘도미니엄과 부대시설은 경과연수가 37~44년에 달하는 노후 건축물입니다. 그럼에도 과세내역서상 일부 동·호실의 신축연도가 리모델링 시점(예: 2011년 등)으로 임의 상향되어 잔존가치율이 과다 산정되었거나, 지하 기계실·창고·폐쇄 유휴시설에 고율의 숙박시설 용도지수가 적용되고 <strong>가감산율 특례(감액)</strong>가 누락된 오류를 시정하는 쟁점입니다.
+      </p>
+
+      <div class="subsection-title">2. 관련 법령 및 대법원 판례·심판례</div>
+      <ul class="styled-list">
+        <li><strong>「지방세법」 제4조 제2항 및 동법 시행령 제4조 제1항:</strong> 건축물의 시가표준액은 건물신축가격기준액에 구조지수·용도지수·위치지수와 <strong>경과연수별 잔존가치율</strong>을 곱하고, 여기에 <strong>가감산율(특수설비·유휴시설·구조적 결함 등)</strong>을 적용하여 산정합니다.</li>
+        <li><strong>행정안전부 「건축물 시가표준액 조정기준」:</strong> 증축·개축에 해당하지 않는 단순 대수선 또는 인테리어 개보수(객실 마감재·가구 교체 등)는 신축연도를 재산정할 수 없으며, 최초 신축연도 기준의 <strong>최저 잔존가치율(철근콘크리트조 기준 10~20%)</strong>을 그대로 유지하여야 합니다.</li>
+      </ul>
+      <div class="callout-box">
+        <span class="callout-title">▶ 핵심 판례 및 결정례 — 대법원 2019두44218 판결 / 조심 2019지2104 결정</span>
+        "건축물의 내·외부 마감재 교체나 설비 보수 등 리모델링 공사를 시행하였더라도 기존 건축물의 주요 구조부를 해체하여 새로 축조한 개축에 해당하지 않는 이상, 과세관청이 <strong>리모델링 준공연도를 새로운 신축연도로 보아 경과연수별 잔존가치율을 상향 산정한 것은 시가표준액 산정기준에 위배되어 위법</strong>하다. 또한 지하 기계실·창고 등 부속용도 면적은 주용도와 구분하여 해당 용도지수를 적용하여야 한다."
+      </div>
+
+      <div class="subsection-title">3. 설악사업본부 적용 논리 및 환급 가능성 분석</div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 22%;">검증 항목</th>
+            <th style="width: 39%;">과세관청 처분 (산정 오류)</th>
+            <th style="width: 39%;">경정청구 정정 논리 및 기대효과</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-bold">신축연도 상향 및<br>잔존가치율 오류</td>
+            <td>1982~1989년 신축 건물의 2011년 리모델링을 사유로 신축연도를 2011년으로 상향 적용</td>
+            <td>건축물대장상 변동내역(단순 대수선·용도변경) 입증 ➔ <strong>최초 신축연도(1982·1983·1989년) 기준 최저 잔존가치율(10~20%)</strong> 원복</td>
+          </tr>
+          <tr>
+            <td class="font-bold">부속시설 용도지수 및<br>유휴시설 가감산율</td>
+            <td>지하 기계실·창고·주차장·폐쇄된 구관 부대시설에 콘도 숙박시설 용도지수 일괄 적용</td>
+            <td>부속용도별 저율 용도지수 분리 적용 및 미사용·폐쇄 시설에 대한 <strong>가감산율 특례(-25% 등)</strong> 반영 ➔ 재산세·지역자원시설세·교육세 동반 환급</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="subsection-title">4. 현장 확인 사항 및 필수 증빙서류 목록</div>
+      <div class="callout-box-green">
+        <span class="callout-title">✔ 현장 실사 확인 사항 및 제출 필수 증빙서류</span>
+        <strong>[현장 확인 사항]</strong> ① 2011년 등 리모델링 구간의 주요 구조부(기둥·내력벽·보·지붕틀) 존치 여부 확인 ② 지하 기계실·전기실·보일러실·창고·주차장의 실제 면적 및 용도 ③ 영업 중단·폐쇄된 노후 구관 부대시설 현황<br>
+        <strong>[필수 증빙서류]</strong> ① 장사동 24-1·24 건축물대장(변동사항 전부 포함) ② 리모델링 공사 도급계약서, 준공내역서 및 대수선 허가(신고)필증 ③ 층별 용도 구적표 및 폐쇄·유휴 시설 현장 사진대지
+      </div>
+
+      <div class="page-footer">
+        <span>제이디비컨설팅(주) — 한화호텔앤드리조트(주) 설악사업본부 [별첨 4] 4순위 핵심쟁점 정밀 검토</span>
+        <span>- 7 / 8 -</span>
+      </div>
+    </div>
+
+    <!-- ==================== 8페이지: [별첨 5] 5순위 핵심쟁점 ==================== -->
+    <div class="a4-page">
+      <div class="doc-top-bar">
+        <div class="org-name">제이디비컨설팅 주식회사 · 5대 핵심쟁점 정밀 별첨</div>
+        <div class="doc-class">한화호텔앤드리조트(주) 설악사업본부 [별첨 5]</div>
+      </div>
+
+      <div class="annex-header">
+        <div>
+          <span class="annex-tag">별첨 5</span>
+          <span class="annex-title-text">핵심쟁점 ⑤ : 시설물(구축물·설비) 과세 적격성 정정 및 수시분 소급 검증</span>
+        </div>
+        <div class="annex-priority">환급 우선순위: 5순위</div>
+      </div>
+
+      <div class="subsection-title">1. 쟁점 개요 및 설악사업본부 과세 현황</div>
+      <p>
+        설악 워터피아 물놀이 시설·수처리 배관·조경 구축물·야외 부대설비 중 <strong>지방세법상 과세대상 시설물(구축물·부대설비) 요건을 충족하지 못하거나 건축물 시가표준액에 이미 반영되어 이중과세된 시설물</strong>을 과세대상에서 제외하고, 2026년 7월 수시 부과된 장사동 <code>24</code>(3동 전 호실 등) 2024~2025년 귀속분 소급 부과의 가산세 및 과세표준 적정성을 정정하는 쟁점입니다.
+      </p>
+
+      <div class="subsection-title">2. 관련 법령 및 대법원 판례·심판례</div>
+      <ul class="styled-list">
+        <li><strong>「지방세법」 제6조 제4호·제6호 및 동법 시행령 제5조·제6조:</strong> 재산세 과세대상인 시설물(구축물 및 건축물에 딸린 시설물)은 법령에 열거된 <strong>레저시설(수영장·스키장·골프장 코스 등), 저장시설, 도관시설, 급·배수시설 및 건축물과 일체를 이루는 승강기·냉난방·발전설비</strong>에 한정되며, 이동식 놀이기구·비열거 조경물·공정용 기계장치는 과세대상이 아닙니다.</li>
+        <li><strong>「지방세기본법」 제53조의2 및 제57조:</strong> 과세관청의 과세 누락·착오로 인해 추후 수시분으로 소급 부과하는 경우 납세의무자에게 의무 해태를 탓할 수 없는 정당한 사유가 있으므로 <strong>어떠한 가산세도 부과할 수 없으며</strong>, 소급 귀속연도 당시의 공정시장가액비율과 경과연수를 정확히 적용해야 합니다.</li>
+      </ul>
+      <div class="callout-box">
+        <span class="callout-title">▶ 핵심 판례 및 결정례 — 대법원 2016두55421 판결 / 조심 2022지0518 결정</span>
+        "건축물 본체의 효용을 높이기 위해 설치된 일반 배관·전기·위생설비는 이미 건축물 시가표준액(신축가격기준액)에 포함되어 평가되므로, 이를 <strong>독립된 시설물로 별도 과세하는 것은 명백한 이중과세로서 위법</strong>하다. 또한 법령에 열거되지 않은 워터파크 내 테마 조경물·이동식 물놀이 기구는 재산세 과세대상 구축물에 해당하지 않는다."
+      </div>
+
+      <div class="subsection-title">3. 설악사업본부 적용 논리 및 환급 가능성 분석</div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 22%;">검증 대상</th>
+            <th style="width: 39%;">과세관청 처분 (오류 내역)</th>
+            <th style="width: 39%;">경정청구 정정 논리 및 기대효과</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-bold">워터피아·골프장<br>시설물 이중과세</td>
+            <td>건축물 시가표준액에 포함된 부대설비 및 비열거 조경·놀이시설물을 별도 시설물로 과세</td>
+            <td>고정자산명세서와 재산세 시설물 과세대장 1:1 대사 ➔ <strong>이중과세 설비 및 비과세 구축물 과세표준 전액 삭제 환급</strong></td>
+          </tr>
+          <tr>
+            <td class="font-bold">장사동 24(3동 등)<br>2026.7. 수시 부과분</td>
+            <td>2024~2025년 귀속분을 2026년 7월 수시 부과하면서 세액 산정 및 가산세·감면 누락 발생</td>
+            <td>납세자 귀책 없는 소급 부과에 따른 가산세 전액 취소 및 2024·2025년 당시 공정시장가액비율·잔존가치율 재산정 감액</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="subsection-title">4. 현장 확인 사항 및 필수 증빙서류 목록</div>
+      <div class="callout-box-green">
+        <span class="callout-title">✔ 현장 실사 확인 사항 및 제출 필수 증빙서류</span>
+        <strong>[현장 확인 사항]</strong> ① 설악 워터피아 실내·외 물놀이 시설, 여과·정수 설비, 조경 구축물의 구조 및 고정 여부 ② 철거·멸실되었으나 과세대장에 잔존하는 노후 시설물 유무 ③ 장사동 24(3동) 구분소유 지분 변동 및 수시 부과 사유 확인<br>
+        <strong>[필수 증빙서류]</strong> ① 설악사업본부 회계상 유형자산(구축물·기계장치) 관리대장 ② 지방세 시설물 과세대장 상세 내역서 ③ 장사동 24(3동) 2026년 7월 수시분 납세고지서 및 부과내역서 ④ 노후 시설물 철거·폐기 증빙서류
+      </div>
+
+      <div class="page-footer">
+        <span>제이디비컨설팅(주) — 한화호텔앤드리조트(주) 설악사업본부 [별첨 5] 5순위 핵심쟁점 정밀 검토</span>
+        <span>- 8 / 8 -</span>
+      </div>
+    </div>
+
+  </div>
+
+<script>
+  let isEditable = false;
+
+  // 1. 브라우저 내 직접 편집 모드 토글
+  function toggleEdit() {
+    isEditable = !isEditable;
+    const root = document.getElementById('documentRoot');
+    const btn = document.getElementById('btnEdit');
+    const notice = document.getElementById('editNotice');
+
+    root.contentEditable = isEditable ? 'true' : 'false';
+    if (isEditable) {
+      root.classList.add('editable-active');
+      btn.classList.add('active');
+      btn.textContent = '✏️ 편집 모드: ON';
+      notice.classList.add('show');
+    } else {
+      root.classList.remove('editable-active');
+      btn.classList.remove('active');
+      btn.textContent = '✏️ 편집 모드: OFF';
+      notice.classList.remove('show');
+    }
+  }
+
+  // 2. 워드(.doc) 파일 변환 및 다운로드 (MS Word / 한컴오피스 한글 호환)
+  function exportToWord() {
+    const clone = document.getElementById('documentRoot').cloneNode(true);
+    clone.querySelectorAll('.no-print').forEach(el => el.remove());
+    const content = clone.innerHTML;
+    const styleTags = Array.from(document.querySelectorAll('style'))
+      .map(s => s.innerHTML)
+      .join('\n');
+
+    const wordHtml = `
+      <html xmlns:o='urn:schemas-microsoft-com:office:office'
+            xmlns:w='urn:schemas-microsoft-com:office:word'
+            xmlns='http://www.w3.org/TR/REC-html40'>
+      <head>
+        <meta charset="utf-8">
+        <title>한화호텔앤드리조트_설악사업본부_경정청구_예비검토의견서</title>
+        <!--[if gte mso 9]>
+        <xml>
+          <w:WordDocument>
+            <w:View>Print</w:View>
+            <w:Zoom>100</w:Zoom>
+            <w:DoNotOptimizeForBrowser/>
+          </w:WordDocument>
+        </xml>
+        <![endif]-->
+        <style>
+          @page Section1 {
+            size: 210mm 297mm;
+            margin: 15mm 15mm 15mm 15mm;
+          }
+          div.Section1 { page: Section1; }
+          ${styleTags}
+          body { background: #FFFFFF !important; }
+          .a4-page { width: 100% !important; min-height: auto !important; padding: 0 !important; margin: 0 0 24px 0 !important; box-shadow: none !important; }
+          .page-footer { position: static !important; margin-top: 12px; }
+        </style>
+      </head>
+      <body>
+        <div class="Section1">${content}</div>
+      </body>
+      </html>
+    `;
+
+    const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = '한화호텔앤드리조트_설악사업본부_경정청구_예비검토의견서_5대별첨포함.doc';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  // 3. 수정된 현재 상태 HTML 파일로 저장
+  function saveHtml() {
+    const wasEditable = isEditable;
+    if (wasEditable) toggleEdit();
+
+    const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = '한화호텔앤드리조트_설악사업본부_경정청구_예비검토의견서_수정본.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+
+    if (wasEditable) toggleEdit();
+  }
+</script>
+</body>
+</html>
