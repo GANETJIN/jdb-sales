@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>지방세·국세 통합 과오납 1차 사전검토 의견서(별첨 포함) - 한화호텔앤드리조트(강화 사업장 · 양사면 교산리 토지분)</title>
+    <style>
+        :root {
+            --navy: #15284b;
+            --navy-light: #243b67;
+            --gold: #b89328;
+            --gold-bg: #fdfaf0;
+            --border: #cbd5e1;
+            --border-dark: #334155;
+            --text: #1e293b;
+            --muted: #475569;
+            --bg-soft: #f8fafc;
+            --accent-red: #b91c1c;
+            --accent-green: #047857;
+            --accent-blue: #0369a1;
+        }
+        * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        body { margin: 0; padding: 0; background-color: #e2e8f0; font-family: 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', sans-serif; color: var(--text); line-height: 1.5; font-size: 9pt; }
+        .control-bar { position: sticky; top: 0; z-index: 1000; background-color: var(--navy); color: #ffffff; padding: 11px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.28); }
+        .control-title { font-weight: bold; font-size: 13.5px; color: #facc15; display: flex; align-items: center; gap: 8px; }
+        .control-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+        .ctrl-btn { border: none; border-radius: 5px; padding: 7px 14px; font-size: 12.5px; font-weight: bold; cursor: pointer; font-family: inherit; transition: opacity 0.2s; }
+        .ctrl-btn:hover { opacity: 0.9; }
+        .btn-print { background-color: #0284c7; color: #fff; }
+        .btn-word { background-color: #059669; color: #fff; }
+        .btn-save { background-color: #475569; color: #fff; }
+        .btn-edit { background-color: #d97706; color: #fff; }
+        .btn-edit.active { background-color: #dc2626; }
+        .edit-notice { display: none; background: #fef3c7; color: #92400e; text-align: center; padding: 8px; font-size: 12px; font-weight: bold; border-bottom: 1px solid #fcd34d; }
+        .a4-sheet { width: 210mm; min-height: 297mm; margin: 18px auto 36px auto; background: #ffffff; padding: 14mm 15mm 16mm 15mm; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.18); border-top: 6px solid var(--navy); position: relative; }
+        .letterhead { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2.5px solid var(--navy); padding-bottom: 9px; margin-bottom: 12px; }
+        .brand-wrap { display: flex; align-items: center; gap: 11px; }
+        .brand-emblem { width: 42px; height: 42px; border-radius: 50%; background-color: var(--navy); border: 2px solid var(--gold); display: flex; flex-direction: column; justify-content: center; align-items: center; color: #facc15; font-weight: 900; font-size: 14px; letter-spacing: -1px; line-height: 1; }
+        .brand-emblem span { font-size: 5px; color: #ffffff; letter-spacing: 0.5px; margin-top: 2px; }
+        .brand-text h1 { margin: 0; font-size: 15.5pt; color: var(--navy); letter-spacing: 0.5px; }
+        .brand-text p { margin: 2px 0 0 0; font-size: 7.7pt; color: var(--muted); }
+        .company-contact { text-align: right; font-size: 7.4pt; color: var(--muted); line-height: 1.45; }
+        .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 8.3pt; }
+        .meta-table th, .meta-table td { border: 1px solid var(--border-dark); padding: 5px 8px; vertical-align: middle; }
+        .meta-table th { background-color: #f1f5f9; color: var(--navy); font-weight: bold; text-align: center; width: 14%; letter-spacing: 0.8px; }
+        .meta-table td { width: 36%; background-color: #ffffff; }
+        .doc-title-box { background-color: var(--navy); color: #ffffff; text-align: center; padding: 10px 14px; margin: 12px 0 14px 0; border-left: 6px solid var(--gold); border-right: 6px solid var(--gold); }
+        .doc-title-box h2 { margin: 0; font-size: 13pt; font-weight: 900; letter-spacing: 0.6px; }
+        .doc-title-box .doc-sub { margin-top: 3px; font-size: 7.9pt; color: #e2e8f0; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 12px; }
+        .kpi-card { border: 1px solid #cbd5e1; border-top: 3px solid var(--navy); background-color: var(--bg-soft); padding: 8px 9px; text-align: center; border-radius: 3px; }
+        .kpi-card.green-card { border-top-color: var(--accent-green); background-color: #f0fdf4; }
+        .kpi-label { font-size: 7.5pt; color: var(--muted); font-weight: bold; margin-bottom: 2px; }
+        .kpi-val { font-size: 11pt; font-weight: 900; color: var(--navy); }
+        .kpi-card.green-card .kpi-val { color: var(--accent-green); }
+        .kpi-note { font-size: 6.9pt; color: #64748b; margin-top: 2px; }
+        h3.sec-title { font-size: 10.4pt; color: var(--navy); border-bottom: 1.8px solid var(--navy); padding-bottom: 3px; margin: 14px 0 8px 0; display: flex; align-items: center; gap: 6px; page-break-after: avoid; }
+        h3.sec-title::before { content: ''; display: inline-block; width: 5px; height: 12px; background-color: var(--gold); }
+        .data-table { width: 100%; border-collapse: collapse; margin: 6px 0 9px 0; font-size: 7.45pt; page-break-inside: avoid; }
+        .data-table th, .data-table td { border: 1px solid #94a3b8; padding: 4px 4.5px; }
+        .data-table th { background-color: #e2e8f0; color: var(--navy); font-weight: bold; text-align: center; }
+        .data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .data-table td.ctr { text-align: center; }
+        .data-table tr.subtotal td { background-color: #f1f5f9; font-weight: bold; color: var(--navy); border-top: 1.5px solid var(--border-dark); border-bottom: 1.5px solid var(--border-dark); }
+        .data-table td.green-emph { color: var(--accent-green); font-weight: bold; }
+        .data-table td.blue-emph { color: var(--accent-blue); font-weight: bold; }
+        .ok-bar { font-size: 7.7pt; color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 4px solid #059669; padding: 7px 10px; margin-bottom: 10px; line-height: 1.5; }
+        .issue-card { border: 1px solid #cbd5e1; border-left: 4px solid var(--accent-green); border-radius: 3px; padding: 8px 10px; margin-bottom: 8.5px; background-color: #ffffff; page-break-inside: avoid; }
+        .issue-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; border-bottom: 1px dashed #cbd5e1; padding-bottom: 3.5px; gap: 8px; }
+        .issue-title { font-weight: bold; font-size: 8.85pt; color: var(--navy); }
+        .badge { font-size: 6.95pt; font-weight: bold; padding: 2px 7px; border-radius: 10px; color: #ffffff; background-color: var(--accent-green); white-space: nowrap; }
+        .badge.blue { background-color: var(--accent-blue); }
+        .issue-list { margin: 0; padding-left: 14px; font-size: 7.95pt; line-height: 1.46; }
+        .issue-list li { margin-bottom: 2.5px; text-align: justify; }
+        .sign-area { margin-top: 18px; text-align: center; page-break-inside: avoid; }
+        .sign-date { font-size: 9.5pt; font-weight: bold; margin-bottom: 8px; letter-spacing: 1px; }
+        .sign-company { display: inline-flex; align-items: center; justify-content: center; gap: 12px; font-size: 12pt; font-weight: 900; color: var(--navy); letter-spacing: 2px; }
+        .seal-box { width: 44px; height: 44px; border: 2px solid #dc2626; color: #dc2626; border-radius: 4px; font-size: 7.4pt; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; line-height: 1.15; text-align: center; background: rgba(220, 38, 38, 0.04); }
+        code { background: #f1f5f9; padding: 0.5px 3.5px; border-radius: 2.5px; font-family: Consolas, 'Malgun Gothic', monospace; font-size: 7.4pt; color: #0f172a; }
+        .editable-on [contenteditable="true"] { outline: 1.5px dashed #f59e0b; background-color: #fffbeb !important; }
+        @page { size: A4 portrait; margin: 11mm 12mm 13mm 12mm; }
+        @media print {
+            body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+            .control-bar, .edit-notice { display: none !important; }
+            .a4-sheet { width: 100% !important; min-height: auto !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; border-top: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="control-bar">
+        <div class="control-title">📄 JDB컨설팅 공식 공문서 뷰어 — 한화호텔앤드리조트(강화 사업장 · 양사면 교산리 토지분) 1차 사전검토 의견서</div>
+        <div class="control-btns">
+            <button type="button" class="ctrl-btn btn-edit" id="editBtn" onclick="toggleEdit()">✏️ 내용 직접 수정</button>
+            <button type="button" class="ctrl-btn btn-word" onclick="exportToWord()">📝 워드(.doc) 저장</button>
+            <button type="button" class="ctrl-btn btn-save" onclick="saveHtml()">💾 편집본 HTML 저장</button>
+            <button type="button" class="ctrl-btn btn-print" onclick="window.print()">🖨️ A4 정식 인쇄 / PDF 저장</button>
+        </div>
+    </div>
+    <div class="edit-notice" id="editNotice">편집 모드가 활성화되었습니다. 클릭하여 바로 수정한 뒤 인쇄/PDF 저장하세요.</div>
+
+    <div class="a4-sheet" id="documentRoot">
+        <div class="letterhead">
+            <div class="brand-wrap">
+                <div class="brand-emblem">JDB<span>CONSULTING</span></div>
+                <div class="brand-text">
+                    <h1>제이디비컨설팅 주식회사</h1>
+                    <p>지방세·국세 경정청구 및 부동산 조세 컨설팅 전문 법인 (법인번호: 131211-0067279 / 사업자번호: 383-86-02625)</p>
+                </div>
+            </div>
+            <div class="company-contact" contenteditable="false">
+                대표이사 : 이진영 | 연락처 : 010-7765-7790 | E-mail : jw3709@naver.com<br>
+                주소 : 경기도 여주시 세종로 255, 102동 902호
+            </div>
+        </div>
+
+        <table class="meta-table">
+            <tr>
+                <th>문 서 번 호</th>
+                <td contenteditable="false"><b>JDB-261216-GH01</b></td>
+                <th>시 행 일 자</th>
+                <td contenteditable="false">2026. 12. 16.</td>
+            </tr>
+            <tr>
+                <th>수 신 처</th>
+                <td contenteditable="false"><b>한화호텔앤드리조트 주식회사 귀하</b><br><span style="font-size:7.4pt; color:#475569;">대표이사 김형조 | 법인 110111-0249709 | 사업자 101-81-30747 | ☎ 1670-9977</span></td>
+                <th>발 신 처</th>
+                <td contenteditable="false"><b>제이디비컨설팅 주식회사</b><br><span style="font-size:7.4pt; color:#475569;">대표이사 이진영 | 법인 131211-0067279 | 사업자 383-86-02625</span></td>
+            </tr>
+            <tr>
+                <th>검 토 대 상</th>
+                <td colspan="3" contenteditable="false">강화 사업장(인천광역시 강화군 양사면 교산리 일원, 토지분만 부과) 2026년도 토지 정기과세내역서(과세번호 <code>056758</code>, 1면 5필지 — 분리과세 2필지 · 비과세 3필지) 전수 검증</td>
+            </tr>
+            <tr>
+                <th>검 토 결 론</th>
+                <td colspan="3" contenteditable="false"><b style="color:#047857;">[적정 과세 판정 · 검토 종결]</b> 5필지 중 3필지(60%) 기비과세(<code>05-11</code>), 잔여 2필지도 최저세율 분리과세(<code>03-04</code>, 0.07%, 종부세 0원) 적용 중 — 별도 경정청구 실익 없음(최대 부수 점검 시 5년 155만 원 이하)</td>
+            </tr>
+        </table>
+
+        <div class="doc-title-box">
+            <h2>지방세(토지) 및 국세(종부세) 과오납 1차 사전검토 의견서 — [적정 과세]</h2>
+            <div class="doc-sub">대상 사업장: 한화호텔앤드리조트(주) 강화 사업장(인천 강화군 양사면 교산리 임야 5필지 — 토지분 단독)</div>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">2026년 강화 토지 지방세 총액</div>
+                <div class="kpi-val">310,920 원</div>
+                <div class="kpi-note">과세표준 3.70억 (재산세 25.9만 + 교육세 5.2만)</div>
+            </div>
+            <div class="kpi-card green-card">
+                <div class="kpi-label">과세 적정성 종합 판정</div>
+                <div class="kpi-val">적정 과세 (완료)</div>
+                <div class="kpi-note">비과세 3필지(05-11) + 분리과세 2필지(03-04 · 종부 0원)</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">5개년 환급 잠재 규모</div>
+                <div class="kpi-val">0원 ~ 155만 원</div>
+                <div class="kpi-note">통제보호구역 비과세 전환 시에도 연 31만 원(실익 극소)</div>
+            </div>
+        </div>
+
+        <div class="ok-bar" contenteditable="false">
+            <b>✅ [강화 사업장 전수 검토 종합 의견 — 적정 과세 및 종결 권고]</b><br>
+            강화군 양사면 교산리 임야 5필지(총 73,939㎡)를 전수 검토한 결과, <b>3필지(<code>산88·산135·산137</code>, 44,330㎡)는 이미 전액 비과세(<code>05-11</code>, 군사시설 통제보호구역 등)</b>가 적용되어 있고, 나머지 <b>2필지(<code>산61-1·산138</code>, 29,609㎡, 과표 3.70억) 역시 최저세율인 분리과세(<code>03-04</code>, 0.07%, 종합부동산세 0원)</b>로 부과되어 연간 총 세부담이 <b>310,920원</b>에 불과합니다. 따라서 강화 사업장은 <b>과세 적정(검토 종결)</b>으로 분류하고, 핵심 고액 환급 거점(용인·설악·거제·제주·양평·서울·가평·포천 등)에 전사 역량을 집중하실 것을 권고드립니다.
+        </div>
+
+        <h3 class="sec-title">Ⅰ. 2026년 강화 사업장(강화군청) 토지분 5필지 전수 내역</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width:18%;">물건 소재지 (지번)</th>
+                    <th style="width:10%;">지목(공부/현황)</th>
+                    <th style="width:12%;">과세유형</th>
+                    <th style="width:12%;">면적 (㎡)</th>
+                    <th style="width:11%;">공시지가</th>
+                    <th style="width:14%;">과세표준 (원)</th>
+                    <th style="width:11%;">재산세(본세)</th>
+                    <th style="width:12%;">검토 판정</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>양사면 교산리 산61-1</b></td>
+                    <td class="ctr">임야 / 임야</td>
+                    <td class="ctr blue-emph"><code>03-04</code> 분리</td>
+                    <td class="num">20,188.00</td>
+                    <td class="num">18,400</td>
+                    <td class="num">260,021,440</td>
+                    <td class="num">182,015</td>
+                    <td class="ctr blue-emph">적정(부수점검)</td>
+                </tr>
+                <tr>
+                    <td><b>양사면 교산리 산88</b></td>
+                    <td class="ctr">임야 / 임야</td>
+                    <td class="ctr green-emph"><code>05-11</code> 비과세</td>
+                    <td class="num">12,397.00</td>
+                    <td class="num">2,540</td>
+                    <td class="num">22,041,866</td>
+                    <td class="num green-emph">0</td>
+                    <td class="ctr green-emph">비과세 적정</td>
+                </tr>
+                <tr>
+                    <td><b>양사면 교산리 산135</b></td>
+                    <td class="ctr">임야 / 임야</td>
+                    <td class="ctr green-emph"><code>05-11</code> 비과세</td>
+                    <td class="num">1,983.00</td>
+                    <td class="num">2,620</td>
+                    <td class="num">3,636,822</td>
+                    <td class="num green-emph">0</td>
+                    <td class="ctr green-emph">비과세 적정</td>
+                </tr>
+                <tr>
+                    <td><b>양사면 교산리 산137</b></td>
+                    <td class="ctr">임야 / 임야</td>
+                    <td class="ctr green-emph"><code>05-11</code> 비과세</td>
+                    <td class="num">29,950.00</td>
+                    <td class="num">2,520</td>
+                    <td class="num">52,831,800</td>
+                    <td class="num green-emph">0</td>
+                    <td class="ctr green-emph">비과세 적정</td>
+                </tr>
+                <tr>
+                    <td><b>양사면 교산리 산138</b></td>
+                    <td class="ctr">임야 / 임야</td>
+                    <td class="ctr blue-emph"><code>03-04</code> 분리</td>
+                    <td class="num">9,421.00</td>
+                    <td class="num">16,700</td>
+                    <td class="num">110,131,490</td>
+                    <td class="num">77,092</td>
+                    <td class="ctr blue-emph">적정(부수점검)</td>
+                </tr>
+                <tr class="subtotal">
+                    <td class="ctr">강화 토지 총계</td>
+                    <td class="ctr">5필지 (과세 2)</td>
+                    <td class="ctr">종부세 0원</td>
+                    <td class="num">73,939.00</td>
+                    <td class="ctr">-</td>
+                    <td class="num">370,152,930</td>
+                    <td class="num">259,100</td>
+                    <td class="ctr">총 310,920원</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3 class="sec-title">Ⅱ. 부수적 검토 사항 (법령 근거 및 종결 의견)</h3>
+
+        <div class="issue-card" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">1. [부수 점검] 교산리 산61-1 · 산138(분리과세 03-04)의 군사시설 통제보호구역 비과세(05-11) 해당 여부</span>
+                <span class="badge blue">5년 최대 155만 원 (실익 극소)</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>관련 법령:</b> 「지방세법」 제109조 제3항 제2호(「군사기지 및 군사시설 보호법」에 따른 통제보호구역 안의 임야 비과세).</li>
+                <li><b>실무 판단:</b> 인접 <code>산88·산135·산137</code>(공시지가 2,520~2,620원/㎡)과 달리 <code>산61-1·산138</code>은 공시지가(16,700~18,400원/㎡)가 높아 제한보호구역 또는 일반 보전산지일 가능성이 높으며, 설령 통제보호구역 비과세에 해당하더라도 5개년 최대 환급액이 155만 원에 불과하므로 <b>단독 경정청구 실익 없음(적정 과세 종결)</b>으로 보고합니다.</li>
+            </ul>
+        </div>
+
+        <div class="sign-area">
+            <div class="sign-date" contenteditable="false">2026년 12월 16일</div>
+            <div class="sign-company">
+                <span>제이디비컨설팅 주식회사 대표이사 이 진 영</span>
+                <span class="seal-box">제이디비<br>컨설팅<br>대표인</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isEditing = false;
+        function toggleEdit() {
+            isEditing = !isEditing;
+            const root = document.getElementById('documentRoot');
+            const btn = document.getElementById('editBtn');
+            const notice = document.getElementById('editNotice');
+            root.querySelectorAll('[contenteditable]').forEach(el => el.setAttribute('contenteditable', isEditing ? 'true' : 'false'));
+            root.classList.toggle('editable-on', isEditing);
+            btn.classList.toggle('active', isEditing);
+            btn.innerText = isEditing ? '✅ 수정 완료' : '✏️ 내용 직접 수정';
+            notice.style.display = isEditing ? 'block' : 'none';
+        }
+        function exportToWord() {
+            if (isEditing) toggleEdit();
+            const docHtml = document.getElementById('documentRoot').innerHTML;
+            const wordTemplate = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>JDB컨설팅_한화호텔앤드리조트_강화사업장_1차사전검토의견서</title><style>body{font-family:'Malgun Gothic',sans-serif;font-size:9pt;color:#1e293b;line-height:1.5;}table{width:100%;border-collapse:collapse;margin-bottom:9px;font-size:8pt;}th,td{border:1px solid #64748b;padding:4px 6px;}th{background-color:#e2e8f0;color:#15284b;font-weight:bold;}.num{text-align:right;}.ctr{text-align:center;}</style></head><body>${docHtml}</body></html>`;
+            const blob = new Blob(['\ufeff', wordTemplate], { type: 'application/msword;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'JDB컨설팅_한화호텔앤드리조트_강화사업장_1차사전검토의견서_A4.doc';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+        }
+        function saveHtml() {
+            const wasEditing = isEditing; if (wasEditing) toggleEdit();
+            const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'JDB컨설팅_한화호텔앤드리조트_강화사업장_1차사전검토의견서_A4_수정본.html';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+            if (wasEditing) toggleEdit();
+        }
+    </script>
+</body>
+</html>
