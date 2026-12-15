@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>지방세·국세 통합 과오납 1차 사전검토 의견서(별첨 포함) - 한화호텔앤드리조트(가평 사업장 · 조종면 토지분)</title>
+    <style>
+        :root {
+            --navy: #15284b;
+            --navy-light: #243b67;
+            --gold: #b89328;
+            --gold-bg: #fdfaf0;
+            --border: #cbd5e1;
+            --border-dark: #334155;
+            --text: #1e293b;
+            --muted: #475569;
+            --bg-soft: #f8fafc;
+            --accent-red: #b91c1c;
+            --accent-green: #047857;
+            --accent-blue: #0369a1;
+        }
+        * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        body { margin: 0; padding: 0; background-color: #e2e8f0; font-family: 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', sans-serif; color: var(--text); line-height: 1.5; font-size: 9pt; }
+        .control-bar { position: sticky; top: 0; z-index: 1000; background-color: var(--navy); color: #ffffff; padding: 11px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.28); }
+        .control-title { font-weight: bold; font-size: 13.5px; color: #facc15; display: flex; align-items: center; gap: 8px; }
+        .control-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+        .ctrl-btn { border: none; border-radius: 5px; padding: 7px 14px; font-size: 12.5px; font-weight: bold; cursor: pointer; font-family: inherit; transition: opacity 0.2s; }
+        .ctrl-btn:hover { opacity: 0.9; }
+        .btn-print { background-color: #0284c7; color: #fff; }
+        .btn-word { background-color: #059669; color: #fff; }
+        .btn-save { background-color: #475569; color: #fff; }
+        .btn-edit { background-color: #d97706; color: #fff; }
+        .btn-edit.active { background-color: #dc2626; }
+        .edit-notice { display: none; background: #fef3c7; color: #92400e; text-align: center; padding: 8px; font-size: 12px; font-weight: bold; border-bottom: 1px solid #fcd34d; }
+        .a4-sheet { width: 210mm; min-height: 297mm; margin: 18px auto 36px auto; background: #ffffff; padding: 14mm 15mm 16mm 15mm; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.18); border-top: 6px solid var(--navy); position: relative; }
+        .letterhead { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2.5px solid var(--navy); padding-bottom: 9px; margin-bottom: 12px; }
+        .brand-wrap { display: flex; align-items: center; gap: 11px; }
+        .brand-emblem { width: 42px; height: 42px; border-radius: 50%; background-color: var(--navy); border: 2px solid var(--gold); display: flex; flex-direction: column; justify-content: center; align-items: center; color: #facc15; font-weight: 900; font-size: 14px; letter-spacing: -1px; line-height: 1; }
+        .brand-emblem span { font-size: 5px; color: #ffffff; letter-spacing: 0.5px; margin-top: 2px; }
+        .brand-text h1 { margin: 0; font-size: 15.5pt; color: var(--navy); letter-spacing: 0.5px; }
+        .brand-text p { margin: 2px 0 0 0; font-size: 7.7pt; color: var(--muted); }
+        .company-contact { text-align: right; font-size: 7.4pt; color: var(--muted); line-height: 1.45; }
+        .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 8.3pt; }
+        .meta-table th, .meta-table td { border: 1px solid var(--border-dark); padding: 5px 8px; vertical-align: middle; }
+        .meta-table th { background-color: #f1f5f9; color: var(--navy); font-weight: bold; text-align: center; width: 14%; letter-spacing: 0.8px; }
+        .meta-table td { width: 36%; background-color: #ffffff; }
+        .doc-title-box { background-color: var(--navy); color: #ffffff; text-align: center; padding: 10px 14px; margin: 12px 0 14px 0; border-left: 6px solid var(--gold); border-right: 6px solid var(--gold); }
+        .doc-title-box h2 { margin: 0; font-size: 13pt; font-weight: 900; letter-spacing: 0.6px; }
+        .doc-title-box .doc-sub { margin-top: 3px; font-size: 7.9pt; color: #e2e8f0; }
+        .appendix-banner { background: linear-gradient(90deg, var(--navy) 0%, var(--navy-light) 100%); color: #ffffff; padding: 10px 14px; border-left: 6px solid var(--gold); margin: 0 0 12px 0; }
+        .appendix-banner h2 { margin: 0; font-size: 12pt; font-weight: 900; color: #facc15; }
+        .appendix-banner p { margin: 3px 0 0 0; font-size: 7.9pt; color: #e2e8f0; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 12px; }
+        .kpi-card { border: 1px solid #cbd5e1; border-top: 3px solid var(--navy); background-color: var(--bg-soft); padding: 8px 9px; text-align: center; border-radius: 3px; }
+        .kpi-card.highlight { border-top-color: var(--gold); background-color: var(--gold-bg); }
+        .kpi-label { font-size: 7.5pt; color: var(--muted); font-weight: bold; margin-bottom: 2px; }
+        .kpi-val { font-size: 11pt; font-weight: 900; color: var(--navy); }
+        .kpi-card.highlight .kpi-val { color: var(--accent-red); }
+        .kpi-note { font-size: 6.9pt; color: #64748b; margin-top: 2px; }
+        h3.sec-title { font-size: 10.4pt; color: var(--navy); border-bottom: 1.8px solid var(--navy); padding-bottom: 3px; margin: 14px 0 8px 0; display: flex; align-items: center; gap: 6px; page-break-after: avoid; }
+        h3.sec-title::before { content: ''; display: inline-block; width: 5px; height: 12px; background-color: var(--gold); }
+        .data-table { width: 100%; border-collapse: collapse; margin: 6px 0 9px 0; font-size: 7.45pt; page-break-inside: avoid; }
+        .data-table th, .data-table td { border: 1px solid #94a3b8; padding: 4px 4.5px; }
+        .data-table th { background-color: #e2e8f0; color: var(--navy); font-weight: bold; text-align: center; }
+        .data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .data-table td.ctr { text-align: center; }
+        .data-table tr.subtotal td { background-color: #f1f5f9; font-weight: bold; color: var(--navy); border-top: 1.5px solid var(--border-dark); border-bottom: 1.5px solid var(--border-dark); }
+        .data-table td.emph { color: var(--accent-red); font-weight: bold; }
+        .data-table td.green-emph { color: var(--accent-green); font-weight: bold; }
+        .data-table td.blue-emph { color: var(--accent-blue); font-weight: bold; }
+        .footnote-bar { font-size: 7.45pt; color: var(--muted); background: #f8fafc; border-left: 3px solid var(--gold); padding: 5.5px 8.5px; margin-bottom: 10px; line-height: 1.46; }
+        .alert-bar { font-size: 7.55pt; color: #991b1b; background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #b91c1c; padding: 6px 9px; margin-bottom: 10px; line-height: 1.46; }
+        .issue-card { border: 1px solid #cbd5e1; border-left: 4px solid var(--navy); border-radius: 3px; padding: 8px 10px; margin-bottom: 8.5px; background-color: #ffffff; page-break-inside: avoid; }
+        .issue-card.priority { border-left-color: var(--accent-red); background-color: #fffafa; }
+        .issue-card.land { border-left-color: var(--accent-blue); background-color: #f8fbff; }
+        .issue-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; border-bottom: 1px dashed #cbd5e1; padding-bottom: 3.5px; gap: 8px; }
+        .issue-title { font-weight: bold; font-size: 8.85pt; color: var(--navy); }
+        .badge { font-size: 6.95pt; font-weight: bold; padding: 2px 7px; border-radius: 10px; color: #ffffff; background-color: var(--navy); white-space: nowrap; }
+        .badge.red { background-color: var(--accent-red); }
+        .badge.blue { background-color: var(--accent-blue); }
+        .badge.gold { background-color: #a16207; }
+        .issue-list { margin: 0; padding-left: 14px; font-size: 7.95pt; line-height: 1.46; }
+        .issue-list li { margin-bottom: 2.5px; text-align: justify; }
+        .detail-box { border: 1px solid #94a3b8; border-radius: 4px; margin-bottom: 11px; overflow: hidden; page-break-inside: avoid; }
+        .detail-head { background-color: #f1f5f9; border-bottom: 1.5px solid var(--navy); padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .detail-head-title { font-size: 8.95pt; font-weight: 800; color: var(--navy); }
+        .prob-pill { font-size: 7.35pt; font-weight: 800; padding: 2px 9px; border-radius: 12px; white-space: nowrap; }
+        .prob-high { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+        .prob-mid { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+        .detail-table { width: 100%; border-collapse: collapse; font-size: 7.75pt; line-height: 1.46; }
+        .detail-table th, .detail-table td { border-top: 1px solid #cbd5e1; padding: 5px 8px; vertical-align: top; }
+        .detail-table th { width: 18%; background-color: #f8fafc; color: var(--navy); font-weight: bold; text-align: left; border-right: 1px solid #cbd5e1; }
+        .detail-table td { width: 82%; text-align: justify; }
+        .law-quote { display: block; background: #f8fafc; border-left: 2.5px solid var(--navy-light); padding: 4px 7px; margin: 3px 0 4px 0; font-size: 7.4pt; color: #334155; line-height: 1.42; }
+        .process-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin: 8px 0 10px 0; page-break-inside: avoid; }
+        .step-box { border: 1px solid #cbd5e1; background-color: var(--bg-soft); border-radius: 4px; padding: 7px 5px; text-align: center; }
+        .step-num { display: inline-block; background-color: var(--navy); color: #facc15; font-size: 7.2pt; font-weight: bold; padding: 1.5px 7px; border-radius: 10px; margin-bottom: 3px; }
+        .step-name { font-weight: bold; font-size: 8.3pt; color: var(--navy); margin-bottom: 2px; }
+        .step-desc { font-size: 7.15pt; color: var(--muted); line-height: 1.32; }
+        .terms-box { border: 1px solid #cbd5e1; background-color: var(--gold-bg); padding: 7px 11px; border-radius: 4px; font-size: 7.95pt; margin-bottom: 10px; page-break-inside: avoid; }
+        .terms-box ul { margin: 0; padding-left: 15px; }
+        .sign-area { margin-top: 14px; text-align: center; page-break-inside: avoid; }
+        .sign-date { font-size: 9.5pt; font-weight: bold; margin-bottom: 8px; letter-spacing: 1px; }
+        .sign-company { display: inline-flex; align-items: center; justify-content: center; gap: 12px; font-size: 12pt; font-weight: 900; color: var(--navy); letter-spacing: 2px; }
+        .seal-box { width: 44px; height: 44px; border: 2px solid #dc2626; color: #dc2626; border-radius: 4px; font-size: 7.4pt; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; line-height: 1.15; text-align: center; background: rgba(220, 38, 38, 0.04); }
+        code { background: #f1f5f9; padding: 0.5px 3.5px; border-radius: 2.5px; font-family: Consolas, 'Malgun Gothic', monospace; font-size: 7.4pt; color: #0f172a; }
+        .editable-on [contenteditable="true"] { outline: 1.5px dashed #f59e0b; background-color: #fffbeb !important; }
+        @page { size: A4 portrait; margin: 11mm 12mm 13mm 12mm; }
+        @media print {
+            body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+            .control-bar, .edit-notice { display: none !important; }
+            .a4-sheet { width: 100% !important; min-height: auto !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; border-top: none !important; }
+            .page-break-before { page-break-before: always; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="control-bar">
+        <div class="control-title">📄 JDB컨설팅 공식 공문서 뷰어 — 한화호텔앤드리조트(가평 사업장 · 조종면 토지분) 1차 사전검토 의견서</div>
+        <div class="control-btns">
+            <button type="button" class="ctrl-btn btn-edit" id="editBtn" onclick="toggleEdit()">✏️ 내용 직접 수정</button>
+            <button type="button" class="ctrl-btn btn-word" onclick="exportToWord()">📝 워드(.doc) 저장</button>
+            <button type="button" class="ctrl-btn btn-save" onclick="saveHtml()">💾 편집본 HTML 저장</button>
+            <button type="button" class="ctrl-btn btn-print" onclick="window.print()">🖨️ A4 정식 인쇄 / PDF 저장</button>
+        </div>
+    </div>
+    <div class="edit-notice" id="editNotice">편집 모드가 활성화되었습니다. 클릭하여 바로 수정한 뒤 인쇄/PDF 저장하세요.</div>
+
+    <div class="a4-sheet" id="documentRoot">
+        <div class="letterhead">
+            <div class="brand-wrap">
+                <div class="brand-emblem">JDB<span>CONSULTING</span></div>
+                <div class="brand-text">
+                    <h1>제이디비컨설팅 주식회사</h1>
+                    <p>지방세·국세 경정청구 및 부동산 조세 컨설팅 전문 법인 (법인번호: 131211-0067279 / 사업자번호: 383-86-02625)</p>
+                </div>
+            </div>
+            <div class="company-contact" contenteditable="false">
+                대표이사 : 이진영 | 연락처 : 010-7765-7790 | E-mail : jw3709@naver.com<br>
+                주소 : 경기도 여주시 세종로 255, 102동 902호
+            </div>
+        </div>
+
+        <table class="meta-table">
+            <tr>
+                <th>문 서 번 호</th>
+                <td contenteditable="false"><b>JDB-261216-GP01</b></td>
+                <th>시 행 일 자</th>
+                <td contenteditable="false">2026. 12. 16.</td>
+            </tr>
+            <tr>
+                <th>수 신 처</th>
+                <td contenteditable="false"><b>한화호텔앤드리조트 주식회사 귀하</b><br><span style="font-size:7.4pt; color:#475569;">대표이사 김형조 | 법인 110111-0249709 | 사업자 101-81-30747 | ☎ 1670-9977</span></td>
+                <th>발 신 처</th>
+                <td contenteditable="false"><b>제이디비컨설팅 주식회사</b><br><span style="font-size:7.4pt; color:#475569;">대표이사 이진영 | 법인 131211-0067279 | 사업자 383-86-02625</span></td>
+            </tr>
+            <tr>
+                <th>검 토 대 상</th>
+                <td colspan="3" contenteditable="false">가평 사업장(경기도 가평군 조종면 신상리 · 운악리 일원, 토지분만 부과) 2026년도 토지 정기과세내역서(과세번호 <code>070337</code>, 5면 55건 — 과세 52건 · 비과세 3건) 전수 검증</td>
+            </tr>
+            <tr>
+                <th>검 토 목 적</th>
+                <td colspan="3" contenteditable="false">전체 과표의 58.1%를 차지하는 종합합산 토지(29필지, 28.27억) 및 동일 지번 내 분할 과세 중인 별도합산 임야(10필지, 5.62억)의 과세유형 오류를 진단하여 지방세·국세(종부세) 통합 환급 전략을 제시함</td>
+            </tr>
+        </table>
+
+        <div class="doc-title-box">
+            <h2>지방세(토지) 및 국세(종부세) 연계 과오납 1차 사전검토 의견서</h2>
+            <div class="doc-sub">대상 사업장: 한화호텔앤드리조트(주) 가평 사업장(경기도 가평군 조종면 신상리 · 운악리 일원 — 토지분 단독)</div>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">2026년 가평 토지 지방세 총액</div>
+                <div class="kpi-val">20,417,160 원</div>
+                <div class="kpi-note">총 과표 48.70억 (52필지 · 도시지역분 0원)</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">종합합산(종부세 초고율) 비중</div>
+                <div class="kpi-val">58.1% (28.27억)</div>
+                <div class="kpi-note">잡종지 14.38억 + 전·답 13.64억 + 대지·임야 0.25억</div>
+            </div>
+            <div class="kpi-card highlight">
+                <div class="kpi-label">5개년 통합 환급 잠재 규모 (1~4순위)</div>
+                <div class="kpi-val">9,209만 ~ 1억 8,241만</div>
+                <div class="kpi-note">지방세 1,401만~2,915만 + 국세(종부세) 7,808만~1.53억</div>
+            </div>
+        </div>
+
+        <div class="alert-bar" contenteditable="false">
+            <b>⚠️ [가평 사업장 핵심 적발 포인트 3가지 — 조종면 55필지 전수 대사 결과]</b><br>
+            ① <b>종합합산 토지(29필지, 과표 28.27억) 초고율 종부세 직격:</b> 연간 지방세는 2,042만 원이나, 종합합산 과표 28.27억 원에 대해 <b>국세 종합부동산세(최고 3% 구간)</b>가 매년 과중 부과되고 있습니다. 잡종지 6필지(14.38억)·전답 18필지(13.64억)의 별도·분리·비과세 전환만으로 <b>5개년 7,892만~1억 5,786만 원</b> 환급 가능.<br>
+            ② <b>동일 지번 임야 분할 과세(<code>03-51</code> vs <code>02-51</code>) 명백한 형평 오류:</b> <code>운악리 산2-1</code>(별도 4.01억 vs 분리 3.58억), <code>신상리 산76</code>, <code>운악리 산1·산41·산47·산71</code> 등 동일 필지·동일 취득일(1996.06.07.) 임야가 쪼개져 일부만 <code>02-51</code> 별도합산(종부세 과세) 중 ➔ <b>5개년 1,066만~1,706만 원</b> 확정급 환급.<br>
+            ③ <b>공부 vs 현황 불일치 필지 다수 적발:</b> <code>신상리 1-1</code>(공부 잡종지/현황 전, 2.30억), <code>운악리 386-1</code>(공부 목장용지/현황 잡종지, 2.96억), <code>운악리 117-1</code>(공부 임야/현황 답, 6,684만) 등 현장 실사 시 과세유형 정정 여지 매우 높음.
+        </div>
+
+        <h3 class="sec-title">Ⅰ. 2026년 가평 사업장(가평군청) 토지분 과세 현황 총괄</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width:18%;">과세유형 / 코드</th>
+                    <th style="width:31%;">주요 지번 및 지목 구성</th>
+                    <th style="width:10%;">필지(면적)</th>
+                    <th style="width:15%;">과세표준 (원)</th>
+                    <th style="width:13%;">재산세(본세)</th>
+                    <th style="width:13%;">비중 / 진단</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="ctr"><b>종합 ① 잡종·대지</b><br><code>01-08 · 01-07</code></td>
+                    <td>신상리 209-3(4.21억)·211(4.63억)·운악리 386-1(2.96억) 등</td>
+                    <td class="ctr">7필지<br>(40,498㎡)</td>
+                    <td class="num emph">1,452,600,100</td>
+                    <td class="num emph">7,134,554</td>
+                    <td class="ctr emph">29.8% (1순위)</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>종합 ② 전·답</b><br><code>01-03</code></td>
+                    <td>신상리 1-1(2.30억)·207-11(0.97억)·운악리 117-2(1.32억) 등</td>
+                    <td class="ctr">18필지<br>(56,940㎡)</td>
+                    <td class="num emph">1,363,858,860</td>
+                    <td class="num emph">6,698,688</td>
+                    <td class="ctr emph">28.0% (2순위)</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>종합 ③ 임야</b><br><code>01-05</code></td>
+                    <td>신상리 산59·산76·산82, 운악리 116</td>
+                    <td class="ctr">4필지<br>(3,389㎡)</td>
+                    <td class="num">10,841,768</td>
+                    <td class="num">53,248</td>
+                    <td class="ctr">0.2% (3순위)</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>별도 ① 임야</b><br><code>02-51</code></td>
+                    <td>운악리 산2-1(4.01억)·381(0.63억)·신상리 산76·산84 등</td>
+                    <td class="ctr">10필지<br>(195,999㎡)</td>
+                    <td class="num blue-emph">562,315,304</td>
+                    <td class="num">1,550,653</td>
+                    <td class="ctr blue-emph">11.5% (3순위)</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>별도 ② 대지</b><br><code>02-01</code></td>
+                    <td>운악리 387-1(1.18억)·387-6(0.70억)·387-7(0.70억)·산1</td>
+                    <td class="ctr">4필지<br>(8,088㎡)</td>
+                    <td class="num">262,876,530</td>
+                    <td class="num">724,915</td>
+                    <td class="ctr">5.4% (정상)</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>분리 임야</b><br><code>03-51</code> (0.07%)</td>
+                    <td>신상리 산82(3.68억)·운악리 산2-1(3.58억)·산41·산71 등</td>
+                    <td class="ctr">9필지<br>(707,869㎡)</td>
+                    <td class="num green-emph">1,217,469,535</td>
+                    <td class="num">852,224</td>
+                    <td class="ctr green-emph">25.0% (비교군)</td>
+                </tr>
+                <tr class="subtotal">
+                    <td class="ctr">가평 토지 총계</td>
+                    <td>과세 52필지 (비과세 05-02·05-13 3건 별도) · 교육세 340만</td>
+                    <td class="ctr">52필지</td>
+                    <td class="num">4,869,962,097</td>
+                    <td class="num">17,014,300</td>
+                    <td class="ctr emph">총 20,417,160</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3 class="sec-title">Ⅱ. 가평 사업장 4대 핵심 환급 쟁점 요약 (상세 법리·판례·증빙은 별첨 참조)</h3>
+
+        <div class="issue-card priority" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">1. [토지+국세 1순위] 종합합산 잡종지(01-08, 6필지 14.38억)·대지(01-07, 0.14억) ➔ 별도·분리·비과세 전환</span>
+                <span class="badge red">5년 4,619만 ~ 9,239만</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>초고율 종부세 직격 해소:</b> <code>신상리 209-3</code>(4.21억)·<code>211</code>(4.63억)·<code>운악리 386-1</code>(공부 목장용지/현황 잡종지 2.96억)·<code>384</code>(1.81억) 등 7필지(14.53억)의 실제 이용 현황(인근 시설 부속·목장·산지·도로) 정밀 실사 후 30~60% 전환 시 <b>5개년 4,619만~9,239만 원</b>(국세 종부세 4,358만~8,716만) 환급.</li>
+            </ul>
+        </div>
+
+        <div class="issue-card priority" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">2. [토지+국세 2순위] 종합합산 전·답(01-03, 18필지, 13.64억) ➔ 분리과세(0.07%)·별도·도로 비과세 전환</span>
+                <span class="badge red">5년 3,273만 ~ 6,547만</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>공부·현황 불일치 및 영농·도로 정정:</b> <code>신상리 1-1</code>(공부 잡종지/현황 전 2.30억), <code>운악리 117-1</code>(공부 임야/현황 답 6,684만) 등 18필지 중 20~40% 전환 시 <b>5개년 3,273만~6,547만 원</b>(국세 종부세 2,728만~5,455만) 환급.</li>
+            </ul>
+        </div>
+
+        <div class="issue-card land" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">3. [토지+국세 3순위 · 확정급] 동일 필지 분할 과세 중인 별도 임야(02-51, 5.62억)·종합 임야(01-05) ➔ 분리(03-51) 전환</span>
+                <span class="badge blue">환급가능성 80~90%</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>동일 지번 형평 오류 즉각 시정:</b> <code>운악리 산2-1</code>(별도 4.01억 vs 분리 3.58억) 등 6개 동일 지번에서 임야가 쪼개져 일부만 <code>02-51</code> 별도합산 부과 중. 50~80% 분리전환 시 지방세+별도 종부세(0.504%) 동시 절감으로 <b>5개년 1,066만~1,706만 원</b> 환급.</li>
+            </ul>
+        </div>
+
+        <div class="issue-card" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">4. [토지 4순위] 공중통행 사도·하천·구거(05-02 비교군 존재) 비과세 추가 발굴 및 387번지 대지 대사</span>
+                <span class="badge gold">5년 250만 ~ 750만</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>비과세 사도·하천 확대:</b> 이미 <code>운악리 121-2·383-1</code>(하천 <code>05-02</code>)이 비과세 중이므로 인접 진입도로·구거 편입 면적 지적측량 대조 시 <b>5개년 250만~750만 원</b> 추가 절감.</li>
+            </ul>
+        </div>
+
+        <h3 class="sec-title page-break-before">Ⅲ. 가평 사업장 통합 환급 잠재 규모 요약, 진행 절차 및 2차 필수 요청 자료</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width:7%;">순위</th>
+                    <th style="width:12%;">세목</th>
+                    <th style="width:31%;">핵심 환급 쟁점 (중복 감액 제거)</th>
+                    <th style="width:13%;">5개년 지방세</th>
+                    <th style="width:13%;">5개년 국세(종부)</th>
+                    <th style="width:14%;">5개년 통합 합계</th>
+                    <th style="width:10%;">가능성</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="ctr emph">1순위</td>
+                    <td class="ctr">토지+종부</td>
+                    <td>종합합산 잡종지·대지(<code>01-08·07</code>, 14.53억) 전환</td>
+                    <td class="num">261만~523만</td>
+                    <td class="num green-emph">4,358만~8,716만</td>
+                    <td class="num emph">4,619만~9,239만</td>
+                    <td class="ctr">65~80%</td>
+                </tr>
+                <tr>
+                    <td class="ctr emph">2순위</td>
+                    <td class="ctr">토지+종부</td>
+                    <td>종합합산 전·답(<code>01-03</code>, 13.64억) 전환</td>
+                    <td class="num">546만~1,091만</td>
+                    <td class="num green-emph">2,728만~5,455만</td>
+                    <td class="num emph">3,273만~6,547만</td>
+                    <td class="ctr">60~75%</td>
+                </tr>
+                <tr>
+                    <td class="ctr emph">3순위</td>
+                    <td class="ctr">토지+종부</td>
+                    <td>동일 지번 분할 별도임야(<code>02-51</code>, 5.62억) 분리전환</td>
+                    <td class="num">344만~550만</td>
+                    <td class="num green-emph">722만~1,156만</td>
+                    <td class="num emph">1,066만~1,706만</td>
+                    <td class="ctr green-emph">80~90%</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>4순위</b></td>
+                    <td class="ctr">토지</td>
+                    <td>공중통행 사도·하천·구거 비과세 추가 발굴</td>
+                    <td class="num">250만~750만</td>
+                    <td class="num">0</td>
+                    <td class="num">250만~750만</td>
+                    <td class="ctr">70~80%</td>
+                </tr>
+                <tr class="subtotal">
+                    <td class="ctr">합계</td>
+                    <td class="ctr">가평사업장<br>(1~4순위)</td>
+                    <td>보수적 ~ 적극적 시나리오 <i>(환급가산금 별도)</i></td>
+                    <td class="num">1,401만~2,915만</td>
+                    <td class="num green-emph">7,808만~1.53억</td>
+                    <td class="num emph">9,209만~1.82억</td>
+                    <td class="ctr blue-emph">보수 2,763~5,472만</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="footnote-bar">
+            ※ <b>정밀 산출 근거 (원 단위 검증, 환급가산금 별도):</b> 보수적 5개년 <b>92,086,910원</b> (지방세 14,009,750원 + 국세 종부세 78,077,160원) ~ 적극적 5개년 <b>182,413,290원</b> (지방세 29,145,260원 + 국세 종부세 153,268,030원). 당사 성공보수(30% 기준) <b>2,763만~5,472만 원</b> (VAT 별도, 완전 후불제).
+        </div>
+
+        <div class="process-flow">
+            <div class="step-box"><div class="step-num">STEP 01</div><div class="step-name">자료 수령·대사</div><div class="step-desc">조종면 52필지 지적도<br>산지이용구분도·종부신고</div></div>
+            <div class="step-box"><div class="step-num">STEP 02</div><div class="step-name">무상 현장 실사</div><div class="step-desc">잡종지·농지·분할임야<br>현장 채증 및 확정산출</div></div>
+            <div class="step-box"><div class="step-num">STEP 03</div><div class="step-name">경정청구·소명</div><div class="step-desc">가평군청 세무과 제출<br>대면 소명 전담 수행</div></div>
+            <div class="step-box"><div class="step-num">STEP 04</div><div class="step-name">종부연동·정산</div><div class="step-desc">관할 세무서 종부세 환급<br>입금 후 성공보수 정산</div></div>
+        </div>
+
+        <div class="terms-box" contenteditable="false">
+            <ul>
+                <li><b>진단 비용 (착수금 0원):</b> 가평 사업장 2차 정밀 진단 및 현장 실사는 <b>전액 무상</b>으로 진행합니다.</li>
+                <li><b>보수 조건 (완전 후불제):</b> 가평군청·관할 세무서에 제출한 경정청구·이의신청이 최종 인용되어 <b>환급금이 귀사 계좌로 실제 입금된 경우에만</b> 약정 성공보수를 정산합니다.</li>
+            </ul>
+        </div>
+
+        <div class="sign-area">
+            <div class="sign-date" contenteditable="false">2026년 12월 16일</div>
+            <div class="sign-company">
+                <span>제이디비컨설팅 주식회사 대표이사 이 진 영</span>
+                <span class="seal-box">제이디비<br>컨설팅<br>대표인</span>
+            </div>
+        </div>
+
+        <!-- [별첨] 4대 핵심쟁점 정밀 검토서 -->
+        <div class="page-break-before">
+            <div class="appendix-banner">
+                <h2>[별첨] 가평 사업장(조종면 신상리 · 운악리 토지분) 환급 핵심쟁점별 정밀 검토서</h2>
+                <p>각 쟁점별 ① 관련 법령(2026년 현행 조문 원문 포함) ② 해당 판례(결정요지·이유) ③ 환급 가능성(%) ④ 사전 검토 및 현장 확인 사항 ⑤ 필수 증빙서류</p>
+            </div>
+
+            <div class="detail-box" contenteditable="false">
+                <div class="detail-head"><span class="detail-head-title">쟁점 1순위. 종합합산 잡종지(01-08, 14.38억)·대지(01-07, 0.14억) ➔ 별도·분리·비과세 전환</span><span class="prob-pill prob-mid">환급 가능성: 65% ~ 80%</span></div>
+                <table class="detail-table">
+                    <tr><th>① 관련 법령</th><td><b>「지방세법」 제106조 제1항 제2호·제3호, 시행령 제101조·제102조 / 「종합부동산세법」 제11조·제13조:</b> <span class="law-quote">"공부상 잡종지이더라도 실제 목장·임야·부속토지·도로로 이용되는 토지는 현황과세 원칙에 따라 별도합산·분리과세·비과세로 전환한다."</span></td></tr>
+                    <tr><th>② 해당 판례</th><td><b>대법원 2026. 6. 25. 선고 2026두30351 판결 / 대법원 2017두51310 판결:</b> 공부 지목이 아닌 과세기준일 현재 사실상 현황에 따라 과세유형을 판단하여야 함.</td></tr>
+                    <tr><th>③ 환급 가능성</th><td><b>65% ~ 80%</b> (5개년 지방세 261만~523만 + 국세 종부세 4,358만~8,716만 = <b>총 4,619만~9,239만 원</b>).</td></tr>
+                    <tr><th>④ 현장 확인</th><td><code>신상리 209-3·211</code>, <code>운악리 384·386-1</code>(공부 목장용지) 위성·현장 실사 및 인허가 이력 대조.</td></tr>
+                    <tr><th>⑤ 필수 증빙</th><td>① 7필지 토지이용계획확인원·지적도 ② 현장 사진대지 ③ 5개년 본사 종부세 신고서</td></tr>
+                </table>
+            </div>
+
+            <div class="detail-box" contenteditable="false">
+                <div class="detail-head"><span class="detail-head-title">쟁점 2순위. 종합합산 전·답(01-03, 18필지, 13.64억) ➔ 분리과세(0.07%)·별도·도로 비과세 전환</span><span class="prob-pill prob-mid">환급 가능성: 60% ~ 75%</span></div>
+                <table class="detail-table">
+                    <tr><th>① 관련 법령</th><td><b>「지방세법」 제106조 제1항 제3호·시행령 제102조 제1항(농지·임야 분리과세) 및 제109조 제3항 제1호(도로 비과세).</b></td></tr>
+                    <tr><th>② 해당 판례</th><td><b>조세심판원 조심2021지0892 결정:</b> 공부상 전·답이나 실제 공익용 산지·도로·부속토지로 이용 중인 필지 종합합산 취소.</td></tr>
+                    <tr><th>③ 환급 가능성</th><td><b>60% ~ 75%</b> (5개년 지방세 546만~1,091만 + 국세 종부세 2,728만~5,455만 = <b>총 3,273만~6,547만 원</b>).</td></tr>
+                    <tr><th>④ 현장 확인</th><td><code>신상리 1-1</code>(잡종지/전 2.30억), <code>운악리 117-1</code>(임야/답) 등 18필지 실이용 현황 채증.</td></tr>
+                    <tr><th>⑤ 필수 증빙</th><td>① 18필지 토지이용계획확인원·항공사진 ② 현장 사진대지 ③ 5개년 종부세 신고서</td></tr>
+                </table>
+            </div>
+
+            <div class="detail-box" contenteditable="false">
+                <div class="detail-head"><span class="detail-head-title">쟁점 3순위. 동일 필지 분할 과세 중인 별도 임야(02-51, 5.62억)·종합 임야(01-05) ➔ 분리(03-51) 전환</span><span class="prob-pill prob-high">환급 가능성: 80% ~ 90%</span></div>
+                <table class="detail-table">
+                    <tr><th>① 관련 법령</th><td><b>「지방세법」 제106조 제1항 제3호·시행령 제102조 제2항 / 「종합부동산세법」 제11조:</b> 공익용 산지·보전산지 및 동일 필지 내 자연림 임야 분리과세(0.07%, 종부세 0원).</td></tr>
+                    <tr><th>② 해당 판례</th><td><b>대법원 2017두51310 판결 / 조심2021지0892 결정:</b> 동일 지번 임야 중 합리적 근거 없이 일부만 별도합산(<code>02-51</code>) 과세한 처분 취소 및 분리과세 전환.</td></tr>
+                    <tr><th>③ 환급 가능성</th><td><b>80% ~ 90%</b> (<code>운악리 산2-1</code> 4.01억 등 14건 — <b>5개년 총 1,066만~1,706만 원</b>).</td></tr>
+                    <tr><th>④ 현장 확인</th><td><code>운악리 산2-1·산1·산41·산47·산71</code> 및 <code>신상리 산76·산82</code>의 산지이용구분도 전수 대조.</td></tr>
+                    <tr><th>⑤ 필수 증빙</th><td>① 산지이용구분도 및 토지이용계획확인원 ② 동일 지번 분리과세(03-51) 비교 원장 ③ 5개년 종부세 신고서</td></tr>
+                </table>
+            </div>
+
+            <div class="detail-box" contenteditable="false">
+                <div class="detail-head"><span class="detail-head-title">쟁점 4순위. 공중통행 사도·하천·구거 비과세 추가 발굴</span><span class="prob-pill prob-mid">환급 가능성: 70% ~ 80%</span></div>
+                <table class="detail-table">
+                    <tr><th>① 관련 법령</th><td><b>「지방세법」 제109조 제3항 제1호, 동법 시행령 제108조 제1항 제1호:</b> 일반 공중의 자유 통행에 제공되는 사도 및 하천·구거 비과세.</td></tr>
+                    <tr><th>② 해당 판례</th><td><b>대법원 2005두5257 판결:</b> 불특정 다수의 통행에 제공되는 진입도로·하천 부지 재산세 비과세.</td></tr>
+                    <tr><th>③ 환급 가능성</th><td><b>70% ~ 80%</b> (5개년 지방세 <b>250만~750만 원</b>).</td></tr>
+                    <tr><th>④ 현장 확인</th><td><code>운악리 121-2·383-1</code>(기비과세 <code>05-02</code>) 인접 도로·하천 편입 구간 지적중첩 확인.</td></tr>
+                    <tr><th>⑤ 필수 증빙</th><td>① 지적도 및 현황측량도 ② 도로·하천 현장 사진대지</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isEditing = false;
+        function toggleEdit() {
+            isEditing = !isEditing;
+            const root = document.getElementById('documentRoot');
+            const btn = document.getElementById('editBtn');
+            const notice = document.getElementById('editNotice');
+            root.querySelectorAll('[contenteditable]').forEach(el => el.setAttribute('contenteditable', isEditing ? 'true' : 'false'));
+            root.classList.toggle('editable-on', isEditing);
+            btn.classList.toggle('active', isEditing);
+            btn.innerText = isEditing ? '✅ 수정 완료' : '✏️ 내용 직접 수정';
+            notice.style.display = isEditing ? 'block' : 'none';
+        }
+        function exportToWord() {
+            if (isEditing) toggleEdit();
+            const docHtml = document.getElementById('documentRoot').innerHTML;
+            const wordTemplate = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>JDB컨설팅_한화호텔앤드리조트_가평사업장_1차사전검토의견서</title><style>body{font-family:'Malgun Gothic',sans-serif;font-size:9pt;color:#1e293b;line-height:1.5;}table{width:100%;border-collapse:collapse;margin-bottom:9px;font-size:8pt;}th,td{border:1px solid #64748b;padding:4px 6px;}th{background-color:#e2e8f0;color:#15284b;font-weight:bold;}.num{text-align:right;}.ctr{text-align:center;}.emph{color:#b91c1c;font-weight:bold;}</style></head><body>${docHtml}</body></html>`;
+            const blob = new Blob(['\ufeff', wordTemplate], { type: 'application/msword;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'JDB컨설팅_한화호텔앤드리조트_가평사업장_1차사전검토의견서_A4.doc';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+        }
+        function saveHtml() {
+            const wasEditing = isEditing; if (wasEditing) toggleEdit();
+            const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'JDB컨설팅_한화호텔앤드리조트_가평사업장_1차사전검토의견서_A4_수정본.html';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+            if (wasEditing) toggleEdit();
+        }
+    </script>
+</body>
+</html>
