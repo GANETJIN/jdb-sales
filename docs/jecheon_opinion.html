@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>지방세·국세 통합 과오납 1차 사전검토 의견서 - 한화호텔앤드리조트(제천 사업장 · 청풍면 광의리 토지분)</title>
+    <style>
+        :root {
+            --navy: #15284b;
+            --navy-light: #243b67;
+            --gold: #b89328;
+            --gold-bg: #fdfaf0;
+            --border: #cbd5e1;
+            --border-dark: #334155;
+            --text: #1e293b;
+            --muted: #475569;
+            --bg-soft: #f8fafc;
+            --accent-red: #b91c1c;
+            --accent-green: #047857;
+            --accent-blue: #0369a1;
+        }
+        * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        body { margin: 0; padding: 0; background-color: #e2e8f0; font-family: 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', sans-serif; color: var(--text); line-height: 1.5; font-size: 9pt; }
+        .control-bar { position: sticky; top: 0; z-index: 1000; background-color: var(--navy); color: #ffffff; padding: 11px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.28); }
+        .control-title { font-weight: bold; font-size: 13.5px; color: #facc15; display: flex; align-items: center; gap: 8px; }
+        .control-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+        .ctrl-btn { border: none; border-radius: 5px; padding: 7px 14px; font-size: 12.5px; font-weight: bold; cursor: pointer; font-family: inherit; transition: opacity 0.2s; }
+        .ctrl-btn:hover { opacity: 0.9; }
+        .btn-print { background-color: #0284c7; color: #fff; }
+        .btn-word { background-color: #059669; color: #fff; }
+        .btn-save { background-color: #475569; color: #fff; }
+        .btn-edit { background-color: #d97706; color: #fff; }
+        .btn-edit.active { background-color: #dc2626; }
+        .edit-notice { display: none; background: #fef3c7; color: #92400e; text-align: center; padding: 8px; font-size: 12px; font-weight: bold; border-bottom: 1px solid #fcd34d; }
+        .a4-sheet { width: 210mm; min-height: 297mm; margin: 18px auto 36px auto; background: #ffffff; padding: 14mm 15mm 16mm 15mm; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.18); border-top: 6px solid var(--navy); position: relative; }
+        .letterhead { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2.5px solid var(--navy); padding-bottom: 9px; margin-bottom: 12px; }
+        .brand-wrap { display: flex; align-items: center; gap: 11px; }
+        .brand-emblem { width: 42px; height: 42px; border-radius: 50%; background-color: var(--navy); border: 2px solid var(--gold); display: flex; flex-direction: column; justify-content: center; align-items: center; color: #facc15; font-weight: 900; font-size: 14px; letter-spacing: -1px; line-height: 1; }
+        .brand-emblem span { font-size: 5px; color: #ffffff; letter-spacing: 0.5px; margin-top: 2px; }
+        .brand-text h1 { margin: 0; font-size: 15.5pt; color: var(--navy); letter-spacing: 0.5px; }
+        .brand-text p { margin: 2px 0 0 0; font-size: 7.7pt; color: var(--muted); }
+        .company-contact { text-align: right; font-size: 7.4pt; color: var(--muted); line-height: 1.45; }
+        .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 8.3pt; }
+        .meta-table th, .meta-table td { border: 1px solid var(--border-dark); padding: 5px 8px; vertical-align: middle; }
+        .meta-table th { background-color: #f1f5f9; color: var(--navy); font-weight: bold; text-align: center; width: 14%; letter-spacing: 0.8px; }
+        .meta-table td { width: 36%; background-color: #ffffff; }
+        .doc-title-box { background-color: var(--navy); color: #ffffff; text-align: center; padding: 10px 14px; margin: 12px 0 14px 0; border-left: 6px solid var(--gold); border-right: 6px solid var(--gold); }
+        .doc-title-box h2 { margin: 0; font-size: 13pt; font-weight: 900; letter-spacing: 0.6px; }
+        .doc-title-box .doc-sub { margin-top: 3px; font-size: 7.9pt; color: #e2e8f0; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 12px; }
+        .kpi-card { border: 1px solid #cbd5e1; border-top: 3px solid var(--navy); background-color: var(--bg-soft); padding: 8px 9px; text-align: center; border-radius: 3px; }
+        .kpi-card.green-card { border-top-color: var(--accent-green); background-color: #f0fdf4; }
+        .kpi-label { font-size: 7.5pt; color: var(--muted); font-weight: bold; margin-bottom: 2px; }
+        .kpi-val { font-size: 11pt; font-weight: 900; color: var(--navy); }
+        .kpi-card.green-card .kpi-val { color: var(--accent-green); }
+        .kpi-note { font-size: 6.9pt; color: #64748b; margin-top: 2px; }
+        h3.sec-title { font-size: 10.4pt; color: var(--navy); border-bottom: 1.8px solid var(--navy); padding-bottom: 3px; margin: 14px 0 8px 0; display: flex; align-items: center; gap: 6px; page-break-after: avoid; }
+        h3.sec-title::before { content: ''; display: inline-block; width: 5px; height: 12px; background-color: var(--gold); }
+        .data-table { width: 100%; border-collapse: collapse; margin: 6px 0 9px 0; font-size: 7.45pt; page-break-inside: avoid; }
+        .data-table th, .data-table td { border: 1px solid #94a3b8; padding: 4px 4.5px; }
+        .data-table th { background-color: #e2e8f0; color: var(--navy); font-weight: bold; text-align: center; }
+        .data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .data-table td.ctr { text-align: center; }
+        .data-table tr.subtotal td { background-color: #f1f5f9; font-weight: bold; color: var(--navy); border-top: 1.5px solid var(--border-dark); border-bottom: 1.5px solid var(--border-dark); }
+        .data-table td.green-emph { color: var(--accent-green); font-weight: bold; }
+        .data-table td.blue-emph { color: var(--accent-blue); font-weight: bold; }
+        .ok-bar { font-size: 7.7pt; color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 4px solid #059669; padding: 7px 10px; margin-bottom: 10px; line-height: 1.5; }
+        .issue-card { border: 1px solid #cbd5e1; border-left: 4px solid var(--accent-green); border-radius: 3px; padding: 8px 10px; margin-bottom: 8.5px; background-color: #ffffff; page-break-inside: avoid; }
+        .issue-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; border-bottom: 1px dashed #cbd5e1; padding-bottom: 3.5px; gap: 8px; }
+        .issue-title { font-weight: bold; font-size: 8.85pt; color: var(--navy); }
+        .badge { font-size: 6.95pt; font-weight: bold; padding: 2px 7px; border-radius: 10px; color: #ffffff; background-color: var(--accent-green); white-space: nowrap; }
+        .issue-list { margin: 0; padding-left: 14px; font-size: 7.95pt; line-height: 1.46; }
+        .issue-list li { margin-bottom: 2.5px; text-align: justify; }
+        .sign-area { margin-top: 18px; text-align: center; page-break-inside: avoid; }
+        .sign-date { font-size: 9.5pt; font-weight: bold; margin-bottom: 8px; letter-spacing: 1px; }
+        .sign-company { display: inline-flex; align-items: center; justify-content: center; gap: 12px; font-size: 12pt; font-weight: 900; color: var(--navy); letter-spacing: 2px; }
+        .seal-box { width: 44px; height: 44px; border: 2px solid #dc2626; color: #dc2626; border-radius: 4px; font-size: 7.4pt; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; line-height: 1.15; text-align: center; background: rgba(220, 38, 38, 0.04); }
+        code { background: #f1f5f9; padding: 0.5px 3.5px; border-radius: 2.5px; font-family: Consolas, 'Malgun Gothic', monospace; font-size: 7.4pt; color: #0f172a; }
+        .editable-on [contenteditable="true"] { outline: 1.5px dashed #f59e0b; background-color: #fffbeb !important; }
+        @page { size: A4 portrait; margin: 11mm 12mm 13mm 12mm; }
+        @media print {
+            body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+            .control-bar, .edit-notice { display: none !important; }
+            .a4-sheet { width: 100% !important; min-height: auto !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; border-top: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="control-bar">
+        <div class="control-title">📄 JDB컨설팅 공식 공문서 뷰어 — 한화호텔앤드리조트(제천 사업장 · 청풍면 광의리 토지분) 1차 사전검토 의견서</div>
+        <div class="control-btns">
+            <button type="button" class="ctrl-btn btn-edit" id="editBtn" onclick="toggleEdit()">✏️ 내용 직접 수정</button>
+            <button type="button" class="ctrl-btn btn-word" onclick="exportToWord()">📝 워드(.doc) 저장</button>
+            <button type="button" class="ctrl-btn btn-save" onclick="saveHtml()">💾 편집본 HTML 저장</button>
+            <button type="button" class="ctrl-btn btn-print" onclick="window.print()">🖨️ A4 정식 인쇄 / PDF 저장</button>
+        </div>
+    </div>
+    <div class="edit-notice" id="editNotice">편집 모드가 활성화되었습니다. 클릭하여 바로 수정한 뒤 인쇄/PDF 저장하세요.</div>
+
+    <div class="a4-sheet" id="documentRoot">
+        <div class="letterhead">
+            <div class="brand-wrap">
+                <div class="brand-emblem">JDB<span>CONSULTING</span></div>
+                <div class="brand-text">
+                    <h1>제이디비컨설팅 주식회사</h1>
+                    <p>지방세·국세 경정청구 및 부동산 조세 컨설팅 전문 법인 (법인번호: 131211-0067279 / 사업자번호: 383-86-02625)</p>
+                </div>
+            </div>
+            <div class="company-contact" contenteditable="false">
+                대표이사 : 이진영 | 연락처 : 010-7765-7790 | E-mail : jw3709@naver.com<br>
+                주소 : 경기도 여주시 세종로 255, 102동 902호
+            </div>
+        </div>
+
+        <table class="meta-table">
+            <tr>
+                <th>문 서 번 호</th>
+                <td contenteditable="false"><b>JDB-261216-JC01</b></td>
+                <th>시 행 일 자</th>
+                <td contenteditable="false">2026. 12. 16.</td>
+            </tr>
+            <tr>
+                <th>수 신 처</th>
+                <td contenteditable="false"><b>한화호텔앤드리조트 주식회사 귀하</b><br><span style="font-size:7.4pt; color:#475569;">대표이사 김형조 | 법인 110111-0249709 | 사업자 101-81-30747 | ☎ 1670-9977</span></td>
+                <th>발 신 처</th>
+                <td contenteditable="false"><b>제이디비컨설팅 주식회사</b><br><span style="font-size:7.4pt; color:#475569;">대표이사 이진영 | 법인 131211-0067279 | 사업자 383-86-02625</span></td>
+            </tr>
+            <tr>
+                <th>검 토 대 상</th>
+                <td colspan="3" contenteditable="false">제천 사업장(충청북도 제천시 청풍면 광의리 산7-1 · 산9-1 · 산9-3, 토지분만 부과) 2026년도 토지 정기과세내역서(과세번호 <code>043155</code>, 1면 5건 — 분리 3건 · 별도 2건) 전수 검증</td>
+            </tr>
+            <tr>
+                <th>검 토 결 론</th>
+                <td colspan="3" contenteditable="false"><b style="color:#047857;">[적정 과세 판정 · 검토 종결]</b> 과세표준의 97.9%가 최저세율 분리과세(<code>03-51</code>, 0.07%, 종부세 0원)로 부과 중이고 잔여 2.1%도 준보전산지 별도합산(<code>02-51</code>)으로 정상 과세되어 연간 총세액이 493,180원에 불과함</td>
+            </tr>
+        </table>
+
+        <div class="doc-title-box">
+            <h2>지방세(토지) 및 국세(종부세) 과오납 1차 사전검토 의견서 — [적정 과세]</h2>
+            <div class="doc-sub">대상 사업장: 한화호텔앤드리조트(주) 제천 사업장(충북 제천시 청풍면 광의리 임야 3필지/5건 — 토지분 단독)</div>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">2026년 제천 토지 지방세 총액</div>
+                <div class="kpi-val">493,180 원</div>
+                <div class="kpi-note">과세표준 5.65억 (재산세 41.1만 + 교육세 8.2만)</div>
+            </div>
+            <div class="kpi-card green-card">
+                <div class="kpi-label">과세 적정성 종합 판정</div>
+                <div class="kpi-val">적정 과세 (완료)</div>
+                <div class="kpi-note">97.9% 분리과세(03-51) · 2.1% 별도합산(02-51) · 종합 0건</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">5개년 환급 잠재 규모</div>
+                <div class="kpi-val">0 원 (종결)</div>
+                <div class="kpi-note">단독 경정청구 실익 없음 (산림계획 정상 반영)</div>
+            </div>
+        </div>
+
+        <div class="ok-bar" contenteditable="false">
+            <b>✅ [제천 사업장 전수 검토 종합 의견 — 적정 과세 및 종결 권고]</b><br>
+            제천시 청풍면 광의리 산7-1·산9-1·산9-3번지(임야 총 391,728㎡ ≒ 약 11.8만 평, 1989.07.01. 취득) 5건을 전수 검토한 결과, 종합합산 토지가 전무하고 <b>전체 과세표준의 97.9%(5.53억)가 최저세율 분리과세(<code>03-51</code> 보전산지, 0.07%, 종부세 0원)</b>로, 잔여 2.1%(1,187만)도 <b>산림계획 인가 준보전산지 별도합산(<code>02-51</code>, 0.2%)</b>으로 법령에 맞게 정상 과세되고 있습니다. 연간 총 세부담이 <b>493,180원</b>에 불과하므로 제천 사업장은 <b>과세 적정(검토 종결)</b>으로 분류합니다.
+        </div>
+
+        <h3 class="sec-title">Ⅰ. 2026년 제천 사업장(제천시청) 토지분 5건 전수 내역</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width:18%;">물건 소재지 (지번)</th>
+                    <th style="width:10%;">지목</th>
+                    <th style="width:15%;">과세유형 (산지구분)</th>
+                    <th style="width:12%;">현황면적 (㎡)</th>
+                    <th style="width:9%;">공시지가</th>
+                    <th style="width:14%;">과세표준 (원)</th>
+                    <th style="width:10%;">재산세(본세)</th>
+                    <th style="width:12%;">검토 판정</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>청풍면 광의리 산7-1</b></td>
+                    <td class="ctr">임야</td>
+                    <td class="ctr"><code>02-51</code> 별도(준보전)</td>
+                    <td class="num">2,154.78</td>
+                    <td class="num">1,850</td>
+                    <td class="num">2,790,440</td>
+                    <td class="num">5,580</td>
+                    <td class="ctr green-emph">적정 과세</td>
+                </tr>
+                <tr>
+                    <td><b>청풍면 광의리 산7-1</b></td>
+                    <td class="ctr">임야</td>
+                    <td class="ctr blue-emph"><code>03-51</code> 분리(보전)</td>
+                    <td class="num">263,254.22</td>
+                    <td class="num">1,850</td>
+                    <td class="num">340,914,215</td>
+                    <td class="num">238,639</td>
+                    <td class="ctr green-emph">적정 과세</td>
+                </tr>
+                <tr>
+                    <td><b>청풍면 광의리 산9-1</b></td>
+                    <td class="ctr">임야</td>
+                    <td class="ctr"><code>02-51</code> 별도(준보전)</td>
+                    <td class="num">4,858.00</td>
+                    <td class="num">2,670</td>
+                    <td class="num">9,079,602</td>
+                    <td class="num">18,159</td>
+                    <td class="ctr green-emph">적정 과세</td>
+                </tr>
+                <tr>
+                    <td><b>청풍면 광의리 산9-1</b></td>
+                    <td class="ctr">임야</td>
+                    <td class="ctr blue-emph"><code>03-51</code> 분리(보전)</td>
+                    <td class="num">96,469.00</td>
+                    <td class="num">2,670</td>
+                    <td class="num">180,300,561</td>
+                    <td class="num">126,210</td>
+                    <td class="ctr green-emph">적정 과세</td>
+                </tr>
+                <tr>
+                    <td><b>청풍면 광의리 산9-3</b></td>
+                    <td class="ctr">임야</td>
+                    <td class="ctr blue-emph"><code>03-51</code> 분리(보전)</td>
+                    <td class="num">24,992.00</td>
+                    <td class="num">1,830</td>
+                    <td class="num">32,014,752</td>
+                    <td class="num">22,410</td>
+                    <td class="ctr green-emph">적정 과세</td>
+                </tr>
+                <tr class="subtotal">
+                    <td class="ctr">제천 토지 총계</td>
+                    <td class="ctr">5건 (3필지)</td>
+                    <td class="ctr">도시지역 0원</td>
+                    <td class="num">391,728.00</td>
+                    <td class="ctr">-</td>
+                    <td class="num">565,099,570</td>
+                    <td class="num">410,990</td>
+                    <td class="ctr">총 493,180원</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3 class="sec-title">Ⅱ. 부수적 확인 사항 (단순 참고)</h3>
+
+        <div class="issue-card" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">1. [부수 참고] 산7-1·산9-1 준보전산지(02-51, 과표 1,187만) 산림경영계획 인가 유지 여부</span>
+                <span class="badge">적정 과세 종결</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>관련 법령:</b> 「지방세법」 제106조 제1항 제3호(보전산지 분리과세 0.07%), 제2호(준보전산지 별도합산).</li>
+                <li><b>실무 판단:</b> 97.9%가 이미 최저 분리과세(종부세 0원)로 부과 중이고, 잔여 2.1%의 연간 세액도 2.8만 원(교육세 포함)에 불과하므로 <b>단독 경정청구 실익 없음(적정 과세 종결)</b>으로 보고합니다.</li>
+            </ul>
+        </div>
+
+        <div class="sign-area">
+            <div class="sign-date" contenteditable="false">2026년 12월 16일</div>
+            <div class="sign-company">
+                <span>제이디비컨설팅 주식회사 대표이사 이 진 영</span>
+                <span class="seal-box">제이디비<br>컨설팅<br>대표인</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isEditing = false;
+        function toggleEdit() {
+            isEditing = !isEditing;
+            const root = document.getElementById('documentRoot');
+            const btn = document.getElementById('editBtn');
+            const notice = document.getElementById('editNotice');
+            root.querySelectorAll('[contenteditable]').forEach(el => el.setAttribute('contenteditable', isEditing ? 'true' : 'false'));
+            root.classList.toggle('editable-on', isEditing);
+            btn.classList.toggle('active', isEditing);
+            btn.innerText = isEditing ? '✅ 수정 완료' : '✏️ 내용 직접 수정';
+            notice.style.display = isEditing ? 'block' : 'none';
+        }
+        function exportToWord() {
+            if (isEditing) toggleEdit();
+            const docHtml = document.getElementById('documentRoot').innerHTML;
+            const wordTemplate = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>JDB컨설팅_한화호텔앤드리조트_제천사업장_1차사전검토의견서</title><style>body{font-family:'Malgun Gothic',sans-serif;font-size:9pt;color:#1e293b;line-height:1.5;}table{width:100%;border-collapse:collapse;margin-bottom:9px;font-size:8pt;}th,td{border:1px solid #64748b;padding:4px 6px;}th{background-color:#e2e8f0;color:#15284b;font-weight:bold;}.num{text-align:right;}.ctr{text-align:center;}</style></head><body>${docHtml}</body></html>`;
+            const blob = new Blob(['\ufeff', wordTemplate], { type: 'application/msword;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'JDB컨설팅_한화호텔앤드리조트_제천사업장_1차사전검토의견서_A4.doc';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+        }
+        function saveHtml() {
+            const wasEditing = isEditing; if (wasEditing) toggleEdit();
+            const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'JDB컨설팅_한화호텔앤드리조트_제천사업장_1차사전검토의견서_A4_수정본.html';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+            if (wasEditing) toggleEdit();
+        }
+    </script>
+</body>
+</html>
