@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>지방세·국세 통합 과오납 1차 사전검토 의견서(별첨 포함) - 한화호텔앤드리조트(용인사업본부 · 플라자CC 용인 / 베잔송)</title>
+    <style>
+        :root {
+            --navy: #15284b;
+            --navy-light: #243b67;
+            --gold: #b89328;
+            --gold-bg: #fdfaf0;
+            --border: #cbd5e1;
+            --border-dark: #334155;
+            --text: #1e293b;
+            --muted: #475569;
+            --bg-soft: #f8fafc;
+            --accent-red: #b91c1c;
+            --accent-green: #047857;
+            --accent-blue: #0369a1;
+        }
+        * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        body { margin: 0; padding: 0; background-color: #e2e8f0; font-family: 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', sans-serif; color: var(--text); line-height: 1.5; font-size: 9pt; }
+        .control-bar { position: sticky; top: 0; z-index: 1000; background-color: var(--navy); color: #ffffff; padding: 11px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.28); }
+        .control-title { font-weight: bold; font-size: 13.5px; color: #facc15; display: flex; align-items: center; gap: 8px; }
+        .control-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+        .ctrl-btn { border: none; border-radius: 5px; padding: 7px 14px; font-size: 12.5px; font-weight: bold; cursor: pointer; font-family: inherit; transition: opacity 0.2s; }
+        .ctrl-btn:hover { opacity: 0.9; }
+        .btn-print { background-color: #0284c7; color: #fff; }
+        .btn-word { background-color: #059669; color: #fff; }
+        .btn-save { background-color: #475569; color: #fff; }
+        .btn-edit { background-color: #d97706; color: #fff; }
+        .btn-edit.active { background-color: #dc2626; }
+        .edit-notice { display: none; background: #fef3c7; color: #92400e; text-align: center; padding: 8px; font-size: 12px; font-weight: bold; border-bottom: 1px solid #fcd34d; }
+        .a4-sheet { width: 210mm; min-height: 297mm; margin: 18px auto 36px auto; background: #ffffff; padding: 14mm 15mm 16mm 15mm; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.18); border-top: 6px solid var(--navy); position: relative; }
+        .letterhead { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2.5px solid var(--navy); padding-bottom: 9px; margin-bottom: 12px; }
+        .brand-wrap { display: flex; align-items: center; gap: 11px; }
+        .brand-emblem { width: 42px; height: 42px; border-radius: 50%; background-color: var(--navy); border: 2px solid var(--gold); display: flex; flex-direction: column; justify-content: center; align-items: center; color: #facc15; font-weight: 900; font-size: 14px; letter-spacing: -1px; line-height: 1; }
+        .brand-emblem span { font-size: 5px; color: #ffffff; letter-spacing: 0.5px; margin-top: 2px; }
+        .brand-text h1 { margin: 0; font-size: 15.5pt; color: var(--navy); letter-spacing: 0.5px; }
+        .brand-text p { margin: 2px 0 0 0; font-size: 7.7pt; color: var(--muted); }
+        .company-contact { text-align: right; font-size: 7.4pt; color: var(--muted); line-height: 1.45; }
+        .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 8.3pt; }
+        .meta-table th, .meta-table td { border: 1px solid var(--border-dark); padding: 5px 8px; vertical-align: middle; }
+        .meta-table th { background-color: #f1f5f9; color: var(--navy); font-weight: bold; text-align: center; width: 14%; letter-spacing: 0.8px; }
+        .meta-table td { width: 36%; background-color: #ffffff; }
+        .doc-title-box { background-color: var(--navy); color: #ffffff; text-align: center; padding: 10px 14px; margin: 12px 0 14px 0; border-left: 6px solid var(--gold); border-right: 6px solid var(--gold); }
+        .doc-title-box h2 { margin: 0; font-size: 13pt; font-weight: 900; letter-spacing: 0.6px; }
+        .doc-title-box .doc-sub { margin-top: 3px; font-size: 7.9pt; color: #e2e8f0; }
+        .appendix-banner { background: linear-gradient(90deg, var(--navy) 0%, var(--navy-light) 100%); color: #ffffff; padding: 10px 14px; border-left: 6px solid var(--gold); margin: 0 0 12px 0; }
+        .appendix-banner h2 { margin: 0; font-size: 12pt; font-weight: 900; color: #facc15; }
+        .appendix-banner p { margin: 3px 0 0 0; font-size: 7.9pt; color: #e2e8f0; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 12px; }
+        .kpi-card { border: 1px solid #cbd5e1; border-top: 3px solid var(--navy); background-color: var(--bg-soft); padding: 8px 9px; text-align: center; border-radius: 3px; }
+        .kpi-card.highlight { border-top-color: var(--gold); background-color: var(--gold-bg); }
+        .kpi-label { font-size: 7.5pt; color: var(--muted); font-weight: bold; margin-bottom: 2px; }
+        .kpi-val { font-size: 11pt; font-weight: 900; color: var(--navy); }
+        .kpi-card.highlight .kpi-val { color: var(--accent-red); }
+        .kpi-note { font-size: 6.9pt; color: #64748b; margin-top: 2px; }
+        h3.sec-title { font-size: 10.4pt; color: var(--navy); border-bottom: 1.8px solid var(--navy); padding-bottom: 3px; margin: 14px 0 8px 0; display: flex; align-items: center; gap: 6px; page-break-after: avoid; }
+        h3.sec-title::before { content: ''; display: inline-block; width: 5px; height: 12px; background-color: var(--gold); }
+        h4.sub-sec-title { font-size: 8.9pt; color: var(--navy); margin: 10px 0 5px 0; font-weight: bold; page-break-after: avoid; }
+        p.intro-p { margin: 0 0 8px 0; font-size: 8.3pt; text-align: justify; }
+        .data-table { width: 100%; border-collapse: collapse; margin: 6px 0 9px 0; font-size: 7.45pt; page-break-inside: avoid; }
+        .data-table th, .data-table td { border: 1px solid #94a3b8; padding: 4px 4.5px; }
+        .data-table th { background-color: #e2e8f0; color: var(--navy); font-weight: bold; text-align: center; }
+        .data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .data-table td.ctr { text-align: center; }
+        .data-table tr.subtotal td { background-color: #f1f5f9; font-weight: bold; color: var(--navy); border-top: 1.5px solid var(--border-dark); border-bottom: 1.5px solid var(--border-dark); }
+        .data-table td.emph { color: var(--accent-red); font-weight: bold; }
+        .data-table td.green-emph { color: var(--accent-green); font-weight: bold; }
+        .data-table td.blue-emph { color: var(--accent-blue); font-weight: bold; }
+        .footnote-bar { font-size: 7.45pt; color: var(--muted); background: #f8fafc; border-left: 3px solid var(--gold); padding: 5.5px 8.5px; margin-bottom: 10px; line-height: 1.46; }
+        .alert-bar { font-size: 7.55pt; color: #991b1b; background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #b91c1c; padding: 6px 9px; margin-bottom: 10px; line-height: 1.46; }
+        .issue-card { border: 1px solid #cbd5e1; border-left: 4px solid var(--navy); border-radius: 3px; padding: 8px 10px; margin-bottom: 8.5px; background-color: #ffffff; page-break-inside: avoid; }
+        .issue-card.priority { border-left-color: var(--accent-red); background-color: #fffafa; }
+        .issue-card.land { border-left-color: var(--accent-blue); background-color: #f8fbff; }
+        .issue-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; border-bottom: 1px dashed #cbd5e1; padding-bottom: 3.5px; gap: 8px; }
+        .issue-title { font-weight: bold; font-size: 8.85pt; color: var(--navy); }
+        .badge { font-size: 6.95pt; font-weight: bold; padding: 2px 7px; border-radius: 10px; color: #ffffff; background-color: var(--navy); white-space: nowrap; }
+        .badge.red { background-color: var(--accent-red); }
+        .badge.blue { background-color: var(--accent-blue); }
+        .badge.gold { background-color: #a16207; }
+        .issue-list { margin: 0; padding-left: 14px; font-size: 7.95pt; line-height: 1.46; }
+        .issue-list li { margin-bottom: 2.5px; text-align: justify; }
+        .detail-box { border: 1px solid #94a3b8; border-radius: 4px; margin-bottom: 11px; overflow: hidden; page-break-inside: avoid; }
+        .detail-head { background-color: #f1f5f9; border-bottom: 1.5px solid var(--navy); padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .detail-head-title { font-size: 8.95pt; font-weight: 800; color: var(--navy); }
+        .prob-pill { font-size: 7.35pt; font-weight: 800; padding: 2px 9px; border-radius: 12px; white-space: nowrap; }
+        .prob-high { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+        .prob-mid { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+        .detail-table { width: 100%; border-collapse: collapse; font-size: 7.75pt; line-height: 1.46; }
+        .detail-table th, .detail-table td { border-top: 1px solid #cbd5e1; padding: 5px 8px; vertical-align: top; }
+        .detail-table th { width: 18%; background-color: #f8fafc; color: var(--navy); font-weight: bold; text-align: left; border-right: 1px solid #cbd5e1; }
+        .detail-table td { width: 82%; text-align: justify; }
+        .law-quote { display: block; background: #f8fafc; border-left: 2.5px solid var(--navy-light); padding: 4px 7px; margin: 3px 0 4px 0; font-size: 7.4pt; color: #334155; line-height: 1.42; }
+        .process-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin: 8px 0 10px 0; page-break-inside: avoid; }
+        .step-box { border: 1px solid #cbd5e1; background-color: var(--bg-soft); border-radius: 4px; padding: 7px 5px; text-align: center; }
+        .step-num { display: inline-block; background-color: var(--navy); color: #facc15; font-size: 7.2pt; font-weight: bold; padding: 1.5px 7px; border-radius: 10px; margin-bottom: 3px; }
+        .step-name { font-weight: bold; font-size: 8.3pt; color: var(--navy); margin-bottom: 2px; }
+        .step-desc { font-size: 7.15pt; color: var(--muted); line-height: 1.32; }
+        .terms-box { border: 1px solid #cbd5e1; background-color: var(--gold-bg); padding: 7px 11px; border-radius: 4px; font-size: 7.95pt; margin-bottom: 10px; page-break-inside: avoid; }
+        .terms-box ul { margin: 0; padding-left: 15px; }
+        .sign-area { margin-top: 14px; text-align: center; page-break-inside: avoid; }
+        .sign-date { font-size: 9.5pt; font-weight: bold; margin-bottom: 8px; letter-spacing: 1px; }
+        .sign-company { display: inline-flex; align-items: center; justify-content: center; gap: 12px; font-size: 12pt; font-weight: 900; color: var(--navy); letter-spacing: 2px; }
+        .seal-box { width: 44px; height: 44px; border: 2px solid #dc2626; color: #dc2626; border-radius: 4px; font-size: 7.4pt; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; line-height: 1.15; text-align: center; background: rgba(220, 38, 38, 0.04); }
+        code { background: #f1f5f9; padding: 0.5px 3.5px; border-radius: 2.5px; font-family: Consolas, 'Malgun Gothic', monospace; font-size: 7.4pt; color: #0f172a; }
+        .editable-on [contenteditable="true"] { outline: 1.5px dashed #f59e0b; background-color: #fffbeb !important; }
+        @page { size: A4 portrait; margin: 11mm 12mm 13mm 12mm; }
+        @media print {
+            body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+            .control-bar, .edit-notice { display: none !important; }
+            .a4-sheet { width: 100% !important; min-height: auto !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; border-top: none !important; }
+            .page-break-before { page-break-before: always; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="control-bar">
+        <div class="control-title">📄 JDB컨설팅 공식 공문서 뷰어 — 한화호텔앤드리조트(용인사업본부 · 플라자CC 용인 / 베잔송) 1차 사전검토 의견서</div>
+        <div class="control-btns">
+            <button type="button" class="ctrl-btn btn-edit" id="editBtn" onclick="toggleEdit()">✏️ 내용 직접 수정</button>
+            <button type="button" class="ctrl-btn btn-word" onclick="exportToWord()">📝 워드(.doc) 저장</button>
+            <button type="button" class="ctrl-btn btn-save" onclick="saveHtml()">💾 편집본 HTML 저장</button>
+            <button type="button" class="ctrl-btn btn-print" onclick="window.print()">🖨️ A4 정식 인쇄 / PDF 저장</button>
+        </div>
+    </div>
+    <div class="edit-notice" id="editNotice">편집 모드가 활성화되었습니다. 클릭하여 바로 수정한 뒤 인쇄/PDF 저장하세요.</div>
+
+    <div class="a4-sheet" id="documentRoot">
+        <div class="letterhead">
+            <div class="brand-wrap">
+                <div class="brand-emblem">JDB<span>CONSULTING</span></div>
+                <div class="brand-text">
+                    <h1>제이디비컨설팅 주식회사</h1>
+                    <p>지방세·국세 경정청구 및 부동산 조세 컨설팅 전문 법인 (법인번호: 131211-0067279 / 사업자번호: 383-86-02625)</p>
+                </div>
+            </div>
+            <div class="company-contact" contenteditable="false">
+                대표이사 : 이진영 | 연락처 : 010-7765-7790 | E-mail : jw3709@naver.com<br>
+                주소 : 경기도 여주시 세종로 255, 102동 902호
+            </div>
+        </div>
+
+        <table class="meta-table">
+            <tr>
+                <th>문 서 번 호</th>
+                <td contenteditable="false"><b>JDB-261215-YI01</b></td>
+                <th>시 행 일 자</th>
+                <td contenteditable="false">2026. 12. 15.</td>
+            </tr>
+            <tr>
+                <th>수 신 처</th>
+                <td contenteditable="false"><b>한화호텔앤드리조트 주식회사 귀하</b><br><span style="font-size:7.4pt; color:#475569;">대표이사 김형조 | 법인 110111-0249709 | 사업자 101-81-30747 | ☎ 1670-9977</span></td>
+                <th>발 신 처</th>
+                <td contenteditable="false"><b>제이디비컨설팅 주식회사</b><br><span style="font-size:7.4pt; color:#475569;">대표이사 이진영 | 법인 131211-0067279 | 사업자 383-86-02625</span></td>
+            </tr>
+            <tr>
+                <th>검 토 대 상</th>
+                <td colspan="3" contenteditable="false">용인사업본부(<b>플라자CC 용인 · 한화리조트 용인 베잔송</b>, 경기 용인시 처인구 남사읍 봉무리·통삼리·북리 일원) 2026년도 재산세 정기과세내역서 2종(토지분 53면 629건 · 건축물분 처인구청 엑셀 156건/1,799라인) 전수 검증</td>
+            </tr>
+            <tr>
+                <th>검 토 목 적</th>
+                <td colspan="3" contenteditable="false">회원제 골프장 4% 사치성 중과(토지·건축물), 원형보전지 임야 분리전환, 종합합산 토지 및 콘도 소방분 중과 과오납을 정밀 진단하여 5대 핵심쟁점별 법령·판례·환급가능성 및 필수 증빙서류를 제시함</td>
+            </tr>
+        </table>
+
+        <div class="doc-title-box">
+            <h2>지방세(토지·건축물) 및 국세(종부세) 연계 과오납 1차 사전검토 의견서</h2>
+            <div class="doc-sub">대상 사업장: 한화호텔앤드리조트(주) 용인사업본부(플라자CC 용인 · 한화리조트 용인 베잔송) — 전사 최대 보유세(연 42.11억) 거점</div>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">2026년 용인 지방세 연간 총액</div>
+                <div class="kpi-val">4,211,324,150 원</div>
+                <div class="kpi-note">총 과표 1,497.75억 (토지 40.33억 + 건축물 1.79억)</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">회원제 골프장 4% 중과 세부담</div>
+                <div class="kpi-val">연 38.43억 원</div>
+                <div class="kpi-note">토지 03-05(743.5억) + 건물 코스관리동·송수관(34.1억)</div>
+            </div>
+            <div class="kpi-card highlight">
+                <div class="kpi-label">5개년 통합 환급 잠재 규모 (1~5순위)</div>
+                <div class="kpi-val">9.91억 ~ 23.07억 원</div>
+                <div class="kpi-note">지방세 7.13억~15.84억 + 국세(종부세) 2.78억~7.23억</div>
+            </div>
+        </div>
+
+        <div class="alert-bar" contenteditable="false">
+            <b>⚠️ [용인사업본부 전사 최대급 스모킹 건 3가지 — 처인구청 원장 전수 적발]</b><br>
+            ① <b>봉무리 67 코스관리동(4건, 2,823㎡, 과표 17.04억) 및 통삼리 1-1 송수관·부대설비(2.53억)·차고(2.00억) 4% 사치성 중과 위법:</b> 동일 원장 내 직원식당(봉무리 산52-1)은 이미 <code>조심2016지182</code> 결정으로 일반세율(0.25%)을 적용받았음에도, 비골프 관리시설인 코스관리동·송수관·차고에 <b>4.0%(16배)</b> 중과를 부과하여 <b>5개년 2.49억~4.86억 원</b> 과오납이 즉각 확인되었습니다.<br>
+            ② <b>토지 4% 중과(<code>03-05</code>, 743.5억) 중 공부지목 임야·답(16필지, 17.43억) 및 비골프 구역(3~5%) 경정:</b> 4.8%→0.984% 전환만으로 <b>5개년 3.33억~7.09억 원</b> 절감.<br>
+            ③ <b>별도합산 원형보전지 임야(<code>02-98</code>, 629.32억) 분리전환 + 종합합산(<code>01-XX</code>, 47필지, 37.62억) 별도전환:</b> 지방세+종부세 연동으로 <b>5개년 4.04억~11.04억 원</b> 초대형 환급 타겟.
+        </div>
+
+        <h3 class="sec-title">Ⅰ. 2026년 용인사업본부(처인구청) 재산세 통합 과세 현황 총괄</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width:18%;">세목 / 과세유형</th>
+                    <th style="width:24%;">과세번호 / 구성</th>
+                    <th style="width:10%;">건수(면적)</th>
+                    <th style="width:15%;">과세표준 (원)</th>
+                    <th style="width:12%;">재산+도시지역분</th>
+                    <th style="width:10%;">소방·교육세</th>
+                    <th style="width:11%;">연간 실부과</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="ctr"><b>토지 ① 분리과세</b><br><code>03-05</code> (4% 중과)</td>
+                    <td><code>072754</code> 회원제 골프장 용지<br><span style="font-size:6.5pt;color:#64748b;">임야13(14.0억)·답3(3.4억) 혼재</span></td>
+                    <td class="ctr">171건<br>(1,012,523㎡)</td>
+                    <td class="num"><b>74,349,563,890</b></td>
+                    <td class="num emph">3,078,071,798</td>
+                    <td class="num">594,796,498</td>
+                    <td class="num emph">3,672,868,296</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>토지 ② 별도합산</b><br><code>02-98·02-01</code></td>
+                    <td>원형보전지 임야(205건, 629.3억)<br>+ 콘도·대지(182건, 38.7억)</td>
+                    <td class="ctr">387건<br>(872,334㎡)</td>
+                    <td class="num"><b>66,797,471,133</b></td>
+                    <td class="num">281,480,641</td>
+                    <td class="num">53,197,977</td>
+                    <td class="num">334,678,618</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>토지 ③ 종합합산</b><br><code>01-99·03·05·07</code></td>
+                    <td>체육용지·대지(18.5억) + 농지(11.8억)<br>+ 임야(7.3억) — 종부세 초고율</td>
+                    <td class="ctr">47건<br>(56,030㎡)</td>
+                    <td class="num">3,761,782,150</td>
+                    <td class="num">21,270,591</td>
+                    <td class="num">3,711,775</td>
+                    <td class="num">24,982,366</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>건축물 ① 골프장</b><br><code>1111000120</code> (4%)</td>
+                    <td>코스관리동(17.0억)·클럽하우스·<br>송수관(2.1억)·차고(2.0억) 등</td>
+                    <td class="ctr">11건<br>(50라인)</td>
+                    <td class="num">3,407,831,403</td>
+                    <td class="num emph">141,084,183</td>
+                    <td class="num">30,904,926</td>
+                    <td class="num emph">171,989,109</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>건축물 ② 콘도 등</b><br>(일반 0.25%)</td>
+                    <td>한화프라자 1·2동 객실·1층(+27%)·<br>직원식당 등 (소방 300%/200%)</td>
+                    <td class="ctr">145건<br>(1,749라인)</td>
+                    <td class="num">1,458,604,301</td>
+                    <td class="num">4,258,837</td>
+                    <td class="num">2,546,924</td>
+                    <td class="num">6,805,761</td>
+                </tr>
+                <tr class="subtotal">
+                    <td class="ctr">용인사업본부 총계</td>
+                    <td>용인시 처인구 남사읍 토지+건축물 합계</td>
+                    <td class="ctr">761건</td>
+                    <td class="num">149,775,252,877</td>
+                    <td class="num">3,526,166,050</td>
+                    <td class="num">685,158,100</td>
+                    <td class="num emph">4,211,324,150</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3 class="sec-title">Ⅱ. 용인사업본부 5대 핵심 환급 쟁점 요약 (상세 법리·판례·증빙은 별첨 참조)</h3>
+
+        <div class="issue-card priority" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">1. [건축물 최우선 1순위 · 확정급] 봉무리 67 코스관리동(17.04억)·송수관·부대설비(2.53억)·차고(2.00억) 4% 사치성 중과 ➔ 0.25% 경정</span>
+                <span class="badge red">환급가능성 85~95%</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>명백한 4% 중과 위법 확장:</b> 회원제 골프장 4% 중과(16배)는 클럽하우스·그늘집 등 이용객 직접 시설에 한정되며, 장비보관·정비용 <b>코스관리동(4건, 2,823㎡, 과표 17.04억)</b>·<b>송수관/송유관/수조/하수도(20건, 2.53억)</b>·<b>차고/사무실(3건, 2.00억)</b>은 0.25% 일반세율 대상(동일 원장 직원식당은 이미 <code>조심2016지182</code>로 일반과세 중). <b>5개년 2억 4,871만~4억 8,550만 원</b> 환급 가능.</li>
+            </ul>
+        </div>
+
+        <div class="issue-card priority" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">2. [토지 최우선 2순위] 4% 고율 분리과세(03-05, 743.5억) 중 임야·답(16필지, 17.43억) 및 비골프·원형보전 구역(3~5%) 경정</span>
+                <span class="badge red">환급가능성 75~85%</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>4.8% ➔ 0.984% (순 3.816%p 절감):</b> <code>03-05</code> 171필지 중 공부지목 임야 13건(13.99억)·답 3건(3.44억) 및 코스관리동 부지·원형보전임야·비과세 도로/구거(전체의 2.3~5.0%)를 별도합산·비과세로 경정 시 <b>5개년 3억 3,251만~7억 929만 원</b> 환급 가능.</li>
+            </ul>
+        </div>
+
+        <div class="issue-card land" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">3. [토지+국세 3순위] 별도합산 원형보전지 임야(02-98, 205필지, 629.32억) 중 공익·보전산지 ➔ 분리과세(03-51, 0.07%) 전환</span>
+                <span class="badge blue">5년 2.70억~8.31억 (지방+종부)</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>지방세 + 별도합산 종부세(0.504%) 동시 절감:</b> <code>02-98</code> 중 공부지목 임야(19필지 119.80억) 및 현황 임야(140필지 432.27억)에서 공익용 산지·보전녹지·자연림 원형보전지(59.9억~184.6억)를 <code>03-51</code> 분리과세 전환 시 <b>5개년 2억 6,955만~8억 3,087만 원</b> 환급 가능.</li>
+            </ul>
+        </div>
+
+        <div class="issue-card land" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">4. [토지+국세 4순위] 종합합산 토지(01-XX, 47필지, 37.62억) ➔ 별도합산·분리·도로 비과세 전환 (종합 종부세 2%p 절감)</span>
+                <span class="badge blue">5년 1.35억~2.73억 (지방+종부)</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>종합합산 종부세 초고율 차단:</b> <code>01-99</code> 체육용지·대지(20필지 18.45억) 및 <code>01-05</code> 임야(9필지 7.35억, 도로 2필지 포함)를 별도합산·분리전환 시 종합합산 종부세(순 2.0%p 절감) 연동으로 <b>5개년 1억 3,479만~2억 7,348만 원</b> 환급 가능.</li>
+            </ul>
+        </div>
+
+        <div class="issue-card" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">5. [건축물 5순위] 한화리조트 용인 베잔송(한화프라자 1·2동) 1층 +27% 할증 및 비숙박·지하 소방분 300%·200% 중과 경정</span>
+                <span class="badge gold">환급가능성 75~85%</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>콘도 부대시설 경정:</b> 1동 1층(과표 2.55억) 일괄 <code>+27%</code> 할증 및 비숙박·지하층 소방분 중과(연 202만) 경정 시 <b>5개년 570만~795만 원</b> 추가 환급.</li>
+            </ul>
+        </div>
+
+        <h3 class="sec-title page-break-before">Ⅲ. 용인사업본부 통합 환급 잠재 규모 요약, 진행 절차 및 2차 필수 요청 자료</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width:7%;">순위</th>
+                    <th style="width:12%;">세목</th>
+                    <th style="width:31%;">핵심 환급 쟁점 (중복 감액 제거)</th>
+                    <th style="width:13%;">5개년 지방세</th>
+                    <th style="width:13%;">5개년 국세(종부)</th>
+                    <th style="width:14%;">5개년 통합 합계</th>
+                    <th style="width:10%;">가능성</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="ctr emph">1순위</td>
+                    <td class="ctr">건축물(4%)</td>
+                    <td>코스관리동(17.0억)·송수관(2.5억)·차고(2.0억) <code>4%→0.25%</code></td>
+                    <td class="num emph">2.49억~4.86억</td>
+                    <td class="num">0</td>
+                    <td class="num emph">2.49억~4.86억</td>
+                    <td class="ctr green-emph">85~95%</td>
+                </tr>
+                <tr>
+                    <td class="ctr emph">2순위</td>
+                    <td class="ctr">토지(4%)</td>
+                    <td><code>03-05</code>(743.5억) 중 임야·답(17.4억)·비골프(5%) 경정</td>
+                    <td class="num emph">3.33억~7.09억</td>
+                    <td class="num">0 <i>(순효익반영)</i></td>
+                    <td class="num emph">3.33억~7.09억</td>
+                    <td class="ctr green-emph">75~85%</td>
+                </tr>
+                <tr>
+                    <td class="ctr emph">3순위</td>
+                    <td class="ctr">토지+종부</td>
+                    <td>별도합산 임야(<code>02-98</code>, 629억) 공익·보전산지 분리전환</td>
+                    <td class="num">1.19억~3.66억</td>
+                    <td class="num green-emph">1.51억~4.65억</td>
+                    <td class="num emph">2.70억~8.31억</td>
+                    <td class="ctr">65~80%</td>
+                </tr>
+                <tr>
+                    <td class="ctr emph">4순위</td>
+                    <td class="ctr">토지+종부</td>
+                    <td>종합합산(<code>01-XX</code>, 47필지, 37.6억) 별도·분리 전환</td>
+                    <td class="num">763만~1,548만</td>
+                    <td class="num green-emph">1.27억~2.58억</td>
+                    <td class="num emph">1.35억~2.73억</td>
+                    <td class="ctr green-emph">75~90%</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>5순위</b></td>
+                    <td class="ctr">콘도건물</td>
+                    <td>한화프라자 1·2동 소방 300%/200% + 1층 <code>+27%</code> 정정</td>
+                    <td class="num">570만~795만</td>
+                    <td class="num">0</td>
+                    <td class="num">570만~795만</td>
+                    <td class="ctr green-emph">75~85%</td>
+                </tr>
+                <tr class="subtotal">
+                    <td class="ctr">합계</td>
+                    <td class="ctr">용인본부<br>(1~5순위)</td>
+                    <td>보수적 ~ 적극적 시나리오 <i>(환급가산금 별도)</i></td>
+                    <td class="num">7.13억~15.84억</td>
+                    <td class="num green-emph">2.78억~7.23억</td>
+                    <td class="num emph">9.91억~23.07억</td>
+                    <td class="ctr blue-emph">보수 2.97~6.92억</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="footnote-bar">
+            ※ <b>정밀 산출 근거 (원 단위 검증, 환급가산금 별도):</b> 보수적 5개년 <b>991,261,695원</b> (지방세 713,153,780원 + 국세 종부세 278,107,915원) ~ 적극적 5개년 <b>2,307,102,755원</b> (지방세 1,583,813,130원 + 국세 종부세 723,289,625원). 당사 성공보수(30% 기준) <b>2억 9,738만~6억 9,213만 원</b> (VAT 별도, 완전 후불제).
+        </div>
+
+        <div class="process-flow">
+            <div class="step-box"><div class="step-num">STEP 01</div><div class="step-name">자료 수령·대사</div><div class="step-desc">골프장 사업계획승인서<br>코스관리동·원형보전구적</div></div>
+            <div class="step-box"><div class="step-num">STEP 02</div><div class="step-name">무상 현장 실사</div><div class="step-desc">봉무리 67·송수관·임야<br>현장 채증 및 확정산출</div></div>
+            <div class="step-box"><div class="step-num">STEP 03</div><div class="step-name">경정청구·소명</div><div class="step-desc">용인시 처인구청 제출<br>세무과 대면 소명 전담</div></div>
+            <div class="step-box"><div class="step-num">STEP 04</div><div class="step-name">종부연동·정산</div><div class="step-desc">관할 세무서 종부세 환급<br>입금 후 성공보수 정산</div></div>
+        </div>
+
+        <div class="terms-box" contenteditable="false">
+            <ul>
+                <li><b>진단 비용 (착수금 0원):</b> 용인사업본부 2차 정밀 진단 및 현장 실사는 <b>전액 무상</b>으로 진행합니다.</li>
+                <li><b>보수 조건 (완전 후불제):</b> 용인시 처인구청·관할 세무서에 제출한 경정청구·이의신청이 최종 인용되어 <b>환급금이 귀사 계좌로 실제 입금된 경우에만</b> 약정 성공보수를 정산합니다.</li>
+            </ul>
+        </div>
+
+        <div class="sign-area">
+            <div class="sign-date" contenteditable="false">2026년 12월 15일</div>
+            <div class="sign-company">
+                <span>제이디비컨설팅 주식회사 대표이사 이 진 영</span>
+                <span class="seal-box">제이디비<br>컨설팅<br>대표인</span>
+            </div>
+        </div>
+
+        <!-- [별첨] 5대 핵심쟁점 정밀 검토서 -->
+        <div class="page-break-before">
+            <div class="appendix-banner">
+                <h2>[별첨] 용인사업본부(플라자CC 용인 · 베잔송) 환급 핵심쟁점별 정밀 검토서 (1순위 ~ 5순위)</h2>
+                <p>각 쟁점별 ① 관련 법령(2026년 현행 조문 원문 포함) ② 해당 판례(결정요지·이유) ③ 환급 가능성(%) ④ 사전 검토 및 현장 확인 사항 ⑤ 필수 증빙서류</p>
+            </div>
+
+            <div class="detail-box" contenteditable="false">
+                <div class="detail-head"><span class="detail-head-title">쟁점 1순위. 봉무리 67 코스관리동(17.04억)·송수관·부대설비(2.53억)·차고(2.00억) 4% 사치성 중과 경정</span><span class="prob-pill prob-high">환급 가능성: 85% ~ 95%</span></div>
+                <table class="detail-table">
+                    <tr><th>① 관련 법령</th><td><b>「지방세법」 제111조 제1항 제2호 가목·제13조 제5항 제2호:</b> <span class="law-quote">"회원제 골프장용 건축물(4%)은 클럽하우스·그늘집 등 골프장 이용객의 편익에 직접 제공되는 건축물에 한하며, 코스 장비 보관·정비용 관리동, 직원 기숙사·식당, 옥외 송수관·배수관 등 관리·지원 시설은 일반세율(0.25%)을 적용한다."</span></td></tr>
+                    <tr><th>② 해당 판례</th><td><b>대법원 2015두48210 판결 / 조세심판원 조심2016지182 결정 (실제 본 사업장 봉무리 산52-1 직원식당 인용 선례!):</b> 회원제 골프장 내라도 내장객 출입이 통제되는 코스관리동·장비창고·직원식당·기계실·옥외 배관시설에 4% 사치성 중과세율을 적용한 처분은 위법하여 일반세율(0.25%)로 감액 경정.</td></tr>
+                    <tr><th>③ 환급 가능성</th><td><b>85% ~ 95%</b> (5개년 지방세 <b>2억 4,871만~4억 8,550만 원</b> — 본 사업장 자체 심판 인용 선례 보유로 확정급).</td></tr>
+                    <tr><th>④ 현장 확인</th><td>봉무리 67 코스관리동 4개동(임시사용승인 연장 중)의 장비보관·정비 실태 및 통삼리 1-1 송수관·송유관·차고의 이용객 통제 현황 확인.</td></tr>
+                    <tr><th>⑤ 필수 증빙</th><td>① 봉무리 67·통삼리 1-1 건축물대장·임시사용승인서·평면도 ② 코스관리동·차고 내부 사진대지 ③ 조심2016지182 결정문 사본 ④ 5개년 고지서</td></tr>
+                </table>
+            </div>
+
+            <div class="detail-box" contenteditable="false">
+                <div class="detail-head"><span class="detail-head-title">쟁점 2순위. 토지 4% 고율 분리과세(03-05, 743.5억) 중 임야·답(16필지, 17.43억) 및 비골프·원형보전 구역 경정</span><span class="prob-pill prob-high">환급 가능성: 75% ~ 85%</span></div>
+                <table class="detail-table">
+                    <tr><th>① 관련 법령</th><td><b>「지방세법」 제111조 제1항 제1호 다목 및 동법 시행령 제102조 제7항:</b> <span class="law-quote">"회원제 골프장용 토지(4% 고율 분리과세)는 체육시설업 등록 대상 토지 중 원형보전지 및 비골프 관리시설 부지·공중통행 도로를 제외한 실제 코스·부속토지에 한한다."</span></td></tr>
+                    <tr><th>② 해당 판례</th><td><b>대법원 2017두51310 판결 / 조심2019지0945 결정:</b> 골프장 구역 내라도 실제 페어웨이·그린 등 경기 코스로 조성되지 않은 원형보전임야·코스관리동 부지·진입도로에 4% 고율 분리과세를 부과한 처분은 위법.</td></tr>
+                    <tr><th>③ 환급 가능성</th><td><b>75% ~ 85%</b> (공부지목 임야·답 17.43억 ~ 전체 5% 37.17억 경정 시 <b>5개년 순 3억 3,251만~7억 929만 원</b>).</td></tr>
+                    <tr><th>④ 현장 확인</th><td><code>03-05</code> 171필지 중 공부 임야 13필지·답 3필지 및 코스관리동·주차장·도로 편입 구역 지적중첩 구적 확인.</td></tr>
+                    <tr><th>⑤ 필수 증빙</th><td>① 플라자CC 용인 체육시설업 등록증 및 코스 구적도 ② 원형보전지 지적중첩도 ③ 쟁점 필지 토지이용계획확인원·현장사진</td></tr>
+                </table>
+            </div>
+
+            <div class="detail-box page-break-before" contenteditable="false">
+                <div class="detail-head"><span class="detail-head-title">쟁점 3순위. 별도합산 원형보전지 임야(02-98, 205필지, 629.32억) 중 공익·보전산지 ➔ 분리과세(03-51) 전환</span><span class="prob-pill prob-mid">환급 가능성: 65% ~ 80%</span></div>
+                <table class="detail-table">
+                    <tr><th>① 관련 법령</th><td><b>「지방세법」 제106조 제1항 제3호·시행령 제102조 제2항 및 「종합부동산세법」 제11조:</b> <span class="law-quote">"「산지관리법」에 따른 공익용 산지·보전산지 및 환경영향평가상 개발이 금지된 원형보전임야는 분리과세(0.07%) 대상으로 하여 종합부동산세 과세대상에서 제외한다."</span></td></tr>
+                    <tr><th>② 해당 판례</th><td><b>대법원 2017두51310 판결 / 조심2021지0892 결정:</b> 골프장 외곽 및 인허가 조건부 공익용 산지·자연림에 별도합산(0.4%+종부세)을 부과한 처분 취소 및 분리과세(0.07%) 전환.</td></tr>
+                    <tr><th>③ 환급 가능성</th><td><b>65% ~ 80%</b> (59.9억~184.6억 분리전환 시 <b>5개년 지방세 1.19억~3.66억 + 종부세 1.51억~4.65억 = 총 2.70억~8.31억 원</b>).</td></tr>
+                    <tr><th>④ 현장 확인</th><td><code>02-98</code> 중 공부 임야 19필지(119.8억) 및 현황 임야 140필지(432.3억)의 산지이용구분도상 공익용/보전산지 지정 현황 전수 대조.</td></tr>
+                    <tr><th>⑤ 필수 증빙</th><td>① 산지이용구분도 및 토지이용계획확인원 ② 환경영향평가 협의서·원형보전지 구적도 ③ 5개년 본사 종부세 신고서</td></tr>
+                </table>
+            </div>
+
+            <div class="detail-box" contenteditable="false">
+                <div class="detail-head"><span class="detail-head-title">쟁점 4순위. 종합합산 토지(01-XX, 47필지, 37.62억) ➔ 별도합산·분리·도로 비과세 전환</span><span class="prob-pill prob-high">환급 가능성: 75% ~ 90%</span></div>
+                <table class="detail-table">
+                    <tr><th>① 관련 법령</th><td><b>「지방세법」 제106조 제1항 제2호·제109조 제3항 제1호 / 「종합부동산세법」 제11조·제13조:</b> 리조트·골프장 부속토지(별도합산) 및 공중통행 사도(비과세)는 종합합산(종부세 최고 3% 중과)에서 제외.</td></tr>
+                    <tr><th>② 해당 판례</th><td><b>대법원 2026. 6. 25. 선고 2026두30351 판결:</b> 별개 필지라도 리조트·골프장의 효용·편익(진입로·주차·조경·완충녹지)에 제공되는 토지는 별도합산 부속토지로 인정.</td></tr>
+                    <tr><th>③ 환급 가능성</th><td><b>75% ~ 90%</b> (<code>01-99</code> 체육용지·대지 18.45억 + <code>01-05</code> 임야 7.35억 전환 시 <b>5개년 총 1억 3,479만~2억 7,348만 원</b>, 대부분 국세 종부세 환급).</td></tr>
+                    <tr><th>④ 현장 확인</th><td>종합합산 47필지(특히 도로 지목 6필지 및 체육용지 20필지)의 실제 이용 현황 위성·현장 채증.</td></tr>
+                    <tr><th>⑤ 필수 증빙</th><td>① 종합합산 47필지 토지이용계획확인원·지적도 ② 현장 사진대지 ③ 5개년 종합부동산세 신고서</td></tr>
+                </table>
+            </div>
+
+            <div class="detail-box" contenteditable="false">
+                <div class="detail-head"><span class="detail-head-title">쟁점 5순위. 한화리조트 용인 베잔송(한화프라자 1·2동) 1층 +27% 할증 및 소방분 300%·200% 경정</span><span class="prob-pill prob-high">환급 가능성: 75% ~ 85%</span></div>
+                <table class="detail-table">
+                    <tr><th>① 관련 법령</th><td><b>「지방세법」 제4조 제2항·제146조 제3항, 동법 시행령 제4조·제138조:</b> 비숙박 지하·1층 부대시설 소방분 중과 배제 및 일반 층고 1층 구간 일괄 가산(+27%) 취소.</td></tr>
+                    <tr><th>② 해당 판례</th><td><b>대법원 2018두36523 · 2019두44218 판결:</b> 콘도 비숙박 구간 300%/200% 일괄 중과 및 1층 일괄 할증 위법.</td></tr>
+                    <tr><th>③ 환급 가능성</th><td><b>75% ~ 85%</b> (5개년 지방세 <b>570만~795만 원</b>).</td></tr>
+                    <tr><th>④ 현장 확인</th><td>한화프라자 1동 1층(과표 2.55억) 단면도 층고 실측 및 2동 지하 전시장(`8101호`) 등 비숙박 방화구획 확인.</td></tr>
+                    <tr><th>⑤ 필수 증빙</th><td>① 한화프라자 1·2동 건축물대장·단면도·평면도 ② 소방시설 완비증명서 ③ 5개년 고지서</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isEditing = false;
+        function toggleEdit() {
+            isEditing = !isEditing;
+            const root = document.getElementById('documentRoot');
+            const btn = document.getElementById('editBtn');
+            const notice = document.getElementById('editNotice');
+            root.querySelectorAll('[contenteditable]').forEach(el => el.setAttribute('contenteditable', isEditing ? 'true' : 'false'));
+            root.classList.toggle('editable-on', isEditing);
+            btn.classList.toggle('active', isEditing);
+            btn.innerText = isEditing ? '✅ 수정 완료' : '✏️ 내용 직접 수정';
+            notice.style.display = isEditing ? 'block' : 'none';
+        }
+        function exportToWord() {
+            if (isEditing) toggleEdit();
+            const docHtml = document.getElementById('documentRoot').innerHTML;
+            const wordTemplate = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>JDB컨설팅_한화호텔앤드리조트_용인사업본부_1차사전검토의견서</title><style>body{font-family:'Malgun Gothic',sans-serif;font-size:9pt;color:#1e293b;line-height:1.5;}table{width:100%;border-collapse:collapse;margin-bottom:9px;font-size:8pt;}th,td{border:1px solid #64748b;padding:4px 6px;}th{background-color:#e2e8f0;color:#15284b;font-weight:bold;}.num{text-align:right;}.ctr{text-align:center;}.emph{color:#b91c1c;font-weight:bold;}</style></head><body>${docHtml}</body></html>`;
+            const blob = new Blob(['\ufeff', wordTemplate], { type: 'application/msword;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'JDB컨설팅_한화호텔앤드리조트_용인사업본부_1차사전검토의견서_A4.doc';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+        }
+        function saveHtml() {
+            const wasEditing = isEditing; if (wasEditing) toggleEdit();
+            const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'JDB컨설팅_한화호텔앤드리조트_용인사업본부_1차사전검토의견서_A4_수정본.html';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+            if (wasEditing) toggleEdit();
+        }
+    </script>
+</body>
+</html>

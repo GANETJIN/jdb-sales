@@ -1,35 +1,21 @@
 ===================================================================
-JDB컨설팅 영업관리 웹앱 V6.2 (한화호텔앤드리조트 전사 통합 대시보드)
+JDB컨설팅 영업관리 웹앱 V6.3 (한화호텔앤드리조트 전사 통합 대시보드)
 GitHub Pages (https://github.com/GANETJIN/jdb-sales) 배포 가이드
-기준일: 2026. 12. 15. (10개 사업장 통합 · 적극적 목표 55.08억 원)
+기준일: 2026. 12. 15. (11개 사업장 통합 · 적극적 목표 78.15억 원)
 ===================================================================
 
-1. 패키지 구성 (V6.2 업데이트 — 서울 본사 사업장 10번째 거점 통합)
-   - index.html : 통합 대시보드(메인) + 10개 사업장 상세 뷰어 + 기존 V5.6 100대 환급 계산기
-   - docs/      : 거제·설악·양양·서울본사·여수·평창 공식 A4 공문서 HTML 14종
-     · geoje_opinion.html        (거제 벨버디어 1차 사전검토의견서 v3)
-     · geoje_dashboard.html      (거제 단일 로드맵 & 대시보드)
-     · geoje_claim.html          (거제시청 이의신청·경정청구서 패키지 v3)
-     · geoje_objection.html      (거제 이의신청 의견서)
-     · seorak_opinion.html       (설악사업본부 예비검토의견서 5대별첨)
-     · seorak_sokcho_claim.html  (속초시장 제출용 경정청구·이의신청서)
-     · seorak_goseong_claim.html (고성군수 제출용 경정청구·이의신청서)
-     · seorak_jongbu_claim.html  (관할세무서 종부세 연동 경정청구서)
-     · seorak_briefing.html      (속초·고성 대면 소명용 브리핑 & Q&A)
-     · seorak_checklist.html     (설악 현장실사 및 증빙 16종 협조전)
-     · yangyang_opinion.html     (양양 브리드호텔·사택 1차 사전검토의견서)
-     · seoul_hq_opinion.html     (서울 본사 더 플라자·동대문 삼희 1차 사전검토의견서 ★신규)
-     · yeosu_opinion.html        (여수 벨메르 1차 사전검토의견서)
-     · pyeongchang_opinion.html  (평창 한화리조트 1차 사전검토의견서)
+1. 패키지 구성 (V6.3 업데이트 — 용인사업본부 11번째 전사 최대 거점 통합)
+   - index.html : 통합 대시보드(메인) + 11개 사업장 상세 뷰어 + 기존 V5.6 100대 환급 계산기
+   - docs/      : 거제·설악·용인·양양·서울본사·여수·평창 공식 A4 공문서 HTML 15종
+     · yongin_opinion.html       (용인사업본부 플라자CC·베잔송 1차 사전검토의견서 ★신규)
+     · geoje_opinion.html 외 3종 / seorak_opinion.html 외 5종
+     · yangyang_opinion.html / seoul_hq_opinion.html / yeosu_opinion.html / pyeongchang_opinion.html
 
-2. 전사 10개 사업장 통합 요약 (5개년 환급 잠재 규모)
-   - 총 과세표준: 3,624.40억 원 / 연간 지방세 총액: 32.87억 원
-   - 적극적 목표: 55.08억 원 (지방세 23.35억 + 국세 종부세 31.72억) / 성공보수(30%) 16.52억
-   - 보수적 기준: 27.07억 원 (지방세 12.04억 + 국세 종부세 15.03억) / 성공보수(30%) 8.12억
+2. 전사 11개 사업장 통합 요약 (5개년 환급 잠재 규모)
+   - 총 과세표준: 5,122.15억 원 / 연간 지방세 총액: 74.98억 원
+   - 적극적 목표: 78.15억 원 (지방세 39.19억 + 국세 종부세 38.96억) / 성공보수(30%) 23.44억
+   - 보수적 기준: 36.98억 원 (지방세 19.17억 + 국세 종부세 17.81억) / 성공보수(30%) 11.09억
 
 3. GitHub 업로드 방법 (30초 완료)
-   ① 이 ZIP 파일의 압축을 풉니다.
-   ② https://github.com/GANETJIN/jdb-sales 저장소로 이동합니다.
-   ③ [Add file] -> [Upload files]를 클릭합니다.
-   ④ 압축을 푼 `index.html` 파일과 `docs` 폴더를 통째로 드래그 앤 드롭합니다.
-   ⑤ 하단 [Commit changes] 버튼을 클릭하면 약 1분 뒤 GitHub Pages에 즉시 반영됩니다.
+   ① ZIP 압축 해제 -> https://github.com/GANETJIN/jdb-sales -> [Add file] -> [Upload files]
+   ② `index.html`과 `docs` 폴더 드래그 앤 드롭 -> [Commit changes]
