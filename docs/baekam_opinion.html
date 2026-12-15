@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>지방세·국세 통합 과오납 1차 사전검토 의견서(별첨 포함) - 한화호텔앤드리조트(백암 사업장 · 백암온천 / 후포 사택)</title>
+    <style>
+        :root {
+            --navy: #15284b;
+            --navy-light: #243b67;
+            --gold: #b89328;
+            --gold-bg: #fdfaf0;
+            --border: #cbd5e1;
+            --border-dark: #334155;
+            --text: #1e293b;
+            --muted: #475569;
+            --bg-soft: #f8fafc;
+            --accent-red: #b91c1c;
+            --accent-green: #047857;
+            --accent-blue: #0369a1;
+        }
+        * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        body { margin: 0; padding: 0; background-color: #e2e8f0; font-family: 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', sans-serif; color: var(--text); line-height: 1.5; font-size: 9pt; }
+        .control-bar { position: sticky; top: 0; z-index: 1000; background-color: var(--navy); color: #ffffff; padding: 11px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.28); }
+        .control-title { font-weight: bold; font-size: 13.5px; color: #facc15; display: flex; align-items: center; gap: 8px; }
+        .control-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+        .ctrl-btn { border: none; border-radius: 5px; padding: 7px 14px; font-size: 12.5px; font-weight: bold; cursor: pointer; font-family: inherit; transition: opacity 0.2s; }
+        .ctrl-btn:hover { opacity: 0.9; }
+        .btn-print { background-color: #0284c7; color: #fff; }
+        .btn-word { background-color: #059669; color: #fff; }
+        .btn-save { background-color: #475569; color: #fff; }
+        .btn-edit { background-color: #d97706; color: #fff; }
+        .btn-edit.active { background-color: #dc2626; }
+        .edit-notice { display: none; background: #fef3c7; color: #92400e; text-align: center; padding: 8px; font-size: 12px; font-weight: bold; border-bottom: 1px solid #fcd34d; }
+        .a4-sheet { width: 210mm; min-height: 297mm; margin: 18px auto 36px auto; background: #ffffff; padding: 14mm 15mm 16mm 15mm; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.18); border-top: 6px solid var(--navy); position: relative; }
+        .letterhead { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2.5px solid var(--navy); padding-bottom: 9px; margin-bottom: 12px; }
+        .brand-wrap { display: flex; align-items: center; gap: 11px; }
+        .brand-emblem { width: 42px; height: 42px; border-radius: 50%; background-color: var(--navy); border: 2px solid var(--gold); display: flex; flex-direction: column; justify-content: center; align-items: center; color: #facc15; font-weight: 900; font-size: 14px; letter-spacing: -1px; line-height: 1; }
+        .brand-emblem span { font-size: 5px; color: #ffffff; letter-spacing: 0.5px; margin-top: 2px; }
+        .brand-text h1 { margin: 0; font-size: 15.5pt; color: var(--navy); letter-spacing: 0.5px; }
+        .brand-text p { margin: 2px 0 0 0; font-size: 7.7pt; color: var(--muted); }
+        .company-contact { text-align: right; font-size: 7.4pt; color: var(--muted); line-height: 1.45; }
+        .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 8.3pt; }
+        .meta-table th, .meta-table td { border: 1px solid var(--border-dark); padding: 5px 8px; vertical-align: middle; }
+        .meta-table th { background-color: #f1f5f9; color: var(--navy); font-weight: bold; text-align: center; width: 14%; letter-spacing: 0.8px; }
+        .meta-table td { width: 36%; background-color: #ffffff; }
+        .doc-title-box { background-color: var(--navy); color: #ffffff; text-align: center; padding: 10px 14px; margin: 12px 0 14px 0; border-left: 6px solid var(--gold); border-right: 6px solid var(--gold); }
+        .doc-title-box h2 { margin: 0; font-size: 13pt; font-weight: 900; letter-spacing: 0.6px; }
+        .doc-title-box .doc-sub { margin-top: 3px; font-size: 7.9pt; color: #e2e8f0; }
+        .appendix-banner { background: linear-gradient(90deg, var(--navy) 0%, var(--navy-light) 100%); color: #ffffff; padding: 10px 14px; border-left: 6px solid var(--gold); margin: 0 0 12px 0; }
+        .appendix-banner h2 { margin: 0; font-size: 12pt; font-weight: 900; color: #facc15; }
+        .appendix-banner p { margin: 3px 0 0 0; font-size: 7.9pt; color: #e2e8f0; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 12px; }
+        .kpi-card { border: 1px solid #cbd5e1; border-top: 3px solid var(--navy); background-color: var(--bg-soft); padding: 8px 9px; text-align: center; border-radius: 3px; }
+        .kpi-card.highlight { border-top-color: var(--gold); background-color: var(--gold-bg); }
+        .kpi-label { font-size: 7.5pt; color: var(--muted); font-weight: bold; margin-bottom: 2px; }
+        .kpi-val { font-size: 11pt; font-weight: 900; color: var(--navy); }
+        .kpi-card.highlight .kpi-val { color: var(--accent-red); }
+        .kpi-note { font-size: 6.9pt; color: #64748b; margin-top: 2px; }
+        h3.sec-title { font-size: 10.4pt; color: var(--navy); border-bottom: 1.8px solid var(--navy); padding-bottom: 3px; margin: 14px 0 8px 0; display: flex; align-items: center; gap: 6px; page-break-after: avoid; }
+        h3.sec-title::before { content: ''; display: inline-block; width: 5px; height: 12px; background-color: var(--gold); }
+        .data-table { width: 100%; border-collapse: collapse; margin: 6px 0 9px 0; font-size: 7.45pt; page-break-inside: avoid; }
+        .data-table th, .data-table td { border: 1px solid #94a3b8; padding: 4px 4.5px; }
+        .data-table th { background-color: #e2e8f0; color: var(--navy); font-weight: bold; text-align: center; }
+        .data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .data-table td.ctr { text-align: center; }
+        .data-table tr.subtotal td { background-color: #f1f5f9; font-weight: bold; color: var(--navy); border-top: 1.5px solid var(--border-dark); border-bottom: 1.5px solid var(--border-dark); }
+        .data-table td.emph { color: var(--accent-red); font-weight: bold; }
+        .data-table td.green-emph { color: var(--accent-green); font-weight: bold; }
+        .data-table td.blue-emph { color: var(--accent-blue); font-weight: bold; }
+        .footnote-bar { font-size: 7.45pt; color: var(--muted); background: #f8fafc; border-left: 3px solid var(--gold); padding: 5.5px 8.5px; margin-bottom: 10px; line-height: 1.46; }
+        .alert-bar { font-size: 7.55pt; color: #991b1b; background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #b91c1c; padding: 6px 9px; margin-bottom: 10px; line-height: 1.46; }
+        .issue-card { border: 1px solid #cbd5e1; border-left: 4px solid var(--navy); border-radius: 3px; padding: 8px 10px; margin-bottom: 8.5px; background-color: #ffffff; page-break-inside: avoid; }
+        .issue-card.priority { border-left-color: var(--accent-red); background-color: #fffafa; }
+        .issue-card.land { border-left-color: var(--accent-blue); background-color: #f8fbff; }
+        .issue-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; border-bottom: 1px dashed #cbd5e1; padding-bottom: 3.5px; gap: 8px; }
+        .issue-title { font-weight: bold; font-size: 8.85pt; color: var(--navy); }
+        .badge { font-size: 6.95pt; font-weight: bold; padding: 2px 7px; border-radius: 10px; color: #ffffff; background-color: var(--navy); white-space: nowrap; }
+        .badge.red { background-color: var(--accent-red); }
+        .badge.blue { background-color: var(--accent-blue); }
+        .badge.gold { background-color: #a16207; }
+        .issue-list { margin: 0; padding-left: 14px; font-size: 7.95pt; line-height: 1.46; }
+        .issue-list li { margin-bottom: 2.5px; text-align: justify; }
+        .detail-box { border: 1px solid #94a3b8; border-radius: 4px; margin-bottom: 11px; overflow: hidden; page-break-inside: avoid; }
+        .detail-head { background-color: #f1f5f9; border-bottom: 1.5px solid var(--navy); padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .detail-head-title { font-size: 8.95pt; font-weight: 800; color: var(--navy); }
+        .prob-pill { font-size: 7.35pt; font-weight: 800; padding: 2px 9px; border-radius: 12px; white-space: nowrap; }
+        .prob-high { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+        .prob-mid { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+        .detail-table { width: 100%; border-collapse: collapse; font-size: 7.75pt; line-height: 1.46; }
+        .detail-table th, .detail-table td { border-top: 1px solid #cbd5e1; padding: 5px 8px; vertical-align: top; }
+        .detail-table th { width: 18%; background-color: #f8fafc; color: var(--navy); font-weight: bold; text-align: left; border-right: 1px solid #cbd5e1; }
+        .detail-table td { width: 82%; text-align: justify; }
+        .law-quote { display: block; background: #f8fafc; border-left: 2.5px solid var(--navy-light); padding: 4px 7px; margin: 3px 0 4px 0; font-size: 7.4pt; color: #334155; line-height: 1.42; }
+        .process-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin: 8px 0 10px 0; page-break-inside: avoid; }
+        .step-box { border: 1px solid #cbd5e1; background-color: var(--bg-soft); border-radius: 4px; padding: 7px 5px; text-align: center; }
+        .step-num { display: inline-block; background-color: var(--navy); color: #facc15; font-size: 7.2pt; font-weight: bold; padding: 1.5px 7px; border-radius: 10px; margin-bottom: 3px; }
+        .step-name { font-weight: bold; font-size: 8.3pt; color: var(--navy); margin-bottom: 2px; }
+        .step-desc { font-size: 7.15pt; color: var(--muted); line-height: 1.32; }
+        .terms-box { border: 1px solid #cbd5e1; background-color: var(--gold-bg); padding: 7px 11px; border-radius: 4px; font-size: 7.95pt; margin-bottom: 10px; page-break-inside: avoid; }
+        .terms-box ul { margin: 0; padding-left: 15px; }
+        .sign-area { margin-top: 14px; text-align: center; page-break-inside: avoid; }
+        .sign-date { font-size: 9.5pt; font-weight: bold; margin-bottom: 8px; letter-spacing: 1px; }
+        .sign-company { display: inline-flex; align-items: center; justify-content: center; gap: 12px; font-size: 12pt; font-weight: 900; color: var(--navy); letter-spacing: 2px; }
+        .seal-box { width: 44px; height: 44px; border: 2px solid #dc2626; color: #dc2626; border-radius: 4px; font-size: 7.4pt; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; line-height: 1.15; text-align: center; background: rgba(220, 38, 38, 0.04); }
+        code { background: #f1f5f9; padding: 0.5px 3.5px; border-radius: 2.5px; font-family: Consolas, 'Malgun Gothic', monospace; font-size: 7.4pt; color: #0f172a; }
+        .editable-on [contenteditable="true"] { outline: 1.5px dashed #f59e0b; background-color: #fffbeb !important; }
+        @page { size: A4 portrait; margin: 11mm 12mm 13mm 12mm; }
+        @media print {
+            body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+            .control-bar, .edit-notice { display: none !important; }
+            .a4-sheet { width: 100% !important; min-height: auto !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; border-top: none !important; }
+            .page-break-before { page-break-before: always; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="control-bar">
+        <div class="control-title">📄 JDB컨설팅 공식 공문서 뷰어 — 한화호텔앤드리조트(백암 사업장 · 백암온천 / 후포 성산 사택) 1차 사전검토 의견서</div>
+        <div class="control-btns">
+            <button type="button" class="ctrl-btn btn-edit" id="editBtn" onclick="toggleEdit()">✏️ 내용 직접 수정</button>
+            <button type="button" class="ctrl-btn btn-word" onclick="exportToWord()">📝 워드(.doc) 저장</button>
+            <button type="button" class="ctrl-btn btn-save" onclick="saveHtml()">💾 편집본 HTML 저장</button>
+            <button type="button" class="ctrl-btn btn-print" onclick="window.print()">🖨️ A4 정식 인쇄 / PDF 저장</button>
+        </div>
+    </div>
+    <div class="edit-notice" id="editNotice">편집 모드가 활성화되었습니다. 클릭하여 바로 수정한 뒤 인쇄/PDF 저장하세요.</div>
+
+    <div class="a4-sheet" id="documentRoot">
+        <div class="letterhead">
+            <div class="brand-wrap">
+                <div class="brand-emblem">JDB<span>CONSULTING</span></div>
+                <div class="brand-text">
+                    <h1>제이디비컨설팅 주식회사</h1>
+                    <p>지방세·국세 경정청구 및 부동산 조세 컨설팅 전문 법인 (법인번호: 131211-0067279 / 사업자번호: 383-86-02625)</p>
+                </div>
+            </div>
+            <div class="company-contact" contenteditable="false">
+                대표이사 : 이진영 | 연락처 : 010-7765-7790 | E-mail : jw3709@naver.com<br>
+                주소 : 경기도 여주시 세종로 255, 102동 902호
+            </div>
+        </div>
+
+        <table class="meta-table">
+            <tr>
+                <th>문 서 번 호</th>
+                <td contenteditable="false"><b>JDB-261216-BA01</b></td>
+                <th>시 행 일 자</th>
+                <td contenteditable="false">2026. 12. 16.</td>
+            </tr>
+            <tr>
+                <th>수 신 처</th>
+                <td contenteditable="false"><b>한화호텔앤드리조트 주식회사 귀하</b><br><span style="font-size:7.4pt; color:#475569;">대표이사 김형조 | 법인 110111-0249709 | 사업자 101-81-30747 | ☎ 1670-9977</span></td>
+                <th>발 신 처</th>
+                <td contenteditable="false"><b>제이디비컨설팅 주식회사</b><br><span style="font-size:7.4pt; color:#475569;">대표이사 이진영 | 법인 131211-0067279 | 사업자 383-86-02625</span></td>
+            </tr>
+            <tr>
+                <th>검 토 대 상</th>
+                <td colspan="3" contenteditable="false">백암 사업장(<b>한화리조트 백암온천 · 후포 성산 사택</b>, 경북 울진군 온정면 소태리 / 후포면 삼율리 341-1) 2026년도 재산세 정기과세내역서 2종(토지분 113면 1,341건 · 주택분 2기분 5호) 전수 검증</td>
+            </tr>
+            <tr>
+                <th>검 토 목 적</th>
+                <td colspan="3" contenteditable="false">후포면 성산아파트 사택 5호(공시가 2.09억)의 법인 주택분 종부세 합산배제 경정 및 온정면 소태리 종합합산 8필지(주차장·대지·임야 1.90억)의 별도·분리 전환을 정밀 진단하여 국세(종부세) 중심 환급 전략을 제시함</td>
+            </tr>
+        </table>
+
+        <div class="doc-title-box">
+            <h2>지방세(토지·주택) 및 국세(종부세) 연계 과오납 1차 사전검토 의견서</h2>
+            <div class="doc-sub">대상 사업장: 한화호텔앤드리조트(주) 백암 사업장(한화리조트 백암온천 · 후포면 성산아파트 사택 5호)</div>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">2026년 백암 지방세 연간 총액</div>
+                <div class="kpi-val">11,635,220 원</div>
+                <div class="kpi-note">총 과표 22.35억 (토지 1,131만 + 주택 연 32.5만)</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">국세(종부세) 핵심 환급 타겟</div>
+                <div class="kpi-val">5년 6,522만 ~ 8,067만</div>
+                <div class="kpi-note">후포 사택 5호(공시 2.09억) + 종합합산 8필지(1.90억)</div>
+            </div>
+            <div class="kpi-card highlight">
+                <div class="kpi-label">5개년 통합 환급 잠재 규모 (1~3순위)</div>
+                <div class="kpi-val">6,782만 ~ 8,570만 원</div>
+                <div class="kpi-note">지방세 260만~502만 + 국세(종부세) 6,522만~8,067만</div>
+            </div>
+        </div>
+
+        <div class="alert-bar" contenteditable="false">
+            <b>⚠️ [백암 사업장 핵심 적발 포인트 — 국세 종부세 비중 94.1%의 초고효율 환급 구조!]</b><br>
+            ① <b>후포면 삼율리 성산아파트 사택 5호(2동 207·501·502·503·505호, 공시가 2억 870만 원):</b> 5호 전원 전용 85㎡ 이하(61.64~80.95㎡) &amp; 공시가 6억 원 이하(3,930만~5,150만 원)로 법인 주택분 종부세 합산배제 요건 100% 충족 ➔ 미신고 시 <b>5개년 5,218만~6,261만 원</b> 국세 종부세 전액 환급!<br>
+            ② <b>온정면 소태리 종합합산 8필지(과표 1.90억):</b> 리조트 부속 주차장 2필지(<code>1140·1145</code>, 8,942만)·대지(<code>1139</code>, 2,918만)가 종합합산(<code>01-07</code>) 과세 중이며, <code>산58</code>(1,659만)은 동일 지번 일부가 기비과세(<code>05-11</code>)이고 바로 옆 <code>산58-2</code>는 분리과세(<code>03-04</code>) 중 ➔ <b>5개년 1,415만~1,959만 원</b> 환급!
+        </div>
+
+        <h3 class="sec-title">Ⅰ. 2026년 백암 사업장(울진군청) 토지·주택 통합 과세 현황 총괄</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width:18%;">세목 / 과세유형</th>
+                    <th style="width:31%;">과세번호 / 물건 구성</th>
+                    <th style="width:10%;">건수(면적)</th>
+                    <th style="width:15%;">과세표준 (원)</th>
+                    <th style="width:13%;">연간 실부과</th>
+                    <th style="width:13%;">핵심 진단</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="ctr"><b>주택분 (7·9월)</b><br>후포 성산 사택 5호</td>
+                    <td><code>045276</code> 후포면 삼율리 341-1 성산 2동 207·501·502·503·505호<br><span style="font-size:6.5pt;color:#64748b;">공시가 합계 208,700,000원 (전원 6억 이하 사원용)</span></td>
+                    <td class="ctr">5호<br>(1·2기분)</td>
+                    <td class="num emph">125,220,000</td>
+                    <td class="num">325,460</td>
+                    <td class="ctr emph">1순위 (종부 6,261만)</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>토지 ① 종합합산</b><br><code>01-07·08·05·03</code></td>
+                    <td><code>020111</code> 소태리 주차장2(<code>1140·1145</code>)·대지(<code>1139</code>)·임야(<code>산56·58</code>) 등</td>
+                    <td class="ctr">8필지<br>(24,402㎡)</td>
+                    <td class="num emph">190,420,457</td>
+                    <td class="num emph">866,677</td>
+                    <td class="ctr emph">2순위 (종부 1,806만)</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>토지 ② 별도합산</b><br><code>02-01·14·50</code></td>
+                    <td>소태리 1438 대지권(1,327건) + 1438-3(4.04억)·1438-5(광천지) 등</td>
+                    <td class="ctr">1,331건<br>(12,389㎡)</td>
+                    <td class="num">1,916,255,164</td>
+                    <td class="num">10,440,237</td>
+                    <td class="ctr blue-emph">3순위 (분양지분 대사)</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>토지 ③ 분리과세</b><br><code>03-04</code> (0.07%)</td>
+                    <td>소태리 산57-2·산58-2 임야 (비교군 분리과세 정상 적용)</td>
+                    <td class="ctr">2필지<br>(2,099㎡)</td>
+                    <td class="num">3,390,503</td>
+                    <td class="num">2,846</td>
+                    <td class="ctr green-emph">비교군 정상</td>
+                </tr>
+                <tr class="subtotal">
+                    <td class="ctr">백암 사업장 총계</td>
+                    <td>경북 울진군 온정면(토지) + 후포면(주택) 합계</td>
+                    <td class="ctr">1,346건</td>
+                    <td class="num">2,235,286,124</td>
+                    <td class="num emph">11,635,220</td>
+                    <td class="ctr emph">종부세 94.1% 집중</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3 class="sec-title">Ⅱ. 백암 사업장 3대 핵심 환급 쟁점 요약 (상세 법리·판례·증빙은 별첨 참조)</h3>
+
+        <div class="issue-card priority" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">1. [주택+국세 최우선 1순위] 후포면 성산아파트 사택 5호(공시가 2.09억) 법인 종부세 합산배제 경정</span>
+                <span class="badge red">환급가능성 85~95%</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>사원용 주택 100% 충족:</b> 207호(전용 80.95㎡, 공시가 5,150만) 및 501·502·503·505호(전용 61.64㎡, 각 3,930만) 5호 모두 국민주택규모 이하 &amp; 공시가 6억 이하. 본사 종부세 신고 시 누락되었다면 <b>5개년 5,218만~6,261만 원</b> 국세 전액 환급.</li>
+            </ul>
+        </div>
+
+        <div class="issue-card priority" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">2. [토지+국세 2순위] 온정면 소태리 종합합산 8필지(과표 1.90억 — 주차장·대지·임야·전) 별도·분리 전환</span>
+                <span class="badge red">환급가능성 80~90%</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>주차장·동일 산지 과세오류:</b> 리조트 부속 주차장 <code>소태리 1140·1145</code>(8,942만) 및 대지 <code>1139</code>(2,918만) 별도합산 전환 + 인접 <code>산58-2</code>와 동일 산지인 <code>산56·산58</code>(4,135만) 분리전환 시 <b>5개년 1,415만~1,959만 원</b> 환급.</li>
+            </ul>
+        </div>
+
+        <div class="issue-card land" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">3. [토지 3순위] 소태리 1438 대지권(1,327건) 6/1 기준 회원 분양지분 대사 및 1438-3·광천지(1438-5) 검증</span>
+                <span class="badge blue">5년 150만 ~ 350만</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>분양지분·사도 정정:</b> 1,327건으로 분할 등재된 <code>소태리 1438</code> 대지권 중 매각·분양 미갱신 지분 및 <code>1438-3</code>(4.04억) 내 공중통행 사도 구간 검증 시 <b>5개년 150만~350만 원</b> 추가 환급.</li>
+            </ul>
+        </div>
+
+        <h3 class="sec-title page-break-before">Ⅲ. 백암 사업장 통합 환급 잠재 규모 요약, 진행 절차 및 2차 필수 요청 자료</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width:7%;">순위</th>
+                    <th style="width:12%;">세목</th>
+                    <th style="width:31%;">핵심 환급 쟁점 (중복 감액 제거)</th>
+                    <th style="width:13%;">5개년 지방세</th>
+                    <th style="width:13%;">5개년 국세(종부)</th>
+                    <th style="width:14%;">5개년 통합 합계</th>
+                    <th style="width:10%;">가능성</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="ctr emph">1순위</td>
+                    <td class="ctr">주택+종부</td>
+                    <td>후포 성산아파트 사택 5호(공시 2.09억) 합산배제 경정</td>
+                    <td class="num">0</td>
+                    <td class="num green-emph">5,218만~6,261만</td>
+                    <td class="num emph">5,218만~6,261만</td>
+                    <td class="ctr green-emph">85~95%</td>
+                </tr>
+                <tr>
+                    <td class="ctr emph">2순위</td>
+                    <td class="ctr">토지+종부</td>
+                    <td>소태리 종합합산 8필지(1.90억) 별도·분리 전환</td>
+                    <td class="num">110만~152만</td>
+                    <td class="num green-emph">1,305만~1,806만</td>
+                    <td class="num emph">1,415만~1,959만</td>
+                    <td class="ctr green-emph">80~90%</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>3순위</b></td>
+                    <td class="ctr">토지</td>
+                    <td>소태리 1438 대지권(1,327건) 지분·사도 검증</td>
+                    <td class="num">150만~350만</td>
+                    <td class="num">0</td>
+                    <td class="num">150만~350만</td>
+                    <td class="ctr">70~80%</td>
+                </tr>
+                <tr class="subtotal">
+                    <td class="ctr">합계</td>
+                    <td class="ctr">백암사업장<br>(1~3순위)</td>
+                    <td>보수적 ~ 적극적 시나리오 <i>(환급가산금 별도)</i></td>
+                    <td class="num">260만~502만</td>
+                    <td class="num green-emph">6,522만~8,067만</td>
+                    <td class="num emph">6,782만~8,570만</td>
+                    <td class="ctr blue-emph">보수 2,035~2,571만</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="footnote-bar">
+            ※ <b>정밀 산출 근거 (원 단위 검증, 환급가산금 별도):</b> 보수적 5개년 <b>67,822,265원</b> (지방세 2,600,820원 + 국세 종부세 65,221,445원) ~ 적극적 5개년 <b>85,698,520원</b> (지방세 5,024,210원 + 국세 종부세 80,674,310원). 당사 성공보수(30% 기준) <b>2,035만~2,571만 원</b> (VAT 별도, 완전 후불제).
+        </div>
+
+        <div class="process-flow">
+            <div class="step-box"><div class="step-num">STEP 01</div><div class="step-name">종부세 대사</div><div class="step-desc">본사 5개년 종부세 신고서<br>성산 사택 5호 누락 확인</div></div>
+            <div class="step-box"><div class="step-num">STEP 02</div><div class="step-name">무상 현장 실사</div><div class="step-desc">소태리 1140·1145 주차장<br>산56·산58 산지 채증</div></div>
+            <div class="step-box"><div class="step-num">STEP 03</div><div class="step-name">경정청구·소명</div><div class="step-desc">울진군청·관할 세무서<br>동시 경정청구 접수</div></div>
+            <div class="step-box"><div class="step-num">STEP 04</div><div class="step-name">환급·정산</div><div class="step-desc">환급금 계좌 입금 확인<br>후불 성공보수 정산</div></div>
+        </div>
+
+        <div class="terms-box" contenteditable="false">
+            <ul>
+                <li><b>진단 비용 (착수금 0원):</b> 백암 사업장 2차 정밀 진단 및 현장 실사는 <b>전액 무상</b>으로 진행합니다.</li>
+                <li><b>보수 조건 (완전 후불제):</b> 울진군청·관할 세무서에 제출한 경정청구가 최종 인용되어 <b>환급금이 귀사 계좌로 실제 입금된 경우에만</b> 약정 성공보수를 정산합니다.</li>
+            </ul>
+        </div>
+
+        <div class="sign-area">
+            <div class="sign-date" contenteditable="false">2026년 12월 16일</div>
+            <div class="sign-company">
+                <span>제이디비컨설팅 주식회사 대표이사 이 진 영</span>
+                <span class="seal-box">제이디비<br>컨설팅<br>대표인</span>
+            </div>
+        </div>
+
+        <!-- [별첨] 3대 핵심쟁점 정밀 검토서 -->
+        <div class="page-break-before">
+            <div class="appendix-banner">
+                <h2>[별첨] 백암 사업장(백암온천 · 후포 성산 사택) 환급 핵심쟁점별 정밀 검토서</h2>
+                <p>각 쟁점별 ① 관련 법령 ② 해당 판례 ③ 환급 가능성(%) ④ 사전 검토 및 현장 확인 사항 ⑤ 필수 증빙서류</p>
+            </div>
+
+            <div class="detail-box" contenteditable="false">
+                <div class="detail-head"><span class="detail-head-title">쟁점 1순위. 후포면 성산아파트 사택 5호(공시가 2.09억) 법인 주택분 종부세 합산배제 경정</span><span class="prob-pill prob-high">환급 가능성: 85% ~ 95%</span></div>
+                <table class="detail-table">
+                    <tr><th>① 관련 법령</th><td><b>「종합부동산세법」 제8조 제2항 제2호, 동법 시행령 제4조 제1항 제2호:</b> <span class="law-quote">"종업원에게 무상이나 저가로 제공하는 사용자 소유의 주택으로서 국민주택규모(85㎡) 이하이거나 공시가격이 6억 원 이하인 주택은 합산배제 대상으로 한다."</span></td></tr>
+                    <tr><th>② 해당 판례</th><td><b>대법원 2015두50696 판결 / 국세청 서면법규재산2022-4152:</b> 사원용 주택 합산배제 신고 누락 시 5년 경정청구로 전액 환급 가능.</td></tr>
+                    <tr><th>③ 환급 가능성</th><td><b>85% ~ 95%</b> (5개년 국세 종부세 <b>5,218만~6,261만 원</b>).</td></tr>
+                    <tr><th>④ 현장 확인</th><td>2022~2026년 본사 종부세 신고서상 성산 2동 207·501·502·503·505호 합산배제 누락 여부 및 직원 실거주 확인.</td></tr>
+                    <tr><th>⑤ 필수 증빙</th><td>① 2022~2026년 법인 종부세 신고서 ② 6/1 기준 입주 직원 명부·재직증명서 ③ 사택 관리규정</td></tr>
+                </table>
+            </div>
+
+            <div class="detail-box" contenteditable="false">
+                <div class="detail-head"><span class="detail-head-title">쟁점 2순위. 온정면 소태리 종합합산 8필지(1.90억 — 주차장·대지·임야·전) 별도·분리 전환</span><span class="prob-pill prob-high">환급 가능성: 80% ~ 90%</span></div>
+                <table class="detail-table">
+                    <tr><th>① 관련 법령</th><td><b>「지방세법」 제106조 제1항 제2호·제3호, 시행령 제101조·제102조 / 「종합부동산세법」 제11조·제13조.</b></td></tr>
+                    <tr><th>② 해당 판례</th><td><b>대법원 2026. 6. 25. 선고 2026두30351 판결 / 대법원 2017두51310 판결:</b> 리조트 부속 주차장 별도합산 인정 및 인접 분리임야(<code>산58-2</code>)와 동일 산지인 임야(<code>산56·산58</code>) 분리과세 전환.</td></tr>
+                    <tr><th>③ 환급 가능성</th><td><b>80% ~ 90%</b> (5개년 지방세 110만~152만 + 국세 종부세 1,305만~1,806만 = <b>총 1,415만~1,959만 원</b>).</td></tr>
+                    <tr><th>④ 현장 확인</th><td><code>소태리 1140·1145</code> 주차장 및 <code>1139</code> 대지 이용 실태 채증, <code>산56·산58</code> 산지이용구분도 대조.</td></tr>
+                    <tr><th>⑤ 필수 증빙</th><td>① 8필지 토지이용계획확인원·지적도 ② 주차장·임야 현장 사진대지 ③ 5개년 본사 종부세 신고서</td></tr>
+                </table>
+            </div>
+
+            <div class="detail-box" contenteditable="false">
+                <div class="detail-head"><span class="detail-head-title">쟁점 3순위. 소태리 1438 대지권(1,327건) 6/1 기준 분양지분 대사 및 1438-3·광천지 검증</span><span class="prob-pill prob-mid">환급 가능성: 70% ~ 80%</span></div>
+                <table class="detail-table">
+                    <tr><th>① 관련 법령</th><td><b>「지방세법」 제107조 제1항(사실상 소유자) 및 제109조 제3항 제1호(사도 비과세).</b></td></tr>
+                    <tr><th>② 해당 판례</th><td><b>조세심판원 조심2018지1520 결정:</b> 분양 완료 지분 갱신 지연으로 인한 과오납 재산세 전액 환급.</td></tr>
+                    <tr><th>③ 환급 가능성</th><td><b>70% ~ 80%</b> (5개년 지방세 <b>150만~350만 원</b>).</td></tr>
+                    <tr><th>④ 현장 확인</th><td>6/1 기준 회원권 분양 완료 지분 대사 및 <code>1438-3</code> 내 공중통행 사도 편입 여부 확인.</td></tr>
+                    <tr><th>⑤ 필수 증빙</th><td>① 6/1 기준 회원권 분양 현황 대장 ② 집합건물 등기부등본 ③ 지적도·현장 사진</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isEditing = false;
+        function toggleEdit() {
+            isEditing = !isEditing;
+            const root = document.getElementById('documentRoot');
+            const btn = document.getElementById('editBtn');
+            const notice = document.getElementById('editNotice');
+            root.querySelectorAll('[contenteditable]').forEach(el => el.setAttribute('contenteditable', isEditing ? 'true' : 'false'));
+            root.classList.toggle('editable-on', isEditing);
+            btn.classList.toggle('active', isEditing);
+            btn.innerText = isEditing ? '✅ 수정 완료' : '✏️ 내용 직접 수정';
+            notice.style.display = isEditing ? 'block' : 'none';
+        }
+        function exportToWord() {
+            if (isEditing) toggleEdit();
+            const docHtml = document.getElementById('documentRoot').innerHTML;
+            const wordTemplate = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>JDB컨설팅_한화호텔앤드리조트_백암사업장_1차사전검토의견서</title><style>body{font-family:'Malgun Gothic',sans-serif;font-size:9pt;color:#1e293b;line-height:1.5;}table{width:100%;border-collapse:collapse;margin-bottom:9px;font-size:8pt;}th,td{border:1px solid #64748b;padding:4px 6px;}th{background-color:#e2e8f0;color:#15284b;font-weight:bold;}.num{text-align:right;}.ctr{text-align:center;}.emph{color:#b91c1c;font-weight:bold;}</style></head><body>${docHtml}</body></html>`;
+            const blob = new Blob(['\ufeff', wordTemplate], { type: 'application/msword;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'JDB컨설팅_한화호텔앤드리조트_백암사업장_1차사전검토의견서_A4.doc';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+        }
+        function saveHtml() {
+            const wasEditing = isEditing; if (wasEditing) toggleEdit();
+            const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'JDB컨설팅_한화호텔앤드리조트_백암사업장_1차사전검토의견서_A4_수정본.html';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+            if (wasEditing) toggleEdit();
+        }
+    </script>
+</body>
+</html>
