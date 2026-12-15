@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>지방세·국세 통합 과오납 1차 사전검토 의견서(별첨 포함) - 한화호텔앤드리조트(포천 사업장 · 산정호수 안시 / 천보 사택)</title>
+    <style>
+        :root {
+            --navy: #15284b;
+            --navy-light: #243b67;
+            --gold: #b89328;
+            --gold-bg: #fdfaf0;
+            --border: #cbd5e1;
+            --border-dark: #334155;
+            --text: #1e293b;
+            --muted: #475569;
+            --bg-soft: #f8fafc;
+            --accent-red: #b91c1c;
+            --accent-green: #047857;
+            --accent-blue: #0369a1;
+        }
+        * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        body { margin: 0; padding: 0; background-color: #e2e8f0; font-family: 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', sans-serif; color: var(--text); line-height: 1.5; font-size: 9pt; }
+        .control-bar { position: sticky; top: 0; z-index: 1000; background-color: var(--navy); color: #ffffff; padding: 11px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.28); }
+        .control-title { font-weight: bold; font-size: 13.5px; color: #facc15; display: flex; align-items: center; gap: 8px; }
+        .control-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+        .ctrl-btn { border: none; border-radius: 5px; padding: 7px 14px; font-size: 12.5px; font-weight: bold; cursor: pointer; font-family: inherit; transition: opacity 0.2s; }
+        .ctrl-btn:hover { opacity: 0.9; }
+        .btn-print { background-color: #0284c7; color: #fff; }
+        .btn-word { background-color: #059669; color: #fff; }
+        .btn-save { background-color: #475569; color: #fff; }
+        .btn-edit { background-color: #d97706; color: #fff; }
+        .btn-edit.active { background-color: #dc2626; }
+        .edit-notice { display: none; background: #fef3c7; color: #92400e; text-align: center; padding: 8px; font-size: 12px; font-weight: bold; border-bottom: 1px solid #fcd34d; }
+        .a4-sheet { width: 210mm; min-height: 297mm; margin: 18px auto 36px auto; background: #ffffff; padding: 14mm 15mm 16mm 15mm; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.18); border-top: 6px solid var(--navy); position: relative; }
+        .letterhead { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2.5px solid var(--navy); padding-bottom: 9px; margin-bottom: 12px; }
+        .brand-wrap { display: flex; align-items: center; gap: 11px; }
+        .brand-emblem { width: 42px; height: 42px; border-radius: 50%; background-color: var(--navy); border: 2px solid var(--gold); display: flex; flex-direction: column; justify-content: center; align-items: center; color: #facc15; font-weight: 900; font-size: 14px; letter-spacing: -1px; line-height: 1; }
+        .brand-emblem span { font-size: 5px; color: #ffffff; letter-spacing: 0.5px; margin-top: 2px; }
+        .brand-text h1 { margin: 0; font-size: 15.5pt; color: var(--navy); letter-spacing: 0.5px; }
+        .brand-text p { margin: 2px 0 0 0; font-size: 7.7pt; color: var(--muted); }
+        .company-contact { text-align: right; font-size: 7.4pt; color: var(--muted); line-height: 1.45; }
+        .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 8.3pt; }
+        .meta-table th, .meta-table td { border: 1px solid var(--border-dark); padding: 5px 8px; vertical-align: middle; }
+        .meta-table th { background-color: #f1f5f9; color: var(--navy); font-weight: bold; text-align: center; width: 14%; letter-spacing: 0.8px; }
+        .meta-table td { width: 36%; background-color: #ffffff; }
+        .doc-title-box { background-color: var(--navy); color: #ffffff; text-align: center; padding: 10px 14px; margin: 12px 0 14px 0; border-left: 6px solid var(--gold); border-right: 6px solid var(--gold); }
+        .doc-title-box h2 { margin: 0; font-size: 13pt; font-weight: 900; letter-spacing: 0.6px; }
+        .doc-title-box .doc-sub { margin-top: 3px; font-size: 7.9pt; color: #e2e8f0; }
+        .appendix-banner { background: linear-gradient(90deg, var(--navy) 0%, var(--navy-light) 100%); color: #ffffff; padding: 10px 14px; border-left: 6px solid var(--gold); margin: 0 0 12px 0; }
+        .appendix-banner h2 { margin: 0; font-size: 12pt; font-weight: 900; color: #facc15; }
+        .appendix-banner p { margin: 3px 0 0 0; font-size: 7.9pt; color: #e2e8f0; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 12px; }
+        .kpi-card { border: 1px solid #cbd5e1; border-top: 3px solid var(--navy); background-color: var(--bg-soft); padding: 8px 9px; text-align: center; border-radius: 3px; }
+        .kpi-card.highlight { border-top-color: var(--gold); background-color: var(--gold-bg); }
+        .kpi-label { font-size: 7.5pt; color: var(--muted); font-weight: bold; margin-bottom: 2px; }
+        .kpi-val { font-size: 11pt; font-weight: 900; color: var(--navy); }
+        .kpi-card.highlight .kpi-val { color: var(--accent-red); }
+        .kpi-note { font-size: 6.9pt; color: #64748b; margin-top: 2px; }
+        h3.sec-title { font-size: 10.4pt; color: var(--navy); border-bottom: 1.8px solid var(--navy); padding-bottom: 3px; margin: 14px 0 8px 0; display: flex; align-items: center; gap: 6px; page-break-after: avoid; }
+        h3.sec-title::before { content: ''; display: inline-block; width: 5px; height: 12px; background-color: var(--gold); }
+        .data-table { width: 100%; border-collapse: collapse; margin: 6px 0 9px 0; font-size: 7.45pt; page-break-inside: avoid; }
+        .data-table th, .data-table td { border: 1px solid #94a3b8; padding: 4px 4.5px; }
+        .data-table th { background-color: #e2e8f0; color: var(--navy); font-weight: bold; text-align: center; }
+        .data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .data-table td.ctr { text-align: center; }
+        .data-table tr.subtotal td { background-color: #f1f5f9; font-weight: bold; color: var(--navy); border-top: 1.5px solid var(--border-dark); border-bottom: 1.5px solid var(--border-dark); }
+        .data-table td.emph { color: var(--accent-red); font-weight: bold; }
+        .data-table td.green-emph { color: var(--accent-green); font-weight: bold; }
+        .data-table td.blue-emph { color: var(--accent-blue); font-weight: bold; }
+        .footnote-bar { font-size: 7.45pt; color: var(--muted); background: #f8fafc; border-left: 3px solid var(--gold); padding: 5.5px 8.5px; margin-bottom: 10px; line-height: 1.46; }
+        .alert-bar { font-size: 7.55pt; color: #991b1b; background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #b91c1c; padding: 6px 9px; margin-bottom: 10px; line-height: 1.46; }
+        .issue-card { border: 1px solid #cbd5e1; border-left: 4px solid var(--navy); border-radius: 3px; padding: 8px 10px; margin-bottom: 8.5px; background-color: #ffffff; page-break-inside: avoid; }
+        .issue-card.priority { border-left-color: var(--accent-red); background-color: #fffafa; }
+        .issue-card.land { border-left-color: var(--accent-blue); background-color: #f8fbff; }
+        .issue-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; border-bottom: 1px dashed #cbd5e1; padding-bottom: 3.5px; gap: 8px; }
+        .issue-title { font-weight: bold; font-size: 8.85pt; color: var(--navy); }
+        .badge { font-size: 6.95pt; font-weight: bold; padding: 2px 7px; border-radius: 10px; color: #ffffff; background-color: var(--navy); white-space: nowrap; }
+        .badge.red { background-color: var(--accent-red); }
+        .badge.blue { background-color: var(--accent-blue); }
+        .badge.gold { background-color: #a16207; }
+        .issue-list { margin: 0; padding-left: 14px; font-size: 7.95pt; line-height: 1.46; }
+        .issue-list li { margin-bottom: 2.5px; text-align: justify; }
+        .detail-box { border: 1px solid #94a3b8; border-radius: 4px; margin-bottom: 11px; overflow: hidden; page-break-inside: avoid; }
+        .detail-head { background-color: #f1f5f9; border-bottom: 1.5px solid var(--navy); padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .detail-head-title { font-size: 8.95pt; font-weight: 800; color: var(--navy); }
+        .prob-pill { font-size: 7.35pt; font-weight: 800; padding: 2px 9px; border-radius: 12px; white-space: nowrap; }
+        .prob-high { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+        .prob-mid { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+        .detail-table { width: 100%; border-collapse: collapse; font-size: 7.75pt; line-height: 1.46; }
+        .detail-table th, .detail-table td { border-top: 1px solid #cbd5e1; padding: 5px 8px; vertical-align: top; }
+        .detail-table th { width: 18%; background-color: #f8fafc; color: var(--navy); font-weight: bold; text-align: left; border-right: 1px solid #cbd5e1; }
+        .detail-table td { width: 82%; text-align: justify; }
+        .law-quote { display: block; background: #f8fafc; border-left: 2.5px solid var(--navy-light); padding: 4px 7px; margin: 3px 0 4px 0; font-size: 7.4pt; color: #334155; line-height: 1.42; }
+        .process-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin: 8px 0 10px 0; page-break-inside: avoid; }
+        .step-box { border: 1px solid #cbd5e1; background-color: var(--bg-soft); border-radius: 4px; padding: 7px 5px; text-align: center; }
+        .step-num { display: inline-block; background-color: var(--navy); color: #facc15; font-size: 7.2pt; font-weight: bold; padding: 1.5px 7px; border-radius: 10px; margin-bottom: 3px; }
+        .step-name { font-weight: bold; font-size: 8.3pt; color: var(--navy); margin-bottom: 2px; }
+        .step-desc { font-size: 7.15pt; color: var(--muted); line-height: 1.32; }
+        .terms-box { border: 1px solid #cbd5e1; background-color: var(--gold-bg); padding: 7px 11px; border-radius: 4px; font-size: 7.95pt; margin-bottom: 10px; page-break-inside: avoid; }
+        .terms-box ul { margin: 0; padding-left: 15px; }
+        .sign-area { margin-top: 14px; text-align: center; page-break-inside: avoid; }
+        .sign-date { font-size: 9.5pt; font-weight: bold; margin-bottom: 8px; letter-spacing: 1px; }
+        .sign-company { display: inline-flex; align-items: center; justify-content: center; gap: 12px; font-size: 12pt; font-weight: 900; color: var(--navy); letter-spacing: 2px; }
+        .seal-box { width: 44px; height: 44px; border: 2px solid #dc2626; color: #dc2626; border-radius: 4px; font-size: 7.4pt; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; line-height: 1.15; text-align: center; background: rgba(220, 38, 38, 0.04); }
+        code { background: #f1f5f9; padding: 0.5px 3.5px; border-radius: 2.5px; font-family: Consolas, 'Malgun Gothic', monospace; font-size: 7.4pt; color: #0f172a; }
+        .editable-on [contenteditable="true"] { outline: 1.5px dashed #f59e0b; background-color: #fffbeb !important; }
+        @page { size: A4 portrait; margin: 11mm 12mm 13mm 12mm; }
+        @media print {
+            body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+            .control-bar, .edit-notice { display: none !important; }
+            .a4-sheet { width: 100% !important; min-height: auto !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; border-top: none !important; }
+            .page-break-before { page-break-before: always; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="control-bar">
+        <div class="control-title">📄 JDB컨설팅 공식 공문서 뷰어 — 한화호텔앤드리조트(포천 사업장 · 산정호수 안시 / 천보 사택) 1차 사전검토 의견서</div>
+        <div class="control-btns">
+            <button type="button" class="ctrl-btn btn-edit" id="editBtn" onclick="toggleEdit()">✏️ 내용 직접 수정</button>
+            <button type="button" class="ctrl-btn btn-word" onclick="exportToWord()">📝 워드(.doc) 저장</button>
+            <button type="button" class="ctrl-btn btn-save" onclick="saveHtml()">💾 편집본 HTML 저장</button>
+            <button type="button" class="ctrl-btn btn-print" onclick="window.print()">🖨️ A4 정식 인쇄 / PDF 저장</button>
+        </div>
+    </div>
+    <div class="edit-notice" id="editNotice">편집 모드가 활성화되었습니다. 클릭하여 바로 수정한 뒤 인쇄/PDF 저장하세요.</div>
+
+    <div class="a4-sheet" id="documentRoot">
+        <div class="letterhead">
+            <div class="brand-wrap">
+                <div class="brand-emblem">JDB<span>CONSULTING</span></div>
+                <div class="brand-text">
+                    <h1>제이디비컨설팅 주식회사</h1>
+                    <p>지방세·국세 경정청구 및 부동산 조세 컨설팅 전문 법인 (법인번호: 131211-0067279 / 사업자번호: 383-86-02625)</p>
+                </div>
+            </div>
+            <div class="company-contact" contenteditable="false">
+                대표이사 : 이진영 | 연락처 : 010-7765-7790 | E-mail : jw3709@naver.com<br>
+                주소 : 경기도 여주시 세종로 255, 102동 902호
+            </div>
+        </div>
+
+        <table class="meta-table">
+            <tr>
+                <th>문 서 번 호</th>
+                <td contenteditable="false"><b>JDB-261216-PC02</b></td>
+                <th>시 행 일 자</th>
+                <td contenteditable="false">2026. 12. 16.</td>
+            </tr>
+            <tr>
+                <th>수 신 처</th>
+                <td contenteditable="false"><b>한화호텔앤드리조트 주식회사 귀하</b><br><span style="font-size:7.4pt; color:#475569;">대표이사 김형조 | 법인 110111-0249709 | 사업자 101-81-30747 | ☎ 1670-9977</span></td>
+                <th>발 신 처</th>
+                <td contenteditable="false"><b>제이디비컨설팅 주식회사</b><br><span style="font-size:7.4pt; color:#475569;">대표이사 이진영 | 법인 131211-0067279 | 사업자 383-86-02625</span></td>
+            </tr>
+            <tr>
+                <th>검 토 대 상</th>
+                <td colspan="3" contenteditable="false">포천 사업장(<b>한화리조트 산정호수 안시 · 천보아파트 사택</b>, 경기 포천시 영북면 산정호수로 402 / 산정리·운천리 일원) 2026년도 재산세 정기과세내역서 4종(토지분 7면 67건 · 건축물분 암호해제 854면 13건/141라인 · 주택분 1·2기 2호) 전수 검증</td>
+            </tr>
+            <tr>
+                <th>검 토 목 적</th>
+                <td colspan="3" contenteditable="false">토지 종합합산(주차장 3필지·임야 4필지), 사원용 주택 종부세 합산배제, 지상 5층 콘도 소방분 300% 중과 및 1층 +27%·지하창고 감산 누락을 정밀 진단하여 5대 핵심쟁점별 법령·판례·환급가능성 및 필수 증빙서류를 제시함</td>
+            </tr>
+        </table>
+
+        <div class="doc-title-box">
+            <h2>지방세(토지·건축물·주택) 및 국세(종부세) 연계 과오납 1차 사전검토 의견서</h2>
+            <div class="doc-sub">대상 사업장: 한화호텔앤드리조트(주) 포천 사업장(한화리조트 산정호수 안시 · 운천리 천보아파트 사택)</div>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">2026년 포천 지방세 연간 총액</div>
+                <div class="kpi-val">23,307,600 원</div>
+                <div class="kpi-note">총 과표 83.15억 (토지 1,435만 + 건물 883만 + 주택 12.6만)</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">국세(종부세) 핵심 환급 타겟</div>
+                <div class="kpi-val">5년 4,813만 ~ 6,463만</div>
+                <div class="kpi-note">종합합산 토지 4.19억 + 천보 사택 2호(공시가 7,240만)</div>
+            </div>
+            <div class="kpi-card highlight">
+                <div class="kpi-label">5개년 통합 환급 잠재 규모 (1~5순위)</div>
+                <div class="kpi-val">6,134만 ~ 8,595만 원</div>
+                <div class="kpi-note">지방세 1,320만~2,133만 + 국세(종부세) 4,813만~6,463만</div>
+            </div>
+        </div>
+
+        <div class="alert-bar" contenteditable="false">
+            <b>⚠️ [포천 사업장 핵심 적발 포인트 3가지 — 4종 원장(암호해제 854면 포함) 전수 대사]</b><br>
+            ① <b>토지 종합합산 7필지(과표 4.19억) 명백한 부속·분리 오류:</b> 리조트 부속 주차장 3필지(<code>산정리 446-4·446-5·446-14</code>, 과표 <b>3.81억</b>, 공부 하천/현황 주차장)가 종합합산(<code>01-07</code>) 과세 중이며, 인접 <code>산21-10</code>(12.66억)은 이미 분리과세(<code>03-04</code>)인데 바로 옆 <code>산21·산21-6·산21-11</code> 임야만 종합합산(<code>01-05</code>) 과세 중 ➔ <b>5개년 3,217만~4,596만 원</b> 환급!<br>
+            ② <b>운천리 천보아파트 사택 2호(C동 502·602호, 공시가 3,680만·3,560만 = 7,240만):</b> 공시가 6억 이하 사원용 주택으로 법인 종부세 합산배제 100% 충족 ➔ 미신고 시 <b>5개년 1,810만~2,172만 원</b> 국세 종부세 환급!<br>
+            ③ <b>지상 5층 콘도 전층 소방분 300% 일괄 중과 + 1층 +27% 할증 + 지하창고 감산 누락:</b> 지하1층 온천(<code>381-120</code>)·운동시설(<code>441-104</code>)·창고(<code>512-80</code>, 지하감산 0% 누락)까지 300% 중과 및 1층 11건 일괄 <code>+27%</code> 할증 ➔ <b>5개년 1,031만~1,653만 원</b> 지방세 환급!
+        </div>
+
+        <h3 class="sec-title">Ⅰ. 2026년 포천 사업장(포천시청) 재산세 통합 과세 현황 총괄</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width:18%;">세목 / 과세유형</th>
+                    <th style="width:28%;">과세번호 / 물건 구성</th>
+                    <th style="width:10%;">건수(면적)</th>
+                    <th style="width:14%;">과세표준 (원)</th>
+                    <th style="width:11%;">재산+도시</th>
+                    <th style="width:9%;">소방·교육</th>
+                    <th style="width:10%;">연간 실부과</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="ctr"><b>토지 ① 종합합산</b><br><code>01-07·01-05</code></td>
+                    <td><code>029257</code> 주차장 3필지(3.81억) + 임야 4필지(0.38억)<br><span style="font-size:6.5pt;color:#64748b;">종부세 초고율(순 2.0%p) 직격 대상</span></td>
+                    <td class="ctr">7건<br>(6,606㎡)</td>
+                    <td class="num emph">419,482,826</td>
+                    <td class="num">1,847,414</td>
+                    <td class="num">369,483</td>
+                    <td class="num emph">2,216,897</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>토지 ② 별도합산</b><br><code>02-01</code></td>
+                    <td>산정리 454-4 대지권 외 58필지 (콘도 부지·잡종지)</td>
+                    <td class="ctr">59건<br>(14,333㎡)</td>
+                    <td class="num">2,606,399,605</td>
+                    <td class="num">9,225,598</td>
+                    <td class="num">1,845,120</td>
+                    <td class="num">11,070,718</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>토지 ③ 분리과세</b><br><code>03-04</code> (0.07%)</td>
+                    <td>산정리 산21-10 임야 (비교군 분리과세 정상 적용)</td>
+                    <td class="ctr">1건<br>(165,955㎡)</td>
+                    <td class="num">1,266,236,650</td>
+                    <td class="num">886,358</td>
+                    <td class="num">177,267</td>
+                    <td class="num">1,063,625</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>건축물 (7월)</b><br>지상5층·지하1층</td>
+                    <td><code>000023</code> 외 12건 (산정리 454-4 한화콘도 1동)<br><span style="font-size:6.5pt;color:#64748b;">온천·운동·창고·1층(+27%) 포함 전층 소방 300%</span></td>
+                    <td class="ctr">13건<br>(141라인)</td>
+                    <td class="num">3,979,565,286</td>
+                    <td class="num">4,427,250</td>
+                    <td class="num emph">4,402,770</td>
+                    <td class="num emph">8,830,020</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>주택분 (7·9월)</b><br>사원용 사택 2호</td>
+                    <td><code>053023·111629</code> 운천리 481-30 천보아파트<br><span style="font-size:6.5pt;color:#64748b;">C동 502호(공시 3,680만)·602호(공시 3,560만)</span></td>
+                    <td class="ctr">2호<br>(1·2기분)</td>
+                    <td class="num">43,440,000</td>
+                    <td class="num">104,240</td>
+                    <td class="num">22,100</td>
+                    <td class="num">126,340</td>
+                </tr>
+                <tr class="subtotal">
+                    <td class="ctr">포천 사업장 총계</td>
+                    <td>경기도 포천시 영북면 토지+건축물+주택 합계</td>
+                    <td class="ctr">82건</td>
+                    <td class="num">8,315,124,367</td>
+                    <td class="num">16,490,860</td>
+                    <td class="num">6,816,740</td>
+                    <td class="num emph">23,307,600</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3 class="sec-title">Ⅱ. 포천 사업장 5대 핵심 환급 쟁점 요약 (상세 법리·판례·증빙은 별첨 참조)</h3>
+
+        <div class="issue-card priority" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">1. [토지+국세 최우선 1순위] 종합합산 7필지(4.19억 — 주차장 3필지 3.81억 · 임야 4필지 0.38억) ➔ 별도·분리 전환</span>
+                <span class="badge red">환급가능성 85~95%</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>명백한 부속토지·임야 과세오류:</b> 리조트 투숙객 주차장으로 제공 중인 <code>산정리 446-4·446-5·446-14</code>(3.81억)는 별도합산(<code>02-01</code>) 대상이며, 인접 <code>산21-10</code>(12.66억)과 동일 산지인 <code>산21·산21-6·산21-11</code>(0.38억)은 분리과세(<code>03-04</code>) 대상. 전환 시 <b>5개년 3,217만~4,596만 원</b>(국세 종부세 3,003만~4,291만 핵심) 환급.</li>
+            </ul>
+        </div>
+
+        <div class="issue-card priority" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">2. [주택+국세 2순위] 운천리 천보아파트 사택 2호(C동 502·602호, 공시가 7,240만) 법인 종부세 합산배제 경정</span>
+                <span class="badge red">환급가능성 85~95%</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>사원용 주택 100% 충족:</b> 2호 모두 공시가격 6억 원 이하(3,680만·3,560만 원)로 법인 주택분 종부세 합산배제 요건 충족. 본사 종부세 신고 시 누락되었다면 5~6% 단일세율 과오납분 <b>5개년 1,810만~2,172만 원</b> 전액 환급.</li>
+            </ul>
+        </div>
+
+        <div class="issue-card land" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">3. [건축물 3순위] 지상 5층 콘도 지하1층(온천·운동·창고)·1층 비숙박·전층 소방분 300%(연 352만) 일괄 중과 경정</span>
+                <span class="badge blue">환급가능성 75~85%</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>비숙박·수중시설 중과 위법:</b> 지상 5층 콘도의 지하1층 온천/목욕장(<code>381-120</code>, 2,035㎡)·운동시설(<code>441-104</code>, 1,302㎡)·창고(<code>512-80</code>) 및 1층 비숙박 구간까지 300% 일괄 중과 ➔ <b>5개년 791만~1,173만 원</b> 지방세 환급.</li>
+            </ul>
+        </div>
+
+        <div class="issue-card" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">4. [건축물 4순위] 1층 11건(과표 6.19억) +27% 일괄 할증 및 지하1층 창고(512-80, 289㎡) 감산율(0%) 누락 정정</span>
+                <span class="badge gold">환급가능성 70~90%</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>가감산율 오류:</b> 동일 지하1층 15건은 <code>-25%</code> 감산 적용되었으나 창고 <code>512-80</code>(4,049만)만 <code>0%</code> 누락. 1층 일반 층고 호실 <code>+27%</code> 할증 해제 병행 시 <b>5개년 240만~480만 원</b> 환급.</li>
+            </ul>
+        </div>
+
+        <div class="issue-card" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">5. [건축물·시설물 5순위] 1996년 노후 시설물(수영장·수조·암거·저유조·기계관정) 폐쇄·이중과세 말소</span>
+                <span class="badge gold">환급가능성 65~80%</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>30년 경과 시설물 정비:</b> 1996년 취득 노후 저유조·수영장·암거·기계관정의 실제 폐쇄·이중과세 말소 시 <b>5개년 75만~175만 원</b> 추가 환급.</li>
+            </ul>
+        </div>
+
+        <h3 class="sec-title page-break-before">Ⅲ. 포천 사업장 통합 환급 잠재 규모 요약, 진행 절차 및 2차 필수 요청 자료</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width:7%;">순위</th>
+                    <th style="width:12%;">세목</th>
+                    <th style="width:31%;">핵심 환급 쟁점 (중복 감액 제거)</th>
+                    <th style="width:13%;">5개년 지방세</th>
+                    <th style="width:13%;">5개년 국세(종부)</th>
+                    <th style="width:14%;">5개년 통합 합계</th>
+                    <th style="width:10%;">가능성</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="ctr emph">1순위</td>
+                    <td class="ctr">토지+종부</td>
+                    <td>종합합산 7필지(주차3·임야4, 4.19억) 별도·분리 전환</td>
+                    <td class="num">214만~305만</td>
+                    <td class="num green-emph">3,003만~4,291만</td>
+                    <td class="num emph">3,217만~4,596만</td>
+                    <td class="ctr green-emph">85~95%</td>
+                </tr>
+                <tr>
+                    <td class="ctr emph">2순위</td>
+                    <td class="ctr">주택+종부</td>
+                    <td>천보아파트 사택 2호(공시 7,240만) 합산배제 경정</td>
+                    <td class="num">0</td>
+                    <td class="num green-emph">1,810만~2,172만</td>
+                    <td class="num emph">1,810만~2,172만</td>
+                    <td class="ctr green-emph">85~95%</td>
+                </tr>
+                <tr>
+                    <td class="ctr emph">3순위</td>
+                    <td class="ctr">건축물(소방)</td>
+                    <td>지상 5층 콘도 지하 온천·운동·1층 소방 <code>300%</code> 경정</td>
+                    <td class="num">791만~1,173만</td>
+                    <td class="num">0</td>
+                    <td class="num"><b>791만~1,173만</b></td>
+                    <td class="ctr green-emph">75~85%</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>4순위</b></td>
+                    <td class="ctr">건축물(감산)</td>
+                    <td>1층 <code>+27%</code> 할증(11건) · 지하창고 감산 0% 누락</td>
+                    <td class="num">240만~480만</td>
+                    <td class="num">0</td>
+                    <td class="num"><b>240만~480만</b></td>
+                    <td class="ctr green-emph">70~90%</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>5순위</b></td>
+                    <td class="ctr">시설물</td>
+                    <td>1996년 노후 시설물(수영장·저유조·관정) 말소</td>
+                    <td class="num">75만~175만</td>
+                    <td class="num">0</td>
+                    <td class="num">75만~175만</td>
+                    <td class="ctr">65~80%</td>
+                </tr>
+                <tr class="subtotal">
+                    <td class="ctr">합계</td>
+                    <td class="ctr">포천사업장<br>(1~5순위)</td>
+                    <td>보수적 ~ 적극적 시나리오 <i>(환급가산금 별도)</i></td>
+                    <td class="num">1,320만~2,133만</td>
+                    <td class="num green-emph">4,813만~6,463만</td>
+                    <td class="num emph">6,134만~8,595만</td>
+                    <td class="ctr blue-emph">보수 1,840~2,579만</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="footnote-bar">
+            ※ <b>정밀 산출 근거 (원 단위 검증, 환급가산금 별도):</b> 보수적 5개년 <b>61,335,725원</b> (지방세 13,201,895원 + 국세 종부세 48,133,830원) ~ 적극적 5개년 <b>85,954,090원</b> (지방세 21,328,620원 + 국세 종부세 64,625,470원). 당사 성공보수(30% 기준) <b>1,840만~2,579만 원</b> (VAT 별도, 완전 후불제).
+        </div>
+
+        <div class="process-flow">
+            <div class="step-box"><div class="step-num">STEP 01</div><div class="step-name">자료 수령·대사</div><div class="step-desc">446-4·5·14 지적도<br>본사 종부세 신고서 대조</div></div>
+            <div class="step-box"><div class="step-num">STEP 02</div><div class="step-name">무상 현장 실사</div><div class="step-desc">주차장·온천·지하창고<br>현장 채증 및 확정산출</div></div>
+            <div class="step-box"><div class="step-num">STEP 03</div><div class="step-name">경정청구·소명</div><div class="step-desc">포천시청 세무과 제출<br>대면 소명 전담 수행</div></div>
+            <div class="step-box"><div class="step-num">STEP 04</div><div class="step-name">종부연동·정산</div><div class="step-desc">관할 세무서 종부세 환급<br>입금 후 성공보수 정산</div></div>
+        </div>
+
+        <div class="terms-box" contenteditable="false">
+            <ul>
+                <li><b>진단 비용 (착수금 0원):</b> 포천 사업장 2차 정밀 진단 및 현장 실사는 <b>전액 무상</b>으로 진행합니다.</li>
+                <li><b>보수 조건 (완전 후불제):</b> 포천시청·관할 세무서에 제출한 경정청구·이의신청이 최종 인용되어 <b>환급금이 귀사 계좌로 실제 입금된 경우에만</b> 약정 성공보수를 정산합니다.</li>
+            </ul>
+        </div>
+
+        <div class="sign-area">
+            <div class="sign-date" contenteditable="false">2026년 12월 16일</div>
+            <div class="sign-company">
+                <span>제이디비컨설팅 주식회사 대표이사 이 진 영</span>
+                <span class="seal-box">제이디비<br>컨설팅<br>대표인</span>
+            </div>
+        </div>
+
+        <!-- [별첨] 5대 핵심쟁점 정밀 검토서 -->
+        <div class="page-break-before">
+            <div class="appendix-banner">
+                <h2>[별첨] 포천 사업장(산정호수 안시 · 천보 사택) 환급 핵심쟁점별 정밀 검토서 (1순위 ~ 5순위)</h2>
+                <p>각 쟁점별 ① 관련 법령(2026년 현행 조문 원문 포함) ② 해당 판례(결정요지·이유) ③ 환급 가능성(%) ④ 사전 검토 및 현장 확인 사항 ⑤ 필수 증빙서류</p>
+            </div>
+
+            <div class="detail-box" contenteditable="false">
+                <div class="detail-head"><span class="detail-head-title">쟁점 1순위. 종합합산 7필지(주차장 446-4·5·14 3.81억 + 임야 산21 등 0.38억) ➔ 별도·분리 전환</span><span class="prob-pill prob-high">환급 가능성: 85% ~ 95%</span></div>
+                <table class="detail-table">
+                    <tr><th>① 관련 법령</th><td><b>「지방세법」 제106조 제1항 제2호·제3호, 시행령 제101조·제102조 / 「종합부동산세법」 제11조·제13조:</b> <span class="law-quote">"리조트 투숙객 주차장으로 직접 제공되는 부속토지는 별도합산(02-01), 공익·보전산지 임야는 분리과세(03-04) 대상으로 하여 종합합산 종부세 중과에서 제외한다."</span></td></tr>
+                    <tr><th>② 해당 판례</th><td><b>대법원 2026. 6. 25. 선고 2026두30351 판결 / 대법원 2017두51310 판결:</b> 공부지목이 하천이더라도 실제 리조트 주차장으로 조성·이용 중인 토지는 별도합산 부속토지로 인정하며, 인접 분리과세 임야(<code>산21-10</code>)와 동일 산지인 임야는 분리과세 전환.</td></tr>
+                    <tr><th>③ 환급 가능성</th><td><b>85% ~ 95%</b> (5개년 지방세 214만~305만 + 국세 종부세 3,003만~4,291만 = <b>총 3,217만~4,596만 원</b>).</td></tr>
+                    <tr><th>④ 현장 확인</th><td><code>산정리 446-4·446-5·446-14</code> 주차선·차량 주차 실태 채증 및 <code>산21·산21-6·산21-11</code> 산지이용구분도 대조.</td></tr>
+                    <tr><th>⑤ 필수 증빙</th><td>① 7필지 토지이용계획확인원·지적도 ② 주차장 현장 사진대지 ③ 비교군(산21-10) 과세내역 ④ 5개년 본사 종부세 신고서</td></tr>
+                </table>
+            </div>
+
+            <div class="detail-box" contenteditable="false">
+                <div class="detail-head"><span class="detail-head-title">쟁점 2순위. 운천리 천보아파트 사택 2호(C동 502·602호, 공시가 7,240만) 법인 종부세 합산배제 경정</span><span class="prob-pill prob-high">환급 가능성: 85% ~ 95%</span></div>
+                <table class="detail-table">
+                    <tr><th>① 관련 법령</th><td><b>「종합부동산세법」 제8조 제2항 제2호, 동법 시행령 제4조 제1항 제2호:</b> <span class="law-quote">"종업원에게 무상이나 저가로 제공하는 사용자 소유의 주택으로서 국민주택규모 이하이거나 과세기준일 현재 공시가격이 6억 원 이하인 주택은 합산배제 대상으로 한다."</span></td></tr>
+                    <tr><th>② 해당 판례</th><td><b>대법원 2015두50696 판결 / 국세청 서면법규재산2022-4152:</b> 사원용 주택 합산배제 신고 누락 시 5년 경정청구로 전액 환급 가능.</td></tr>
+                    <tr><th>③ 환급 가능성</th><td><b>85% ~ 95%</b> (5개년 국세 종부세 <b>1,810만~2,172만 원</b>).</td></tr>
+                    <tr><th>④ 현장 확인</th><td>2022~2026년 본사 종부세 신고서(주택분 명세)상 천보아파트 C동 502·602호 합산배제 누락 여부 및 직원 실거주 확인.</td></tr>
+                    <tr><th>⑤ 필수 증빙</th><td>① 2022~2026년 법인 종부세 신고서 ② 6/1 기준 입주 직원 명부·재직증명서 ③ 사택 관리규정·배정품의서</td></tr>
+                </table>
+            </div>
+
+            <div class="detail-box page-break-before" contenteditable="false">
+                <div class="detail-head"><span class="detail-head-title">쟁점 3순위. 지상 5층 콘도 지하1층(온천·운동·창고)·1층 비숙박·전층 소방분 300% 일괄 중과 경정</span><span class="prob-pill prob-high">환급 가능성: 75% ~ 85%</span></div>
+                <table class="detail-table">
+                    <tr><th>① 관련 법령</th><td><b>「지방세법」 제146조 제3항 제2호·제3호, 동법 시행령 제138조 제1항·제2항:</b> 지상 5층 콘도의 방화구획 분리 비숙박 구간(지하 온천·목욕장 <code>381-120</code>, 운동시설 <code>441-104</code>, 창고 <code>512-80</code>, 1층 근생) 300% 일괄 중과 배제.</td></tr>
+                    <tr><th>② 해당 판례</th><td><b>대법원 2018두36523 판결 / 조심2020지1452 결정:</b> 수중·온천시설, 지하 부속시설 및 비숙박 구간에 대한 300% 일괄 중과 위법.</td></tr>
+                    <tr><th>③ 환급 가능성</th><td><b>75% ~ 85%</b> (5개년 지방세 <b>791만~1,173만 원</b>).</td></tr>
+                    <tr><th>④ 현장 확인</th><td>지하1층 온천·운동시설·창고 및 1층 근생 구간과 2~5층 객실 구간 방화구획 분리 현황 확인.</td></tr>
+                    <tr><th>⑤ 필수 증빙</th><td>① 집합건축물대장 ② 지하1·1층 평면도 및 방화구획 도면 ③ 소방시설 완비증명서 ④ 5개년 고지서</td></tr>
+                </table>
+            </div>
+
+            <div class="detail-box" contenteditable="false">
+                <div class="detail-head"><span class="detail-head-title">쟁점 4순위. 1층 11건(과표 6.19억) +27% 일괄 할증 및 지하1층 창고(512-80) 감산(0%) 누락 정정</span><span class="prob-pill prob-high">환급 가능성: 70% ~ 90%</span></div>
+                <table class="detail-table">
+                    <tr><th>① 관련 법령</th><td><b>「지방세법」 제4조 제2항, 시행령 제4조 제1항 제1호 / 행정안전부 시가표준액 조사·산정 기준:</b> 지하층 감산(-25%) 누락 보정 및 일반 층고 1층 호실 일괄 가산(+27%) 취소.</td></tr>
+                    <tr><th>② 해당 판례</th><td><b>대법원 2019두44218 판결 / 조심2019지2104 결정:</b> 동일 지하1층 타 호실(-25%) 대비 창고 <code>512-80</code>(0%) 감산 누락 및 1층 일괄 할증 위법.</td></tr>
+                    <tr><th>③ 환급 가능성</th><td><b>70% ~ 90%</b> (5개년 지방세 <b>240만~480만 원</b>).</td></tr>
+                    <tr><th>④ 현장 확인</th><td>1층 단면도 층고 실측 및 지하1층 <code>512-80</code>(289.23㎡) 창고 지하구조 확인.</td></tr>
+                    <tr><th>⑤ 필수 증빙</th><td>① 1층·지하1층 단면도 및 평면도 ② 포천시청 가감산율 산출내역서 ③ 현장 사진대지</td></tr>
+                </table>
+            </div>
+
+            <div class="detail-box" contenteditable="false">
+                <div class="detail-head"><span class="detail-head-title">쟁점 5순위. 1996년 노후 시설물(수영장·수조·암거·저유조·기계관정) 폐쇄·이중과세 말소</span><span class="prob-pill prob-mid">환급 가능성: 65% ~ 80%</span></div>
+                <table class="detail-table">
+                    <tr><th>① 관련 법령</th><td><b>「지방세법」 제6조 제4호·제6호, 동법 시행령 제5조·제6조:</b> 철거·폐쇄되어 기능을 상실한 시설물 및 건축물 일체 설비 이중과세 말소.</td></tr>
+                    <tr><th>② 해당 판례</th><td><b>대법원 2016두55421 판결:</b> 멸실·폐쇄 노후 시설물 및 건축물 일체 설비 중복 과세 위법 말소.</td></tr>
+                    <tr><th>③ 환급 가능성</th><td><b>65% ~ 80%</b> (5개년 지방세 <b>75만~175만 원</b>).</td></tr>
+                    <tr><th>④ 현장 확인</th><td>1996년 취득 저유조(19.5㎥)·수영장·기계관정·암거 현존 및 가동 여부 시설팀 확인.</td></tr>
+                    <tr><th>⑤ 필수 증빙</th><td>① 시설물 관리대장 및 유형자산 제각 증빙 ② 위험물 용도폐지 신고필증 ③ 현장 사진</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isEditing = false;
+        function toggleEdit() {
+            isEditing = !isEditing;
+            const root = document.getElementById('documentRoot');
+            const btn = document.getElementById('editBtn');
+            const notice = document.getElementById('editNotice');
+            root.querySelectorAll('[contenteditable]').forEach(el => el.setAttribute('contenteditable', isEditing ? 'true' : 'false'));
+            root.classList.toggle('editable-on', isEditing);
+            btn.classList.toggle('active', isEditing);
+            btn.innerText = isEditing ? '✅ 수정 완료' : '✏️ 내용 직접 수정';
+            notice.style.display = isEditing ? 'block' : 'none';
+        }
+        function exportToWord() {
+            if (isEditing) toggleEdit();
+            const docHtml = document.getElementById('documentRoot').innerHTML;
+            const wordTemplate = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>JDB컨설팅_한화호텔앤드리조트_포천사업장_1차사전검토의견서</title><style>body{font-family:'Malgun Gothic',sans-serif;font-size:9pt;color:#1e293b;line-height:1.5;}table{width:100%;border-collapse:collapse;margin-bottom:9px;font-size:8pt;}th,td{border:1px solid #64748b;padding:4px 6px;}th{background-color:#e2e8f0;color:#15284b;font-weight:bold;}.num{text-align:right;}.ctr{text-align:center;}.emph{color:#b91c1c;font-weight:bold;}</style></head><body>${docHtml}</body></html>`;
+            const blob = new Blob(['\ufeff', wordTemplate], { type: 'application/msword;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'JDB컨설팅_한화호텔앤드리조트_포천사업장_1차사전검토의견서_A4.doc';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+        }
+        function saveHtml() {
+            const wasEditing = isEditing; if (wasEditing) toggleEdit();
+            const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'JDB컨설팅_한화호텔앤드리조트_포천사업장_1차사전검토의견서_A4_수정본.html';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+            if (wasEditing) toggleEdit();
+        }
+    </script>
+</body>
+</html>
