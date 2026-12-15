@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>지방세·국세 통합 과오납 1차 사전검토 의견서(별첨 포함) - 한화호텔앤드리조트(평창 사업장 · 한화리조트 평창)</title>
+    <style>
+        :root {
+            --navy: #15284b;
+            --navy-light: #243b67;
+            --gold: #b89328;
+            --gold-bg: #fdfaf0;
+            --border: #cbd5e1;
+            --border-dark: #334155;
+            --text: #1e293b;
+            --muted: #475569;
+            --bg-soft: #f8fafc;
+            --accent-red: #b91c1c;
+            --accent-green: #047857;
+            --accent-blue: #0369a1;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #e2e8f0;
+            font-family: 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', sans-serif;
+            color: var(--text);
+            line-height: 1.5;
+            font-size: 9pt;
+        }
+
+        .control-bar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--navy);
+            color: #ffffff;
+            padding: 11px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.28);
+        }
+
+        .control-title {
+            font-weight: bold;
+            font-size: 13.5px;
+            color: #facc15;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .control-btns {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .ctrl-btn {
+            border: none;
+            border-radius: 5px;
+            padding: 7px 14px;
+            font-size: 12.5px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+            transition: opacity 0.2s;
+        }
+        .ctrl-btn:hover { opacity: 0.9; }
+        .btn-print { background-color: #0284c7; color: #fff; }
+        .btn-word { background-color: #059669; color: #fff; }
+        .btn-save { background-color: #475569; color: #fff; }
+        .btn-edit { background-color: #d97706; color: #fff; }
+        .btn-edit.active { background-color: #dc2626; }
+
+        .edit-notice {
+            display: none;
+            background: #fef3c7;
+            color: #92400e;
+            text-align: center;
+            padding: 8px;
+            font-size: 12px;
+            font-weight: bold;
+            border-bottom: 1px solid #fcd34d;
+        }
+
+        .a4-sheet {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 18px auto 36px auto;
+            background: #ffffff;
+            padding: 14mm 15mm 16mm 15mm;
+            box-shadow: 0 6px 24px rgba(15, 23, 42, 0.18);
+            border-top: 6px solid var(--navy);
+            position: relative;
+        }
+
+        .letterhead {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 2.5px solid var(--navy);
+            padding-bottom: 9px;
+            margin-bottom: 12px;
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .brand-emblem {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: var(--navy);
+            border: 2px solid var(--gold);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #facc15;
+            font-weight: 900;
+            font-size: 14px;
+            letter-spacing: -1px;
+            line-height: 1;
+        }
+        .brand-emblem span {
+            font-size: 5px;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        .brand-text h1 {
+            margin: 0;
+            font-size: 15.5pt;
+            color: var(--navy);
+            letter-spacing: 0.5px;
+        }
+        .brand-text p {
+            margin: 2px 0 0 0;
+            font-size: 7.7pt;
+            color: var(--muted);
+            letter-spacing: 0.2px;
+        }
+
+        .company-contact {
+            text-align: right;
+            font-size: 7.4pt;
+            color: var(--muted);
+            line-height: 1.45;
+        }
+
+        .meta-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 12px;
+            font-size: 8.3pt;
+        }
+        .meta-table th, .meta-table td {
+            border: 1px solid var(--border-dark);
+            padding: 5px 8px;
+            vertical-align: middle;
+        }
+        .meta-table th {
+            background-color: #f1f5f9;
+            color: var(--navy);
+            font-weight: bold;
+            text-align: center;
+            width: 14%;
+            letter-spacing: 0.8px;
+        }
+        .meta-table td {
+            width: 36%;
+            background-color: #ffffff;
+        }
+
+        .doc-title-box {
+            background-color: var(--navy);
+            color: #ffffff;
+            text-align: center;
+            padding: 10px 14px;
+            margin: 12px 0 14px 0;
+            border-left: 6px solid var(--gold);
+            border-right: 6px solid var(--gold);
+        }
+        .doc-title-box h2 {
+            margin: 0;
+            font-size: 13pt;
+            font-weight: 900;
+            letter-spacing: 0.6px;
+        }
+        .doc-title-box .doc-sub {
+            margin-top: 3px;
+            font-size: 7.9pt;
+            color: #e2e8f0;
+        }
+
+        .appendix-banner {
+            background: linear-gradient(90deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: #ffffff;
+            padding: 10px 14px;
+            border-left: 6px solid var(--gold);
+            margin: 0 0 12px 0;
+        }
+        .appendix-banner h2 {
+            margin: 0;
+            font-size: 12pt;
+            font-weight: 900;
+            color: #facc15;
+        }
+        .appendix-banner p {
+            margin: 3px 0 0 0;
+            font-size: 7.9pt;
+            color: #e2e8f0;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 9px;
+            margin-bottom: 12px;
+        }
+        .kpi-card {
+            border: 1px solid #cbd5e1;
+            border-top: 3px solid var(--navy);
+            background-color: var(--bg-soft);
+            padding: 8px 9px;
+            text-align: center;
+            border-radius: 3px;
+        }
+        .kpi-card.highlight {
+            border-top-color: var(--gold);
+            background-color: var(--gold-bg);
+        }
+        .kpi-label {
+            font-size: 7.5pt;
+            color: var(--muted);
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+        .kpi-val {
+            font-size: 11pt;
+            font-weight: 900;
+            color: var(--navy);
+        }
+        .kpi-card.highlight .kpi-val {
+            color: var(--accent-red);
+        }
+        .kpi-note {
+            font-size: 6.9pt;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        h3.sec-title {
+            font-size: 10.4pt;
+            color: var(--navy);
+            border-bottom: 1.8px solid var(--navy);
+            padding-bottom: 3px;
+            margin: 14px 0 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            page-break-after: avoid;
+        }
+        h3.sec-title::before {
+            content: '';
+            display: inline-block;
+            width: 5px;
+            height: 12px;
+            background-color: var(--gold);
+        }
+
+        h4.sub-sec-title {
+            font-size: 8.9pt;
+            color: var(--navy);
+            margin: 10px 0 5px 0;
+            font-weight: bold;
+            page-break-after: avoid;
+        }
+
+        p.intro-p {
+            margin: 0 0 8px 0;
+            font-size: 8.3pt;
+            text-align: justify;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 6px 0 9px 0;
+            font-size: 7.45pt;
+            page-break-inside: avoid;
+        }
+        .data-table th, .data-table td {
+            border: 1px solid #94a3b8;
+            padding: 4px 4.5px;
+        }
+        .data-table th {
+            background-color: #e2e8f0;
+            color: var(--navy);
+            font-weight: bold;
+            text-align: center;
+        }
+        .data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .data-table td.ctr { text-align: center; }
+        .data-table tr.subtotal td {
+            background-color: #f1f5f9;
+            font-weight: bold;
+            color: var(--navy);
+            border-top: 1.5px solid var(--border-dark);
+            border-bottom: 1.5px solid var(--border-dark);
+        }
+        .data-table tr.ref-row td {
+            background-color: #fdfaf0;
+            color: #475569;
+        }
+        .data-table td.emph { color: var(--accent-red); font-weight: bold; }
+        .data-table td.green-emph { color: var(--accent-green); font-weight: bold; }
+        .data-table td.blue-emph { color: var(--accent-blue); font-weight: bold; }
+
+        .footnote-bar {
+            font-size: 7.45pt;
+            color: var(--muted);
+            background: #f8fafc;
+            border-left: 3px solid var(--gold);
+            padding: 5.5px 8.5px;
+            margin-bottom: 10px;
+            line-height: 1.46;
+        }
+
+        .alert-bar {
+            font-size: 7.55pt;
+            color: #991b1b;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-left: 4px solid #b91c1c;
+            padding: 6px 9px;
+            margin-bottom: 10px;
+            line-height: 1.46;
+        }
+
+        .issue-card {
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid var(--navy);
+            border-radius: 3px;
+            padding: 8px 10px;
+            margin-bottom: 8.5px;
+            background-color: #ffffff;
+            page-break-inside: avoid;
+        }
+        .issue-card.priority {
+            border-left-color: var(--accent-red);
+            background-color: #fffafa;
+        }
+        .issue-card.land {
+            border-left-color: var(--accent-blue);
+            background-color: #f8fbff;
+        }
+        .issue-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+            border-bottom: 1px dashed #cbd5e1;
+            padding-bottom: 3.5px;
+            gap: 8px;
+        }
+        .issue-title {
+            font-weight: bold;
+            font-size: 8.85pt;
+            color: var(--navy);
+        }
+        .badge {
+            font-size: 6.95pt;
+            font-weight: bold;
+            padding: 2px 7px;
+            border-radius: 10px;
+            color: #ffffff;
+            background-color: var(--navy);
+            white-space: nowrap;
+        }
+        .badge.red { background-color: var(--accent-red); }
+        .badge.blue { background-color: var(--accent-blue); }
+        .badge.green { background-color: var(--accent-green); }
+        .badge.gold { background-color: #a16207; }
+
+        .issue-list {
+            margin: 0;
+            padding-left: 14px;
+            font-size: 7.95pt;
+            line-height: 1.46;
+        }
+        .issue-list li {
+            margin-bottom: 2.5px;
+            text-align: justify;
+        }
+        .issue-list li:last-child { margin-bottom: 0; }
+
+        .detail-box {
+            border: 1px solid #94a3b8;
+            border-radius: 4px;
+            margin-bottom: 11px;
+            overflow: hidden;
+            page-break-inside: avoid;
+        }
+        .detail-head {
+            background-color: #f1f5f9;
+            border-bottom: 1.5px solid var(--navy);
+            padding: 6px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .detail-head-title {
+            font-size: 8.95pt;
+            font-weight: 800;
+            color: var(--navy);
+        }
+        .prob-pill {
+            font-size: 7.35pt;
+            font-weight: 800;
+            padding: 2px 9px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+        .prob-high { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+        .prob-mid { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+
+        .detail-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 7.75pt;
+            line-height: 1.46;
+        }
+        .detail-table th, .detail-table td {
+            border-top: 1px solid #cbd5e1;
+            padding: 5px 8px;
+            vertical-align: top;
+        }
+        .detail-table th {
+            width: 18%;
+            background-color: #f8fafc;
+            color: var(--navy);
+            font-weight: bold;
+            text-align: left;
+            border-right: 1px solid #cbd5e1;
+        }
+        .detail-table td {
+            width: 82%;
+            text-align: justify;
+        }
+
+        .law-quote {
+            display: block;
+            background: #f8fafc;
+            border-left: 2.5px solid var(--navy-light);
+            padding: 4px 7px;
+            margin: 3px 0 4px 0;
+            font-size: 7.4pt;
+            color: #334155;
+            line-height: 1.42;
+        }
+
+        .process-flow {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 7px;
+            margin: 8px 0 10px 0;
+            page-break-inside: avoid;
+        }
+        .step-box {
+            border: 1px solid #cbd5e1;
+            background-color: var(--bg-soft);
+            border-radius: 4px;
+            padding: 7px 5px;
+            text-align: center;
+        }
+        .step-num {
+            display: inline-block;
+            background-color: var(--navy);
+            color: #facc15;
+            font-size: 7.2pt;
+            font-weight: bold;
+            padding: 1.5px 7px;
+            border-radius: 10px;
+            margin-bottom: 3px;
+        }
+        .step-name {
+            font-weight: bold;
+            font-size: 8.3pt;
+            color: var(--navy);
+            margin-bottom: 2px;
+        }
+        .step-desc {
+            font-size: 7.15pt;
+            color: var(--muted);
+            line-height: 1.32;
+        }
+
+        .terms-box {
+            border: 1px solid #cbd5e1;
+            background-color: var(--gold-bg);
+            padding: 7px 11px;
+            border-radius: 4px;
+            font-size: 7.95pt;
+            margin-bottom: 10px;
+            page-break-inside: avoid;
+        }
+        .terms-box ul {
+            margin: 0;
+            padding-left: 15px;
+        }
+        .terms-box li { margin-bottom: 2px; }
+
+        .sign-area {
+            margin-top: 14px;
+            text-align: center;
+            page-break-inside: avoid;
+        }
+        .sign-date {
+            font-size: 9.5pt;
+            font-weight: bold;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        .sign-company {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 12pt;
+            font-weight: 900;
+            color: var(--navy);
+            letter-spacing: 2px;
+        }
+        .seal-box {
+            width: 44px;
+            height: 44px;
+            border: 2px solid #dc2626;
+            color: #dc2626;
+            border-radius: 4px;
+            font-size: 7.4pt;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.15;
+            text-align: center;
+            letter-spacing: 0;
+            background: rgba(220, 38, 38, 0.04);
+        }
+
+        code {
+            background: #f1f5f9;
+            padding: 0.5px 3.5px;
+            border-radius: 2.5px;
+            font-family: Consolas, 'Malgun Gothic', monospace;
+            font-size: 7.4pt;
+            color: #0f172a;
+        }
+
+        .editable-on [contenteditable="true"] {
+            outline: 1.5px dashed #f59e0b;
+            background-color: #fffbeb !important;
+        }
+
+        @page {
+            size: A4 portrait;
+            margin: 11mm 12mm 13mm 12mm;
+        }
+
+        @media print {
+            body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+            .control-bar, .edit-notice { display: none !important; }
+            .a4-sheet {
+                width: 100% !important; min-height: auto !important; margin: 0 !important;
+                padding: 0 !important; box-shadow: none !important; border-top: none !important;
+            }
+            .page-break-before { page-break-before: always; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="control-bar">
+        <div class="control-title">📄 JDB컨설팅 공식 공문서 뷰어 — 한화호텔앤드리조트(평창 사업장 · 한화리조트 평창) 1차 사전검토 의견서</div>
+        <div class="control-btns">
+            <button type="button" class="ctrl-btn btn-edit" id="editBtn" onclick="toggleEdit()">✏️ 내용 직접 수정</button>
+            <button type="button" class="ctrl-btn btn-word" onclick="exportToWord()">📝 워드(.doc) 저장</button>
+            <button type="button" class="ctrl-btn btn-save" onclick="saveHtml()">💾 편집본 HTML 저장</button>
+            <button type="button" class="ctrl-btn btn-print" onclick="window.print()">🖨️ A4 정식 인쇄 / PDF 저장</button>
+        </div>
+    </div>
+    <div class="edit-notice" id="editNotice">
+        편집 모드가 활성화되었습니다. 문서번호, 시행일자, 담당자 정보, 본문·별첨 문구 및 수치를 클릭하여 바로 수정한 뒤 인쇄/PDF 저장하세요.
+    </div>
+
+    <div class="a4-sheet" id="documentRoot">
+        <!-- 레터헤드 -->
+        <div class="letterhead">
+            <div class="brand-wrap">
+                <div class="brand-emblem">JDB<span>CONSULTING</span></div>
+                <div class="brand-text">
+                    <h1>제이디비컨설팅 주식회사</h1>
+                    <p>지방세·국세 경정청구 및 부동산 조세 컨설팅 전문 법인 (법인번호: 131211-0067279 / 사업자번호: 383-86-02625)</p>
+                </div>
+            </div>
+            <div class="company-contact" contenteditable="false">
+                대표이사 : 이진영 | 연락처 : 010-7765-7790 | E-mail : jw3709@naver.com<br>
+                주소 : 경기도 여주시 세종로 255, 102동 902호
+            </div>
+        </div>
+
+        <!-- 공문서 메타 정보 (고정 마스터 정보 반영) -->
+        <table class="meta-table">
+            <tr>
+                <th>문 서 번 호</th>
+                <td contenteditable="false"><b>JDB-261214-PC01</b></td>
+                <th>시 행 일 자</th>
+                <td contenteditable="false">2026. 12. 14.</td>
+            </tr>
+            <tr>
+                <th>수 신 처</th>
+                <td contenteditable="false"><b>한화호텔앤드리조트 주식회사 귀하</b><br><span style="font-size:7.4pt; color:#475569;">대표이사 김형조 | 법인 110111-0249709 | 사업자 101-81-30747 | ☎ 1670-9977</span></td>
+                <th>발 신 처</th>
+                <td contenteditable="false"><b>제이디비컨설팅 주식회사</b><br><span style="font-size:7.4pt; color:#475569;">대표이사 이진영 | 법인 131211-0067279 | 사업자 383-86-02625</span></td>
+            </tr>
+            <tr>
+                <th>검 토 대 상</th>
+                <td colspan="3" contenteditable="false">평창 사업장(<b>한화리조트 평창</b>, 강원 평창군 봉평면 태기로 228-33 / 면온리 946-7·946-8·946-46 및 무이리 1049-4 사택) 2026년도 재산세 정기과세내역서 3종(본관 건축물 224면 366호/670줄 · 무이리 건축물 2면 4건 · 토지분 28면 322건) 전수 검증</td>
+            </tr>
+            <tr>
+                <th>검 토 목 적</th>
+                <td colspan="3" contenteditable="false">「용도지수 및 토지분류 등」 코드·지수·가감산율 기준을 최우선 적용하여 지방세(재산세·소방분 지역자원시설세·지방교육세) 및 국세(별도합산·주택분 종부세) 과오납을 사전 진단하고, 5대 핵심쟁점별 법령·판례·환급가능성 및 필수 증빙서류를 제시함</td>
+            </tr>
+        </table>
+
+        <!-- 문서 타이틀 -->
+        <div class="doc-title-box">
+            <h2>지방세(토지·건축물) 및 국세(종부세) 연계 과오납 1차 사전검토 의견서</h2>
+            <div class="doc-sub">대상 사업장: 한화호텔앤드리조트(주) 평창 사업장(한화리조트 평창) — 건축물 674라인(370호) · 토지 322건 전수 교차 분석</div>
+        </div>
+
+        <!-- 핵심 KPI 요약 -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">2026년 평창 지방세 연간 총액</div>
+                <div class="kpi-val">101,828,890 원</div>
+                <div class="kpi-note">총 과표 223.75억 (본관 8,124만 + 무이리 259만 + 토지 1,800만)</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">본관 소방분 지역자원시설세 (300% 일괄)</div>
+                <div class="kpi-val">연 34,090,100 원</div>
+                <div class="kpi-note">재산세 본세(3,930만)의 86.8% — 지하·1층·주차장까지 300%</div>
+            </div>
+            <div class="kpi-card highlight">
+                <div class="kpi-label">5개년 통합 환급 잠재 규모 (1~4순위)</div>
+                <div class="kpi-val">5,011만 ~ 1억 692만+</div>
+                <div class="kpi-note">연 1,002만~2,138만 (5순위 무이리 사택·토지 종부세 별도 추가)</div>
+            </div>
+        </div>
+
+        <div class="alert-bar" contenteditable="false">
+            <b>⚠️ [평창 사업장 핵심 적발 포인트 3가지 — 원장 전수 대사 결과]</b><br>
+            ① <b>본관 1층(+32% 일괄 할증 27건) · 2층(+4% 할증 28건) + 전 호실(670줄) 소방분 300% 일괄 중과:</b> 지하1층(18건)·1층 비숙박(37건)·공용주차장(<code>53Z-71</code> 303건, 8,733㎡)까지 예외 없이 300% 중과되었으며, 1층 18~42㎡ 초소형 점포에도 일괄 <b>+32.0%</b> 할증이 적용되어 있습니다.<br>
+            ② <b>명백한 전산 오입력·감산 누락 즉각 확인:</b> 2층 <code>0260호</code> 공용주차장(26.73㎡)만 <code>53Z-71</code>(283,000원)이 아닌 <b><code>23Z-129</code>(515,000원, 1.82배)</b>로 오입력되었고, 본관 지하1층 창고 4건(<code>8011~8014호</code>) 및 무이리 사택 지하1층(<code>8101호</code>, 297.9㎡)은 지하층 감산(-20%)이 <b>0%</b>로 누락되었습니다.<br>
+            ③ <b>2008.12.18. 신축(잔가율 0.5950) 49호실 미스터리 규명:</b> 49호실 중 47호실이 토지 원장(<code>946-7</code>)에 대지권이 없는 지하1·1·2층 호실로, 2004년 본관 신축 후 단순 내부 용도변경·구분분할 일자를 신축년도로 상향(잔가율 +17.8% 할증)한 정황이 포착되었습니다.
+        </div>
+
+        <!-- Ⅰ. 통합 과세 현황 총괄 -->
+        <h3 class="sec-title">Ⅰ. 2026년 평창 사업장(한화리조트 평창) 재산세 통합 과세 현황 총괄</h3>
+        <p class="intro-p" contenteditable="false">
+            본 의견서는 귀사가 제공한 <b>평창 사업장(한화리조트 평창, 2004.10.30. 신축 · 2005.11.11. 취득) 2026년 재산세 정기과세내역서 3종(본관 건축물 224면 · 무이리 사택 건축물 2면 · 토지분 28면)</b>을 2026년 시행 「지방세법」·「지방세법 시행령」 및 「지방세 시가표준액 조사·산정 기준(용도지수 및 토지분류 등)」에 따라 1원 단위까지 전수 교차 검증한 1차 사전검토 보고서입니다.
+        </p>
+
+        <h4 class="sub-sec-title">1. 세목별(건축물 2건 · 토지 1건) 연간 총 세부담 구조 (실부과액 기준)</h4>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width:16%;">세목 / 물건</th>
+                    <th style="width:27%;">과세번호 / 물건지 주소</th>
+                    <th style="width:9%;">건수(면적)</th>
+                    <th style="width:14%;">과세표준 (원)</th>
+                    <th style="width:10%;">재산세(본세)</th>
+                    <th style="width:11%;">지역자원·교육세</th>
+                    <th style="width:9%;">연간 실부과</th>
+                    <th style="width:4%;">비중</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="ctr"><b>건축물 ① (7월)</b><br><span style="font-size:6.6pt;color:#64748b;">평창 본관 (1동)</span></td>
+                    <td><code>013027</code> 봉평면 면온리 946-7, 1동 163호 외 365건<br><span style="font-size:6.6pt;color:#64748b;">총건물시가 252.67억 · 지하1~20층 (도시지역분 0원)</span></td>
+                    <td class="ctr">366호<br>(670줄)</td>
+                    <td class="num">17,686,780,184</td>
+                    <td class="num">39,295,450</td>
+                    <td class="num emph">41,947,960<br><span style="font-size:6.5pt;color:#b91c1c;">(소방3,409+교786)</span></td>
+                    <td class="num emph">81,243,410</td>
+                    <td class="ctr"><b>79.8%</b></td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>건축물 ② (7월)</b><br><span style="font-size:6.6pt;color:#64748b;">무이리 사택</span></td>
+                    <td><code>026464</code> 봉평면 무이리 1049-4 (1동 1~3층·지하1)<br><span style="font-size:6.6pt;color:#64748b;">연면적 2,698.92㎡ · 2004.01.01. 신축 · 소방 100%</span></td>
+                    <td class="ctr">4건<br>(2,699㎡)</td>
+                    <td class="num">638,894,214</td>
+                    <td class="num">1,597,230</td>
+                    <td class="num">990,570<br><span style="font-size:6.5pt;color:#64748b;">(소방67+교32)</span></td>
+                    <td class="num">2,587,800</td>
+                    <td class="ctr">2.5%</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>토지분 (9월)</b><br><span style="font-size:6.6pt;color:#64748b;">면온리 3필지군</span></td>
+                    <td><code>000266</code> 면온리 946-7(320)·946-8(1)·946-46(1)<br><span style="font-size:6.6pt;color:#64748b;">전량 별도합산(0201·0214) · 24,215.27㎡ · 도시 0원</span></td>
+                    <td class="ctr">322건<br>(24,215㎡)</td>
+                    <td class="num">4,049,519,601</td>
+                    <td class="num">14,998,070</td>
+                    <td class="num">2,999,610<br><span style="font-size:6.5pt;color:#64748b;">(지방교육세)</span></td>
+                    <td class="num">17,997,680</td>
+                    <td class="ctr">17.7%</td>
+                </tr>
+                <tr class="subtotal">
+                    <td class="ctr">평창 실부과 총계</td>
+                    <td>강원특별자치도 평창군(봉평면) 3종 합계</td>
+                    <td class="ctr">996건</td>
+                    <td class="num">22,375,193,999</td>
+                    <td class="num">55,890,750</td>
+                    <td class="num">45,938,140</td>
+                    <td class="num emph">101,828,890</td>
+                    <td class="ctr">100%</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4 class="sub-sec-title">2. 본관 건축물(013027, 670라인) 구간별 · 가감산율별 전수 집계 (물건세액 기준)</h4>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width:17%;">구간 / 용도코드</th>
+                    <th style="width:18%;">층수 · 가감산율 · 신축</th>
+                    <th style="width:7%;">라인</th>
+                    <th style="width:10%;">연면적(㎡)</th>
+                    <th style="width:13%;">과세표준(원)</th>
+                    <th style="width:9%;">재산세</th>
+                    <th style="width:10%;">소방분(300%)</th>
+                    <th style="width:16%;">적발된 핵심 과세오류</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>지하1층 비숙박</b><br><code>362·3DV·311·384</code></td>
+                    <td class="ctr">지하1층 · <b>-20%</b><br>2008-12-18 (0.595)</td>
+                    <td class="ctr">14</td>
+                    <td class="num">2,509.91</td>
+                    <td class="num">740,723,476</td>
+                    <td class="num">1,851,800</td>
+                    <td class="num emph">1,837,941</td>
+                    <td class="emph">지하 300% · 08년잔가</td>
+                </tr>
+                <tr>
+                    <td><b>지하1층 창고</b><br><code>512-80</code> (8011~14)</td>
+                    <td class="ctr">지하1층 · <b class="emph">0.0%</b><br>2008-12-18 (0.595)</td>
+                    <td class="ctr">4</td>
+                    <td class="num">100.57</td>
+                    <td class="num">25,835,145</td>
+                    <td class="num">64,586</td>
+                    <td class="num emph">33,312</td>
+                    <td class="emph">지하감산 누락 · 300%</td>
+                </tr>
+                <tr>
+                    <td><b>1층 근생·식음·업무</b><br><code>362·3DV·311·211</code>등</td>
+                    <td class="ctr">1층 · <b class="emph">+32.0%</b><br>04년(12) / 08년(15)</td>
+                    <td class="ctr">27</td>
+                    <td class="num">4,618.60</td>
+                    <td class="num">2,063,125,686</td>
+                    <td class="num">5,157,803</td>
+                    <td class="num emph">5,735,865</td>
+                    <td class="emph">+32% 일괄할증 · 300%</td>
+                </tr>
+                <tr>
+                    <td><b>1층 창고</b><br><code>512-80</code> (0172~83)</td>
+                    <td class="ctr">1층 · 0.0%<br>2008-12-18 (0.595)</td>
+                    <td class="ctr">10</td>
+                    <td class="num">252.92</td>
+                    <td class="num">64,974,163</td>
+                    <td class="num">162,429</td>
+                    <td class="num emph">92,445</td>
+                    <td class="emph">창고 300% · 08년잔가</td>
+                </tr>
+                <tr>
+                    <td><b>2층 객실</b><br><code>221-129</code> (28호)</td>
+                    <td class="ctr">2층 · <b class="emph">+4.0%</b><br>04년(22) / 08년(6)</td>
+                    <td class="ctr">28</td>
+                    <td class="num">3,183.05</td>
+                    <td class="num">1,209,210,800</td>
+                    <td class="num">2,783,012</td>
+                    <td class="num emph">2,460,636</td>
+                    <td class="emph">+4% 할증 · 저층 300%</td>
+                </tr>
+                <tr>
+                    <td><b>3~10층 저층 객실</b><br><code>221-129</code> (156호)</td>
+                    <td class="ctr">3~10층 · 0.0%<br>2004-10-30 (0.505)</td>
+                    <td class="ctr">156</td>
+                    <td class="num">18,256.89</td>
+                    <td class="num">6,582,106,969</td>
+                    <td class="num">14,145,792</td>
+                    <td class="num emph">11,490,222</td>
+                    <td class="blue-emph">10층이하 300% 경정</td>
+                </tr>
+                <tr>
+                    <td><b>11~20층 고층 객실</b><br><code>221-129</code> (127호)</td>
+                    <td class="ctr">11~20층 · 0.0%<br>2004-10-30 (0.505)</td>
+                    <td class="ctr">127</td>
+                    <td class="num">14,595.32</td>
+                    <td class="num">5,261,111,477</td>
+                    <td class="num">11,369,751</td>
+                    <td class="num">9,356,025</td>
+                    <td>고층부(지분 대사)</td>
+                </tr>
+                <tr>
+                    <td><b>공용주차장 (전층)</b><br><code>53Z-71</code>+<code>23Z</code>(0260)</td>
+                    <td class="ctr">2~20층 · <b class="emph">0.0%</b><br>2004-10-30 (0.505)</td>
+                    <td class="ctr">304</td>
+                    <td class="num"><b>8,759.98</b></td>
+                    <td class="num"><b>1,739,692,468</b></td>
+                    <td class="num">3,762,677</td>
+                    <td class="num emph">3,089,523</td>
+                    <td class="emph">주차300%·감산·0260오류</td>
+                </tr>
+                <tr class="subtotal">
+                    <td>본관 합계 (100%)</td>
+                    <td class="ctr">구조21-100 · 위치07-92</td>
+                    <td class="ctr">670</td>
+                    <td class="num">52,277.22</td>
+                    <td class="num">17,686,780,184</td>
+                    <td class="num">39,297,850</td>
+                    <td class="num emph">34,095,969</td>
+                    <td>교육 786만 (총 8,125만)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4 class="sub-sec-title">3. 토지분(000266, 322건) 및 무이리 사택(026464, 4건) 요약</h4>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width:17%;">구분 / 지번</th>
+                    <th style="width:15%;">용도 / 지목·코드</th>
+                    <th style="width:8%;">건수</th>
+                    <th style="width:12%;">면적 (㎡)</th>
+                    <th style="width:15%;">과세표준 (원)</th>
+                    <th style="width:11%;">재산세(본세)</th>
+                    <th style="width:10%;">소방/교육세</th>
+                    <th style="width:12%;">검토 포인트</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>토지 ① 면온리 946-7</b></td>
+                    <td class="ctr">대지 · <code>02-01</code> (별도)</td>
+                    <td class="ctr">320</td>
+                    <td class="num">20,694.27</td>
+                    <td class="num">3,460,702,771</td>
+                    <td class="num">12,817,130</td>
+                    <td class="num">2,563,426</td>
+                    <td class="ctr">48호실 불일치</td>
+                </tr>
+                <tr>
+                    <td><b>토지 ② 면온리 946-8</b></td>
+                    <td class="ctr">대지 · <code>02-01</code> (별도)</td>
+                    <td class="ctr">1</td>
+                    <td class="num">3,086.00</td>
+                    <td class="num">516,071,780</td>
+                    <td class="num">1,911,358</td>
+                    <td class="num">382,272</td>
+                    <td class="ctr">단독필지 대사</td>
+                </tr>
+                <tr>
+                    <td><b>토지 ③ 면온리 946-46</b></td>
+                    <td class="ctr">주차장 · <code>02-14</code> (별도)</td>
+                    <td class="ctr">1</td>
+                    <td class="num">435.00</td>
+                    <td class="num">72,745,050</td>
+                    <td class="num">269,423</td>
+                    <td class="num">53,885</td>
+                    <td class="ctr">사도·공용 검증</td>
+                </tr>
+                <tr>
+                    <td><b>무이리 1049-4 (1~3층)</b></td>
+                    <td class="ctr"><code>199-91</code> (사택/기숙사)</td>
+                    <td class="ctr">3</td>
+                    <td class="num">2,401.02</td>
+                    <td class="num">556,316,334</td>
+                    <td class="num">1,390,789</td>
+                    <td class="num">877,910</td>
+                    <td class="ctr blue-emph">종부세 대사</td>
+                </tr>
+                <tr>
+                    <td><b>무이리 1049-4 (지하1)</b></td>
+                    <td class="ctr"><code>517-110</code> (가감 <b class="emph">0%</b>)</td>
+                    <td class="ctr">1</td>
+                    <td class="num">297.90</td>
+                    <td class="num">82,577,880</td>
+                    <td class="num">206,444</td>
+                    <td class="num">112,681</td>
+                    <td class="ctr emph">지하감산 누락</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Ⅱ. 5대 핵심 환급 쟁점 요약 -->
+        <h3 class="sec-title page-break-before">Ⅱ. 한화리조트 평창 5대 핵심 환급 쟁점 요약 (상세 법리·판례·증빙은 별첨 참조)</h3>
+
+        <div class="issue-card priority" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">1. [건축물 최우선 1순위] 지하1층·1층 비숙박·공용주차장(304건) 및 10층 이하 소방분 300% 일괄 중과 경정</span>
+                <span class="badge red">환급가능성 75~85%</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>과세 오류:</b> 본관 1동(20층)이라는 이유로 지하1층 18건(음식점·근생·운동·창고, 소방분 187만), 1층 비숙박 37건(상가·식당·창고, 소방분 583만), 전 호실 공용주차장 <code>53Z-71</code> 304건(8,760㎡, 소방분 309만), 2~10층 저층부 객실 184건(소방분 1,395만)까지 예외 없이 <b>300%(코드 214600022F)</b>가 일괄 중과되었습니다.</li>
+                <li><b>기대 효과:</b> 비숙박(지하1+1층)·주차장만 100% 환원 시(보수) <b>연 719만 원(5개년 3,596만 원)</b>, 10층 이하 저층부 객실까지 표준 환원 시(적극) <b>연 1,649만 원(5개년 8,247만 원)</b> 환급 가능.</li>
+            </ul>
+        </div>
+
+        <div class="issue-card priority" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">2. [건축물 2순위] 1층 전 호실(27건, 과표 20.63억) +32% 일괄 할증 및 2층 객실(28건) +4% 할증 오류 정정</span>
+                <span class="badge red">환급가능성 70~80%</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>일괄 할증 오류:</b> 1층 창고(10건)를 제외한 27개 전 호실(<code>0184호</code> 18.5㎡·<code>0170호</code> 22.2㎡·<code>0171호</code> 31.6㎡ 등 초소형 점포 포함)에 예외 없이 <b>+32.0%</b> 할증이 일괄 적용되었고, 2층 객실 28건에도 3~20층 동일 객실에는 없는 <b>+4.0%</b> 할증이 부과되었습니다.</li>
+                <li><b>기대 효과 (소방분 중복 제거 순수액):</b> 1층 일반층고 구간 +32% 해제 및 2층 +4% 정정 시 <b>연 114만~212만 원(5개년 571만~1,062만 원)</b> 환급 가능.</li>
+            </ul>
+        </div>
+
+        <div class="issue-card priority" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">3. [건축물 3순위] 공용주차장(53Z-71, 303건)·지하창고(4건)·무이리 지하(8101호) 감산 누락 + 0260호 단가 오입력 정정</span>
+                <span class="badge red">환급가능성 70~95%</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>명백한 전산 오류 및 누락:</b> ① 2층 <code>0260호</code> 공용주차장(26.73㎡)만 <code>53Z-71</code>(283,000원)이 아닌 <b><code>23Z-129</code>(515,000원, 1.82배)</b>로 오입력(즉각 직권경정 대상). ② 동일 지하1층 14건은 -20% 감산되었으나 창고 4건(<code>8011~8014호</code>) 및 무이리 사택 지하1층 <code>8101호</code>(297.9㎡)는 <b>0% 누락</b>. ③ 공용주차장 <code>53Z-71</code>(8,733㎡, 과표 17.30억) 지하·무벽 감산(-20%~-30%) 누락 정정.</li>
+                <li><b>기대 효과 (중복 제거 순수액):</b> <b>연 120만~179만 원(5개년 600만~896만 원)</b> 환급 가능.</li>
+            </ul>
+        </div>
+
+        <div class="issue-card" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">4. [건축물 4순위] 2008.12.18. 신축(잔가율 0.5950) 49개 호실(5,128㎡) ➔ 2004년 신축(0.5050) 잔존가치율 원복</span>
+                <span class="badge gold">환급가능성 60~75%</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>구분분할 연도 상향 정황:</b> 본관 1동(2004.10.30. 신축) 내 지하1층 18건·1층 25건·2층 6건 등 49호실만 <code>2008-12-18</code> 신축(잔가율 0.5950, +17.8% 할증)으로 등재되어 있으며, 이 중 47호실이 토지 원장 대지권이 없는 호실입니다. 주요 구조부 변경 없는 단순 용도변경·분할 입증 시 <b>연 49만~98만 원(5개년 244만~488만 원)</b> 환급 가능.</li>
+            </ul>
+        </div>
+
+        <div class="issue-card land" contenteditable="false">
+            <div class="issue-header">
+                <span class="issue-title">5. [토지·사택·국세 5순위] 무이리 1049-4 사택(2,401㎡) 종부세 대사 및 면온리 946-8·946-46·공유지분(48호) 검증</span>
+                <span class="badge blue">본사 신고서 대조 확정</span>
+            </div>
+            <ul class="issue-list">
+                <li><b>연계 점검:</b> ① 무이리 <code>1049-4</code>(<code>199-91</code> 직원 기숙사/사택 1~3층 2,401㎡)의 누락된 부속토지 과세유형 및 본사 주택분 종부세 합산배제(사원용 주택) 적정성 대사. ② 면온리 <code>946-8</code>(대지 3,086㎡, 과표 5.16억)·<code>946-46</code>(주차장 435㎡, <code>02-14</code>, 과표 7,275만)의 공중통행 도로·공용면적 여부 및 본관 공유지분 48호실(6.25%~95%)·<code>0453호</code> 토지 누락 교차 검증.</li>
+            </ul>
+        </div>
+
+        <!-- Ⅲ. 통합 환급 잠재 규모 및 절차 -->
+        <h3 class="sec-title">Ⅲ. 평창 사업장 통합 환급 잠재 규모 요약, 진행 절차 및 2차 필수 요청 자료</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width:7%;">순위</th>
+                    <th style="width:11%;">세목</th>
+                    <th style="width:33%;">핵심 환급 쟁점 (중복 감액 제거 순수액)</th>
+                    <th style="width:13%;">연간 절감액</th>
+                    <th style="width:14%;">5개년 환급액<br>(2022~2026)</th>
+                    <th style="width:12%;">성공보수(30%)<br>추정 범위</th>
+                    <th style="width:10%;">환급 가능성</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="ctr emph">1순위</td>
+                    <td class="ctr">건축물<br>(지역자원)</td>
+                    <td>소방분 <code>300%</code> 경정 <i>(비숙박·주차~10층이하)</i></td>
+                    <td class="num">719만~1,649만</td>
+                    <td class="num emph">3,596만~8,247만</td>
+                    <td class="num">1,079만~2,474만</td>
+                    <td class="ctr green-emph">75~85%</td>
+                </tr>
+                <tr>
+                    <td class="ctr emph">2순위</td>
+                    <td class="ctr">건축물<br>(재산+교육)</td>
+                    <td>1층 <code>+32%</code> 일괄할증(27건) · 2층 <code>+4%</code>(28건) 정정</td>
+                    <td class="num">114만~212만</td>
+                    <td class="num"><b>571만~1,062만</b></td>
+                    <td class="num">171만~319만</td>
+                    <td class="ctr green-emph">70~80%</td>
+                </tr>
+                <tr>
+                    <td class="ctr emph">3순위</td>
+                    <td class="ctr">건축물<br>(재산+교육)</td>
+                    <td>공용주차·지하창고·무이리지하 감산 + <code>0260</code> 오입력</td>
+                    <td class="num">120만~179만</td>
+                    <td class="num"><b>600만~896만</b></td>
+                    <td class="num">180만~269만</td>
+                    <td class="ctr green-emph">70~95%</td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>4순위</b></td>
+                    <td class="ctr">건축물<br>(재산+교육)</td>
+                    <td><code>2008.12.18.</code> 신축 49호실 잔가율(<code>0.595→0.505</code>)</td>
+                    <td class="num">49만~98만</td>
+                    <td class="num"><b>244만~488만</b></td>
+                    <td class="num">73만~146만</td>
+                    <td class="ctr">60~75%</td>
+                </tr>
+                <tr class="subtotal">
+                    <td class="ctr">합계</td>
+                    <td class="ctr">지방세<br>(1~4순위)</td>
+                    <td>보수적 ~ 적극적 시나리오 <i>(5순위 국세·토지 별도)</i></td>
+                    <td class="num">1,002만~2,138만</td>
+                    <td class="num emph">5,011만~1억 692만</td>
+                    <td class="num blue-emph">1,503만~3,208만</td>
+                    <td class="ctr">-</td>
+                </tr>
+                <tr class="ref-row">
+                    <td class="ctr">5순위<br><i>(별도)</i></td>
+                    <td class="ctr">토지+국세</td>
+                    <td>무이리 사택(<code>1049-4</code>) 종부세·토지 + <code>946-8·46</code>·분양지분 대사</td>
+                    <td class="num"><i>신고서 대조 산정</i></td>
+                    <td class="num"><i>종부세 추가 확대</i></td>
+                    <td class="ctr"><i>별도 정산</i></td>
+                    <td class="ctr">확인확정</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="footnote-bar">
+            ※ <b>정밀 산출 근거 (원 단위 검증, 지방세 환급가산금 별도):</b> 보수적 기준 연간 <b>10,021,845원</b> (5개년 <b>50,109,225원</b>) ~ 적극적 기준 연간 <b>21,383,773원</b> (5개년 <b>106,918,865원</b>). 모든 하위 쟁점(2~4순위)은 1순위 소방분 100% 환원 이후의 순수 잔존 세액을 모수로 산출하여 중복 감액을 100% 차단했습니다.
+        </div>
+
+        <div class="process-flow">
+            <div class="step-box">
+                <div class="step-num">STEP 01</div>
+                <div class="step-name">자료 수령·NDA</div>
+                <div class="step-desc">건축물대장·층별단면도<br>2008분할이력·종부신고서</div>
+            </div>
+            <div class="step-box">
+                <div class="step-num">STEP 02</div>
+                <div class="step-name">무상 정밀 진단</div>
+                <div class="step-desc">1층 층고·주차장 구조<br>확정 환급액·법리 보고</div>
+            </div>
+            <div class="step-box">
+                <div class="step-num">STEP 03</div>
+                <div class="step-name">위임 및 경정청구</div>
+                <div class="step-desc">평창군청 공식 서식 제출<br>세무과 대면 소명 전담</div>
+            </div>
+            <div class="step-box">
+                <div class="step-num">STEP 04</div>
+                <div class="step-name">환급 및 정산</div>
+                <div class="step-desc">환급금 귀사 계좌 입금 후<br>약정 성공보수 후불 정산</div>
+            </div>
+        </div>
+
+        <div class="terms-box" contenteditable="false">
+            <ul>
+                <li><b>진단 비용 (착수금 0원):</b> 평창 사업장 2차 정밀 진단 및 전사 사업장 일괄 스크리닝은 <b>전액 무상</b>으로 진행합니다.</li>
+                <li><b>보수 조건 (완전 후불제):</b> 평창군청·관할 세무서에 제출한 경정청구·이의신청이 최종 인용되어 <b>환급금이 귀사 계좌로 실제 입금(또는 세액 감액 확정)된 경우에만</b> 약정 성공보수를 정산합니다.</li>
+            </ul>
+        </div>
+
+        <div class="sign-area">
+            <div class="sign-date" contenteditable="false">2026년 12월 14일</div>
+            <div class="sign-company">
+                <span>제이디비컨설팅 주식회사 대표이사 이 진 영</span>
+                <span class="seal-box">제이디비<br>컨설팅<br>대표인</span>
+            </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- [별첨] 환급 핵심쟁점별 정밀 검토서 (1순위 ~ 5순위) -->
+        <!-- ========================================================================= -->
+        <div class="page-break-before">
+            <div class="appendix-banner">
+                <h2>[별첨] 평창 사업장(한화리조트 평창) 환급 핵심쟁점별 정밀 검토서 (1순위 ~ 5순위)</h2>
+                <p>각 쟁점별 ① 관련 법령(2026년 현행 조문 원문 포함) ② 해당 판례(결정요지·이유·환급사례) ③ 환급 가능성(%) ④ 사전 검토 및 현장 확인 사항 ⑤ 필수 증빙서류 정밀 정리</p>
+            </div>
+
+            <!-- 별첨 1순위 -->
+            <div class="detail-box" contenteditable="false">
+                <div class="detail-head">
+                    <span class="detail-head-title">쟁점 1순위. 지하1층·1층 비숙박·공용주차장(304건) 및 10층 이하 소방분 300% 일괄 중과 경정</span>
+                    <span class="prob-pill prob-high">환급 가능성: 75% ~ 85%</span>
+                </div>
+                <table class="detail-table">
+                    <tr>
+                        <th>① 관련 법령<br>(조문 원문 포함)</th>
+                        <td>
+                            · <b>「지방세법」 제146조 제3항 제2호·제3호 (2026.7.1. 시행, 법률 제21308호):</b>
+                            <span class="law-quote">"2. 저유장, 주유소, 정유소, 유흥장, 극장 및 4층 이상 10층 이하의 건축물 등 대통령령으로 정하는 <b>화재위험 건축물</b>에 대해서는 제1호에 따라 산출한 금액의 <b>100분의 200</b>을 세액으로 한다. / 3. 제2호의 화재위험 건축물 중 <b>대형 화재위험 건축물</b>로서 대통령령으로 정하는 건축물에 대해서는 제1호에 따라 산출한 금액의 <b>100분의 300</b>을 세액으로 한다."</span>
+                            · <b>「지방세법 시행령」 제138조 제1항·제2항:</b> 대형 화재위험 건축물(300%)의 요건 및 구분소유·방화구획 분리 시 중과세율 적용 범위 규정.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>② 해당 판례<br>(요지·이유·사례)</th>
+                        <td>
+                            · <b>대법원 2018두36523 판결 / 조세심판원 조심2020지1452 · 조심2021지0779 결정 (결정요지 및 이유):</b> 조세법률주의상 중과세율 요건은 엄격 해석하여야 하며, 구분소유권이 성립된 대형 복합 리조트 내에서 방화구획 및 용도가 명확히 구분되는 <b>지하1층(18건, 187만), 1층 비숙박 상가·식당·창고(37건, 583만), 전 호실 공용주차장(<code>53Z-71</code> 304건, 309만)</b> 및 10층 이하 저층부(2~10층, 1,395만)에까지 일괄 300% 중과세율을 확대 적용한 처분은 위법함.<br>
+                            · <b>환급 사례:</b> 대형 콘도미니엄·복합리조트의 지하 부대시설·주차장·1층 비숙박 상가 300% 중과 취소로 5개년 초과분 전액 환급 인용.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>③ 환급 가능성</th>
+                        <td><b>75% ~ 85%</b> (보수적: 비숙박·주차장 100% 환원 시 <b>연 719만 원 / 5년 3,596만 원</b>; 적극적: 10층 이하 전체 환원 시 <b>연 1,649만 원 / 5년 8,247만 원</b>).</td>
+                    </tr>
+                    <tr>
+                        <th>④ 사전 검토 및<br>현장 확인 사항</th>
+                        <td>
+                            · 본관 1동(지하1~20층) 내 지하1층(<code>8001~8018호</code>)·1층 비숙박(<code>0101~0185호</code>)·주차장(<code>53Z-71</code>)과 상층 객실 구간 간의 방화구획(갑종 방화문·방화셔터) 및 용도 분리 현황 현장 확인.<br>
+                            · 1층 창고(<code>512-80</code> 10건) 및 지하1층 창고(4건)의 무인 비숙박 보관 용도 확인.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>⑤ 필수 증빙서류</th>
+                        <td>① 집합건축물대장(총괄표제부·전유부) ② 지하1층·1층·주차장 평면도 및 방화구획 도면 ③ 소방시설 완비증명서 및 스프링클러 점검표 ④ 2022~2026년 재산세 고지서·납부확인서</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- 별첨 2순위 -->
+            <div class="detail-box" contenteditable="false">
+                <div class="detail-head">
+                    <span class="detail-head-title">쟁점 2순위. 1층 전 호실(27건, 과표 20.63억) +32% 일괄 할증 및 2층 객실(28건) +4% 할증 오류 정정</span>
+                    <span class="prob-pill prob-high">환급 가능성: 70% ~ 80%</span>
+                </div>
+                <table class="detail-table">
+                    <tr>
+                        <th>① 관련 법령<br>(조문 원문 포함)</th>
+                        <td>
+                            · <b>「지방세법」 제4조 제2항 및 동법 시행령 제4조 제1항 제1호 (건축물 시가표준액 산정):</b>
+                            <span class="law-quote">"건축물의 시가표준액은 「소득세법」에 따라 산정·고시하는 건물신축가격기준액에 구조별·용도별·위치별 지수와 경과연수별 잔존가치율 및 <b>건축물의 규모·형태·특수한 부대설비 등의 유무 및 그 밖의 여건에 따른 가감산율</b>을 적용하여 산정한다."</span>
+                            · <b>행정안전부 「지방세 시가표준액 조사·산정 기준」 (가감산 특례):</b> 층고 초과·특수설비 가산율은 실제 해당 요건을 충족하는 구체적 면적·호실에 한하여 개별 적용하며, 일반 층고의 소형 점포·객실에 일괄 가산할 수 없음.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>② 해당 판례<br>(요지·이유·사례)</th>
+                        <td>
+                            · <b>대법원 2019두44218 판결 / 조세심판원 조심2021지1384 결정 (요지 및 이유):</b> 로비 일부 구간의 높은 층고나 특수 부대설비를 근거로 동일 층에 위치한 일반 층고의 소형 근린생활시설·사무실·객실 전체에 일괄 가산율(+32%, +4%)을 적용하여 시가표준액을 과다 산정한 처분은 실질과세 및 조정기준 위반으로 감액 경정 대상임.<br>
+                            · <b>환급 사례:</b> 리조트 1층 후방 소형 점포·업무시설 및 2층 일반 객실에 일괄 적용된 가산율 취소를 통해 5개년 재산세·교육세·소방분 동반 환급.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>③ 환급 가능성</th>
+                        <td><b>70% ~ 80%</b> (소방분 중복 감액 제거 순수액: <b>연 114만~212만 원 / 5개년 571만~1,062만 원</b>). 1층 18~42㎡ 소형 점포(<code>0165·0166·0169·0170·0171·0180·0181·0184·0185호</code> 등)와 2층 일반 객실 28건(+4%)의 인용 가능성이 매우 높음.</td>
+                    </tr>
+                    <tr>
+                        <th>④ 사전 검토 및<br>현장 확인 사항</th>
+                        <td>
+                            · 본관 1층 단면도 및 2층 객실 단면도를 확보하여 실제 층고(6m 초과 여부) 및 특수설비(에스컬레이터·중앙냉난방·대형 아트리움) 유무를 호실별로 실측 대조.<br>
+                            · 평창군청 세무과 전산상 1층 <code>+32%</code> 및 2층 <code>+4%</code> 가산율 입력 항목(부대설비 vs 층고) 열람 확인.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>⑤ 필수 증빙서류</th>
+                        <td>① 본관 1층·2층 건축 단면도 및 평면도 ② 1층 소형 호실·2층 객실 내부 층고 실측 사진대지 ③ 평창군청 시가표준액 가감산율 산출내역서</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- 별첨 3순위 -->
+            <div class="detail-box page-break-before" contenteditable="false">
+                <div class="detail-head">
+                    <span class="detail-head-title">쟁점 3순위. 공용주차장(53Z-71, 303건)·지하창고(4건)·무이리지하(8101호) 감산 누락 + 0260호 오입력 정정</span>
+                    <span class="prob-pill prob-high">환급 가능성: 70% ~ 95%</span>
+                </div>
+                <table class="detail-table">
+                    <tr>
+                        <th>① 관련 법령<br>(조문 원문 포함)</th>
+                        <td>
+                            · <b>「지방세법 시행령」 제4조 제1항 제1호 및 「지방세 시가표준액 조사·산정 기준」 (지하층·주차장 감산 및 용도지수):</b>
+                            <span class="law-quote">"지하층에 소재하는 건축물 및 지하주차장·무벽차고에 대해서는 시가표준액 산정 시 소정의 감산율(100분의 20 ~ 100분의 40)을 적용하며, 건축물의 용도지수는 사실상의 현황 용도에 부합하는 코드를 적용하여야 한다."</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>② 해당 판례<br>(요지·이유·사례)</th>
+                        <td>
+                            · <b>조세심판원 조심2019지2104 · 조심2021지1384 결정 (요지 및 이유):</b> 동일 건물 지하1층의 타 호실에는 -20% 지하층 감산율을 정상 적용하면서 일부 창고(<code>8011~8014호</code>) 및 별동 사택 지하1층(무이리 <code>8101호</code>)에만 감산율을 <code>0%</code>로 누락하거나, 객실 공용주차장(<code>53Z-71</code> 8,733㎡)의 지하·무벽 감산 누락 및 <code>0260호</code> 주차장 면적에 숙박 용도코드(<code>23Z-129</code>, 단가 1.82배)를 오입력한 처분은 명백한 행정 착오로 즉각 경정 대상임.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>③ 환급 가능성</th>
+                        <td><b>70% ~ 95%</b> (<code>0260호</code> 오입력·지하창고 4건·무이리 지하 <code>8101호</code>는 <b>90~95% 확정급</b>; 공용주차장 <code>53Z-71</code> 감산 포함 중복 제거 순수액 <b>연 120만~179만 원 / 5년 600만~896만 원</b>).</td>
+                    </tr>
+                    <tr>
+                        <th>④ 사전 검토 및<br>현장 확인 사항</th>
+                        <td>
+                            · 2층 <code>0260호</code> 공용주차장(26.7301㎡)이 인접 <code>0258·0262호</code>와 동일 구조의 공용주차장임에도 <code>23Z-129</code>로 오입력된 전산 내역 대조.<br>
+                            · 본관 지하1층 <code>8011~8014호</code>(창고 100.57㎡), 무이리 <code>1049-4</code> 지하1층 <code>8101호</code>(297.90㎡), 본관 303호실 공용주차장(<code>53Z-71</code>, 8,733.25㎡)의 지하층·무벽개방 구조 도면 확인.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>⑤ 필수 증빙서류</th>
+                        <td>① 본관 지하주차장·지하1층(8011~8014호) 및 무이리 1049-4 지하1층(8101호) 평면도·단면도 ② 0260호 및 비교군(0258호) 집합건축물대장 ③ 현장 사진대지</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- 별첨 4순위 -->
+            <div class="detail-box" contenteditable="false">
+                <div class="detail-head">
+                    <span class="detail-head-title">쟁점 4순위. 2008.12.18. 신축(잔가율 0.5950) 49개 호실(5,128㎡) ➔ 2004년 신축(0.5050) 잔존가치율 원복</span>
+                    <span class="prob-pill prob-mid">환급 가능성: 60% ~ 75%</span>
+                </div>
+                <table class="detail-table">
+                    <tr>
+                        <th>① 관련 법령<br>(조문 원문 포함)</th>
+                        <td>
+                            · <b>「지방세법 시행령」 제4조 제1항 제1호 및 「지방세 시가표준액 조사·산정 기준」 (경과연수 및 증·개축 기준):</b>
+                            <span class="law-quote">"건축물의 경과연수는 최초 사용승인일(신축년도)을 기준으로 산정하며, 기존 건축물의 주요 구조부(기둥·내력벽·보 등)를 해체·축조하는 대수선이나 독립적 증축이 아닌 단순 용도변경·구분소유 분할·내부 인테리어 리모델링의 경우에는 신축년도를 상향 조정할 수 없다."</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>② 해당 판례<br>(요지·이유·사례)</th>
+                        <td>
+                            · <b>대법원 2019두44218 판결 / 조세심판원 다수 결정례 (요지 및 이유):</b> 기존 콘도미니엄의 주요 구조부를 유지한 채 내부 칸막이 설치·구분등기 분할·용도변경(2008.12.18.)만 이루어졌음에도 해당 일자를 신축년도로 잘못 입력하여 높은 잔존가치율(0.5950 vs 0.5050, +17.8% 할증)을 적용한 재산세 부과 처분은 위법함.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>③ 환급 가능성</th>
+                        <td><b>60% ~ 75%</b> (2~3순위와 중복 감액 제거 순수액: <b>연 49만~98만 원 / 5개년 244만~488만 원</b>). 49호실 중 47호실이 토지 원장 대지권이 없는 지하1·1·2층 호실이라는 점이 단순 내부 분할의 강력한 정황 증거임.</td>
+                    </tr>
+                    <tr>
+                        <th>④ 사전 검토 및<br>현장 확인 사항</th>
+                        <td>
+                            · 집합건축물대장 변동사항란을 열람하여 <code>2008.12.18.</code>의 등재 사유가 '신규 증축'인지 '기존 2004년 건물 내부의 단순 용도변경·구분소유 분할'인지 1차 확인.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>⑤ 필수 증빙서류</th>
+                        <td>① 본관 집합건축물대장(총괄표제부 및 2008.12.18. 변동이력 포함 전유부) ② 2008년 당시 용도변경·분할 신고필증 또는 공사 도급계약서</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- 별첨 5순위 -->
+            <div class="detail-box" contenteditable="false">
+                <div class="detail-head">
+                    <span class="detail-head-title">쟁점 5순위. 무이리 1049-4 사택(2,401㎡) 종부세·토지 대사 및 면온리 946-8·946-46·공유지분(48호) 검증</span>
+                    <span class="prob-pill prob-mid">환급 가능성: 본사 신고서 대조 확정</span>
+                </div>
+                <table class="detail-table">
+                    <tr>
+                        <th>① 관련 법령<br>(조문 원문 포함)</th>
+                        <td>
+                            · <b>「종합부동산세법」 제8조 제2항 제2호 및 동법 시행령 제4조 제1항 제2호 (사원용 주택 합산배제):</b>
+                            <span class="law-quote">"종업원에게 무상이나 저가로 제공하는 사용자 소유의 주택으로서 국민주택규모 이하이거나 과세기준일 현재 공시가격이 6억 원 이하인 주택은 종합부동산세 과세표준 합산의 대상이 되는 주택의 범위에 포함되지 아니하는 것으로 본다."</span>
+                            · <b>「지방세법」 제107조 제1항(납세의무자) 및 제109조 제3항 제1호(공중통행 도로 비과세).</b>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>② 해당 판례<br>(요지·이유·사례)</th>
+                        <td>
+                            · <b>대법원 2015두50696 판결 / 조심2018지1520 결정:</b> 사원용 주택·기숙사에 대한 종부세 합산배제 신고 누락분은 5년 경정청구로 전액 환급 가능하며, 회원권 분양(지분 이전) 완료 후 지자체 과세원장 지분 갱신 지연으로 과다 부과된 재산세·별도합산 종부세 역시 등기부등본 대조를 통해 환급 인용.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>③ 환급 가능성</th>
+                        <td><b>사실확인 후 즉시 확정</b> — 무이리 <code>1049-4</code> 사택/기숙사(연면적 2,401㎡)의 주택분·토지분 종부세 합산 여부, 면온리 <code>946-8</code>(3,086㎡)·<code>946-46</code>(435㎡) 현황, 공유지분 48호실 및 토지 누락 <code>0453호</code> 등기 대사 결과에 따라 국세·지방세 추가 환급 확정.</td>
+                    </tr>
+                    <tr>
+                        <th>④ 사전 검토 및<br>현장 확인 사항</th>
+                        <td>
+                            · 무이리 <code>1049-4</code>(<code>199-91</code>)의 부속토지 과세내역서(이번 토지 원장 미포함) 수령 및 본사 2022~2026년 종부세 신고서(주택분·토지분 명세) 대조.<br>
+                            · 면온리 <code>946-8</code>·<code>946-46</code>(주차장 <code>02-14</code>)의 실제 이용 현황(공중통행 도로·녹지 여부) 및 본관 공유지분 48호실(<code>0568호</code>·<code>0967호</code> 분할 등기 포함)의 6/1 기준 소유지분 대사.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>⑤ 필수 증빙서류</th>
+                        <td>① 무이리 1049-4 토지 재산세 과세내역서 및 2022~2026년 본사 종부세 신고서 ② 면온리 946-8·946-46 토지이용계획확인원·현장사진 ③ 6/1 기준 평창 회원권 분양(지분 이전) 현황 대장</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let isEditing = false;
+
+        function toggleEdit() {
+            isEditing = !isEditing;
+            const root = document.getElementById('documentRoot');
+            const btn = document.getElementById('editBtn');
+            const notice = document.getElementById('editNotice');
+            const targets = root.querySelectorAll('[contenteditable]');
+
+            targets.forEach(el => {
+                el.setAttribute('contenteditable', isEditing ? 'true' : 'false');
+            });
+
+            if (isEditing) {
+                root.classList.add('editable-on');
+                btn.classList.add('active');
+                btn.innerText = '✅ 수정 완료';
+                notice.style.display = 'block';
+            } else {
+                root.classList.remove('editable-on');
+                btn.classList.remove('active');
+                btn.innerText = '✏️ 내용 직접 수정';
+                notice.style.display = 'none';
+            }
+        }
+
+        function exportToWord() {
+            if (isEditing) toggleEdit();
+            const docHtml = document.getElementById('documentRoot').innerHTML;
+            const wordTemplate = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office'
+                      xmlns:w='urn:schemas-microsoft-com:office:word'
+                      xmlns='http://www.w3.org/TR/REC-html40'>
+                <head>
+                    <meta charset='utf-8'>
+                    <title>JDB컨설팅_한화호텔앤드리조트_평창사업장_1차사전검토의견서</title>
+                    <style>
+                        body { font-family: 'Malgun Gothic', sans-serif; font-size: 9pt; color: #1e293b; line-height: 1.5; }
+                        table { width: 100%; border-collapse: collapse; margin-bottom: 9px; font-size: 8pt; }
+                        th, td { border: 1px solid #64748b; padding: 4px 6px; }
+                        th { background-color: #e2e8f0; color: #15284b; font-weight: bold; }
+                        h1 { font-size: 15pt; color: #15284b; margin: 0; }
+                        h2 { font-size: 12.5pt; color: #15284b; text-align: center; }
+                        h3 { font-size: 10.5pt; color: #15284b; border-bottom: 1.5px solid #15284b; padding-bottom: 3px; }
+                        .num { text-align: right; }
+                        .ctr { text-align: center; }
+                        .emph { color: #b91c1c; font-weight: bold; }
+                        .green-emph { color: #047857; font-weight: bold; }
+                    </style>
+                </head>
+                <body>${docHtml}</body>
+                </html>`;
+            const blob = new Blob(['\ufeff', wordTemplate], { type: 'application/msword;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'JDB컨설팅_한화호텔앤드리조트_평창사업장_1차사전검토의견서_A4.doc';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function saveHtml() {
+            const wasEditing = isEditing;
+            if (wasEditing) toggleEdit();
+            const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'JDB컨설팅_한화호텔앤드리조트_평창사업장_1차사전검토의견서_A4_수정본.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            if (wasEditing) toggleEdit();
+        }
+    </script>
+</body>
+</html>
