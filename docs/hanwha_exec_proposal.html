@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[경영진 보고용] 한화호텔앤드리조트(주) 전사 25개 사업장 보유세 환급 통합 제안서 (Executive Summary)</title>
+    <style>
+        :root {
+            --navy: #15284b;
+            --navy-light: #243b67;
+            --gold: #b89328;
+            --gold-bg: #fdfaf0;
+            --border: #94a3b8;
+            --border-dark: #1e293b;
+            --text: #0f172a;
+            --muted: #475569;
+            --bg-soft: #f8fafc;
+            --accent-red: #b91c1c;
+            --accent-green: #047857;
+            --accent-blue: #0369a1;
+        }
+        * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        body { margin: 0; padding: 0; background-color: #cbd5e1; font-family: 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', sans-serif; color: var(--text); line-height: 1.48; font-size: 8.8pt; }
+        .control-bar { position: sticky; top: 0; z-index: 1000; background-color: var(--navy); color: #ffffff; padding: 11px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        .control-title { font-weight: bold; font-size: 13.5px; color: #facc15; }
+        .control-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+        .ctrl-btn { border: none; border-radius: 5px; padding: 7px 14px; font-size: 12.5px; font-weight: bold; cursor: pointer; font-family: inherit; }
+        .btn-print { background-color: #0284c7; color: #fff; }
+        .btn-word { background-color: #059669; color: #fff; }
+        .btn-save { background-color: #475569; color: #fff; }
+        .btn-edit { background-color: #d97706; color: #fff; }
+        .btn-edit.active { background-color: #dc2626; }
+        .edit-notice { display: none; background: #fef3c7; color: #92400e; text-align: center; padding: 8px; font-size: 12px; font-weight: bold; }
+        .a4-sheet { width: 210mm; min-height: 297mm; margin: 18px auto 30px auto; background: #ffffff; padding: 13mm 14mm 14mm 14mm; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.22); border-top: 6px solid var(--navy); }
+        .page-break { page-break-before: always; border-top: 2px dashed #94a3b8; margin-top: 22px; padding-top: 16px; }
+        .letterhead { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2.5px solid var(--navy); padding-bottom: 8px; margin-bottom: 11px; }
+        .brand-wrap { display: flex; align-items: center; gap: 11px; }
+        .brand-emblem { width: 42px; height: 42px; border-radius: 50%; background-color: var(--navy); border: 2px solid var(--gold); display: flex; flex-direction: column; justify-content: center; align-items: center; color: #facc15; font-weight: 900; font-size: 14px; line-height: 1; }
+        .brand-emblem span { font-size: 5px; color: #fff; margin-top: 2px; }
+        .brand-text h1 { margin: 0; font-size: 15pt; color: var(--navy); }
+        .brand-text p { margin: 2px 0 0 0; font-size: 7.5pt; color: var(--muted); }
+        .company-contact { text-align: right; font-size: 7.3pt; color: var(--muted); line-height: 1.45; }
+        .exec-hero { background: linear-gradient(135deg, #0f172a 0%, #15284b 60%, #1e3a8a 100%); color: #ffffff; padding: 14px 18px; border-left: 6px solid var(--gold); border-right: 6px solid var(--gold); text-align: center; margin: 10px 0 12px 0; }
+        .exec-hero .eyebrow { font-size: 7.6pt; color: #facc15; font-weight: 800; letter-spacing: 1.5px; margin-bottom: 3px; }
+        .exec-hero h2 { margin: 0; font-size: 14pt; font-weight: 900; letter-spacing: 0.4px; }
+        .exec-hero p { margin: 4px 0 0 0; font-size: 8pt; color: #e2e8f0; }
+        .kpi-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 11px; }
+        .kpi-card { border: 1px solid #cbd5e1; border-top: 3.5px solid var(--navy); background: var(--bg-soft); padding: 8px 6px; text-align: center; border-radius: 3px; }
+        .kpi-card.red { border-top-color: var(--accent-red); background: #fffafa; }
+        .kpi-card.green { border-top-color: var(--accent-green); background: #f0fdf4; }
+        .kpi-card.gold { border-top-color: var(--gold); background: var(--gold-bg); }
+        .kpi-lbl { font-size: 7.2pt; color: var(--muted); font-weight: 700; }
+        .kpi-val { font-size: 11.2pt; font-weight: 900; color: var(--navy); margin: 2px 0; }
+        .kpi-card.red .kpi-val { color: var(--accent-red); }
+        .kpi-card.green .kpi-val { color: var(--accent-green); }
+        .kpi-card.gold .kpi-val { color: #a16207; }
+        .kpi-sub { font-size: 6.8pt; color: #64748b; }
+        h3.sec-h3 { font-size: 10pt; color: var(--navy); border-bottom: 1.8px solid var(--navy); padding-bottom: 3px; margin: 12px 0 7px 0; display: flex; align-items: center; gap: 6px; page-break-after: avoid; }
+        h3.sec-h3::before { content: ''; display: inline-block; width: 5px; height: 12px; background-color: var(--gold); }
+        .data-table { width: 100%; border-collapse: collapse; margin: 5px 0 9px 0; font-size: 7.35pt; }
+        .data-table th, .data-table td { border: 1px solid #64748b; padding: 3.6px 4.5px; vertical-align: middle; }
+        .data-table th { background-color: #15284b; color: #ffffff; font-weight: bold; text-align: center; }
+        .data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .data-table td.ctr { text-align: center; }
+        .data-table tr.tot-row td { background: #dbeafe !important; font-weight: 900; color: #15284b; border-top: 2px solid #15284b; }
+        .emph { color: var(--accent-red); font-weight: bold; }
+        .green { color: var(--accent-green); font-weight: bold; }
+        .blue { color: var(--accent-blue); font-weight: bold; }
+        .b-top { display: inline-block; background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; padding: 1px 5px; border-radius: 8px; font-size: 6.6pt; font-weight: 800; }
+        .b-mid { display: inline-block; background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; padding: 1px 5px; border-radius: 8px; font-size: 6.6pt; font-weight: 800; }
+        .b-ok  { display: inline-block; background: #dcfce7; color: #166534; border: 1px solid #86efac; padding: 1px 5px; border-radius: 8px; font-size: 6.6pt; font-weight: 800; }
+        .driver-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+        .driver-card { border: 1px solid #cbd5e1; border-left: 4px solid var(--navy); border-radius: 4px; padding: 8px 10px; background: #ffffff; page-break-inside: avoid; }
+        .driver-card.red { border-left-color: var(--accent-red); background: #fffafa; }
+        .driver-card.green { border-left-color: var(--accent-green); background: #f0fdf4; }
+        .driver-title { font-weight: 900; font-size: 8.6pt; color: var(--navy); margin-bottom: 3px; }
+        .driver-body { font-size: 7.7pt; color: #334155; line-height: 1.45; }
+        .roadmap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 7px 0 10px 0; }
+        .rm-box { border: 1px solid #cbd5e1; border-top: 3px solid var(--navy); border-radius: 4px; padding: 8px 9px; background: var(--bg-soft); }
+        .rm-box.p1 { border-top-color: var(--accent-red); }
+        .rm-box.p2 { border-top-color: var(--accent-blue); }
+        .rm-box.p3 { border-top-color: var(--accent-green); }
+        .rm-head { font-weight: 900; font-size: 8.4pt; color: var(--navy); margin-bottom: 4px; }
+        .rm-body { font-size: 7.5pt; color: #334155; line-height: 1.44; }
+        .terms-box { border: 1.5px solid var(--gold); background: var(--gold-bg); padding: 9px 12px; border-radius: 4px; font-size: 8pt; line-height: 1.55; margin-bottom: 12px; }
+        .terms-box ul { margin: 4px 0 0 0; padding-left: 16px; }
+        .sign-area { margin-top: 14px; text-align: center; page-break-inside: avoid; }
+        .sign-date { font-size: 9.5pt; font-weight: bold; margin-bottom: 7px; letter-spacing: 1px; }
+        .sign-company { display: inline-flex; align-items: center; justify-content: center; gap: 12px; font-size: 12pt; font-weight: 900; color: var(--navy); letter-spacing: 2px; }
+        .seal-box { width: 44px; height: 44px; border: 2px solid #dc2626; color: #dc2626; border-radius: 4px; font-size: 7.4pt; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; line-height: 1.15; text-align: center; background: rgba(220, 38, 38, 0.04); }
+        .editable-on [contenteditable="true"] { outline: 1.5px dashed #f59e0b; background-color: #fffbeb !important; }
+        @page { size: A4 portrait; margin: 10mm 11mm 11mm 11mm; }
+        @media print {
+            body { background: #fff !important; }
+            .control-bar, .edit-notice { display: none !important; }
+            .a4-sheet { width: 100% !important; min-height: auto !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; border-top: none !important; }
+            .page-break { border-top: none !important; margin-top: 0 !important; padding-top: 0 !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="control-bar">
+        <div class="control-title">📊 JDB컨설팅 경영진 보고서 — 한화호텔앤드리조트(주) 전사 25개 사업장 보유세 환급 통합 제안서 (Executive Summary)</div>
+        <div class="control-btns">
+            <button type="button" class="ctrl-btn btn-edit" id="editBtn" onclick="toggleEdit()">✏️ 내용 직접 수정</button>
+            <button type="button" class="ctrl-btn btn-word" onclick="exportToWord()">📝 워드(.doc) 저장</button>
+            <button type="button" class="ctrl-btn btn-save" onclick="saveHtml()">💾 편집본 HTML 저장</button>
+            <button type="button" class="ctrl-btn btn-print" onclick="window.print()">🖨️ A4 정식 인쇄 / PDF 저장</button>
+        </div>
+    </div>
+    <div class="edit-notice" id="editNotice">편집 모드가 활성화되었습니다. 클릭하여 바로 수정한 뒤 인쇄/PDF 저장하세요.</div>
+
+    <div class="a4-sheet" id="documentRoot">
+        <!-- ==================== PAGE 1: EXECUTIVE SUMMARY ==================== -->
+        <div class="letterhead">
+            <div class="brand-wrap">
+                <div class="brand-emblem">JDB<span>CONSULTING</span></div>
+                <div class="brand-text">
+                    <h1>제이디비컨설팅 주식회사</h1>
+                    <p>지방세·국세 경정청구 및 부동산 조세 컨설팅 전문 법인 (법인: 131211-0067279 / 사업자: 383-86-02625)</p>
+                </div>
+            </div>
+            <div class="company-contact" contenteditable="false">
+                문서번호 : <b>JDB-261216-EXEC01</b> | 시행일자 : 2026. 12. 16.<br>
+                대표이사 : 이진영 | ☎ 010-7765-7790 | jw3709@naver.com
+            </div>
+        </div>
+
+        <table class="data-table" style="font-size:8pt; margin-bottom:10px;">
+            <tr>
+                <th style="width:13%;">수 신 처</th>
+                <td style="width:37%;" contenteditable="false"><b>한화호텔앤드리조트 주식회사 경영진 · 재무/세무실 귀하</b><br><span style="font-size:7.2pt; color:#475569;">대표이사 김형조 | 법인 110111-0249709 | 사업자 101-81-30747</span></td>
+                <th style="width:13%;">제 안 범 위</th>
+                <td style="width:37%;" contenteditable="false"><b>전사 25개 사업장 (2022~2026년 5개년 보유세 전수 검증)</b><br><span style="font-size:7.2pt; color:#475569;">환급 추진 18개 사업장 + 적정 과세 종결 7개 사업장 투명 보고</span></td>
+            </tr>
+        </table>
+
+        <div class="exec-hero">
+            <div class="eyebrow">EXECUTIVE SUMMARY · 전사 보유세 경정청구 종합 보고서</div>
+            <h2>한화호텔앤드리조트(주) 전사 25개 사업장 보유세 환급 통합 제안서</h2>
+            <p>전사 과세표준 5,584.8억 · 연간 지방세 77.12억 원 전수 정밀 분석 — 착수금 0원 · 완전 후불제</p>
+        </div>
+
+        <div class="kpi-grid-4">
+            <div class="kpi-card red">
+                <div class="kpi-lbl">전사 5개년 총 환급 목표</div>
+                <div class="kpi-val">83.66억 원</div>
+                <div class="kpi-sub">보수적 기준 40.18억 원<br>(여수 100% 시 84.61억)</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-lbl">지방세 환급 (지자체 경정)</div>
+                <div class="kpi-val">40.52억 원</div>
+                <div class="kpi-sub">전사 비중 48.4%<br>(보수적 19.81억 원)</div>
+            </div>
+            <div class="kpi-card green">
+                <div class="kpi-lbl">국세 연동 (종부세·농특세)</div>
+                <div class="kpi-val">43.14억 원</div>
+                <div class="kpi-sub">전사 비중 51.6%<br>(보수적 20.37억 원)</div>
+            </div>
+            <div class="kpi-card gold">
+                <div class="kpi-lbl">상위 5대 거점 집중도</div>
+                <div class="kpi-val">80.3% (67.14억)</div>
+                <div class="kpi-sub">용인·설악·제주·거제·양평<br>(18곳 환급 · 7곳 적정종결)</div>
+            </div>
+        </div>
+
+        <h3 class="sec-h3">Ⅰ. 핵심 요약: 상위 5대 전략 거점(전체의 80.3%) 집중 공략 구조</h3>
+        <p style="margin:0 0 6px 0; font-size:8pt; color:#334155;" contenteditable="false">
+            당사는 한화호텔앤드리조트(주) <b>전국 25개 사업장</b>의 2026년 재산세 과세내역서를 전수 검증하였습니다. 분석 결과 <b>7개 사업장(강화·통영·완도·제천·부여·횡성·서귀포)은 적정 과세로 투명하게 종결</b>하고, 실질 환급 실익이 큰 <b>18개 사업장(특히 상위 5대 거점이 전체 목표액의 80.3%)</b>에 역량을 집중하여 단기간 내 가시적인 현금 유입(40.18억~83.66억 원, 환급가산금 별도)을 달성할 것을 제안합니다.
+        </p>
+
+        <div class="driver-grid">
+            <div class="driver-card red" contenteditable="false">
+                <div class="driver-title">① 회원제 골프장 4% 사치성 중과(16배) 오류 정정</div>
+                <div class="driver-body"><b>[핵심 거점: 용인(플라자CC)]</b> 처인구청 원장 자체에 직원식당 일반세율 인용 선례(<code>조심2016지0182</code>)가 존재함에도 코스관리동(17.0억)·송수관(2.5억)·차고(2.0억) 및 비골프 임야·답에 4% 중과 부과 ➔ <b>단독 5.81억~11.95억 원</b> 최우선 현금화.</div>
+            </div>
+            <div class="driver-card green" contenteditable="false">
+                <div class="driver-title">② 원형보전지·부속토지 유형 전환 ➔ 국세 종부세 연동</div>
+                <div class="driver-body"><b>[핵심 거점: 설악·용인·거제·제주·서울본사·가평]</b> 골프장·유원지 원형보전지 분리전환(0.07%) 및 인접 부속토지 별도전환·공개공지 사도 비과세 ➔ 지방세 경정 즉시 국세청 연동으로 <b>종부세 20.36억~43.14억 원(전체의 51.6%)</b> 회수.</div>
+            </div>
+            <div class="driver-card" contenteditable="false">
+                <div class="driver-title">③ 소방분 300% 일괄 중과 · 지하감산 누락 · 1층 할증</div>
+                <div class="driver-body"><b>[핵심 거점: 거제·설악·서울본사·평창·여수·양양·대천]</b> 저층부·수영장·지하주차장·물탱크 수조까지 300% 일괄 중과 및 지하감산(0%) 누락(동일 서울시 동대문구청 대비 중구청 행정착오) 정정 ➔ <b>고확률 지방세 환급</b>.</div>
+            </div>
+            <div class="driver-card green" contenteditable="false">
+                <div class="driver-title">④ 법인 사원용 주택 종부세 합산배제 일괄 경정</div>
+                <div class="driver-body"><b>[핵심 거점: 양평·백암(5호)·포천(2호)·양양(강릉 1호)]</b> 전용 85㎡ 이하·공시가 6억 이하 사원용 주택의 합산배제 누락분(법인 단일세율 5~6%)을 본사 남대문세무서에 일괄 경정청구 ➔ <b>고효율 국세 환급</b>.</div>
+            </div>
+        </div>
+
+        <h3 class="sec-h3">Ⅱ. 전사 3단계 실행 로드맵 (예상 환급액 높은 순 집중 전개)</h3>
+        <div class="roadmap-grid">
+            <div class="rm-box p1" contenteditable="false">
+                <div class="rm-head">Phase 1. 최우선 선도 착수 (M+1~2)</div>
+                <div class="rm-body">• <b>대상:</b> 용인(23.07억)·설악(13.39억)·거제(11.29억)<br>• <b>현황:</b> 3개 본부 <b>청구서·브리핑·협조전 풀패키지 완비</b><br>• <b>목표:</b> 처인구·속초·고성·거제 선제 인용으로 전사 레퍼런스 확보</div>
+            </div>
+            <div class="rm-box p2" contenteditable="false">
+                <div class="rm-head">Phase 2. 핵심 거점 확산 (M+2~4)</div>
+                <div class="rm-body">• <b>대상:</b> 제주(11.29억)·양평(8.10억)·서울본사(4.67억)·경주(2.60억)·가평·양양·해운대<br>• <b>목표:</b> Phase 1 인용 선례 원용하여 전국 지자체 동시 접수 및 대면 소명</div>
+            </div>
+            <div class="rm-box p3" contenteditable="false">
+                <div class="rm-head">Phase 3. 국세 연동·일괄 종결 (M+4~6)</div>
+                <div class="rm-body">• <b>대상:</b> 지자체 경정결정 연동 <b>남대문세무서 종부세(43.14억)</b> + 사원용 주택 일괄 청구<br>• <b>목표:</b> 국세환급가산금 포함 최종 입금 확인 후 성공보수 정산</div>
+            </div>
+        </div>
+
+        <!-- ==================== PAGE 2: FULL 25-SITE RANKING TABLE ==================== -->
+        <div class="page-break">
+            <h3 class="sec-h3" style="margin-top:0;">Ⅲ. 한화호텔앤드리조트 전사 25개 사업장 통합 검토 결과 (예상 환급액 높은 순)</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th style="width:4%;">순위</th>
+                        <th style="width:24%;">사업장명</th>
+                        <th style="width:12%;">관할 지자체</th>
+                        <th style="width:9%;">과세표준</th>
+                        <th style="width:8%;">연 지방세</th>
+                        <th style="width:9%;">보수 합계</th>
+                        <th style="width:8%;">적극 지방</th>
+                        <th style="width:8%;">적극 국세</th>
+                        <th style="width:11%;">적극 합계(비중)</th>
+                        <th style="width:7%;">구분</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background:#fffafa;"><td class="ctr"><b>1</b></td><td><b>용인사업본부 (플라자CC 용인 · 베잔송)</b></td><td class="ctr">경기 용인시 처인구청</td><td class="num">1,497.75억</td><td class="num">42.11억</td><td class="num">9.91억</td><td class="num">15.84억</td><td class="num green">7.23억</td><td class="num emph">23.07억 <span style="font-size:6.8pt; color:#64748b;">(27.6%)</span></td><td class="ctr"><span class="b-top">1차 핵심</span></td></tr><tr style="background:#fffafa;"><td class="ctr"><b>2</b></td><td><b>설악사업본부 (쏘라노·워터피아·프라자CC)</b></td><td class="ctr">강원 속초시청 · 고성군청</td><td class="num">216.89억</td><td class="num">15.60억</td><td class="num">9.37억</td><td class="num">4.47억</td><td class="num green">8.92억</td><td class="num emph">13.39억 <span style="font-size:6.8pt; color:#64748b;">(16.0%)</span></td><td class="ctr"><span class="b-top">1차 핵심</span></td></tr><tr style="background:#fffafa;"><td class="ctr"><b>3</b></td><td><b>제주사업장 (한화리조트 제주)</b></td><td class="ctr">제주특별자치도 제주시청</td><td class="num">614.05억</td><td class="num">2.79억</td><td class="num">5.03억</td><td class="num">4.29억</td><td class="num green">7.00억</td><td class="num emph">11.29억 <span style="font-size:6.8pt; color:#64748b;">(13.5%)</span></td><td class="ctr"><span class="b-top">1차 핵심</span></td></tr><tr style="background:#fffafa;"><td class="ctr"><b>4</b></td><td><b>거제사업장 (거제 벨버디어)</b></td><td class="ctr">경남 거제시청</td><td class="num">614.05억</td><td class="num">2.79억</td><td class="num">5.03억</td><td class="num">3.89억</td><td class="num green">7.40억</td><td class="num emph">11.29억 <span style="font-size:6.8pt; color:#64748b;">(13.5%)</span></td><td class="ctr"><span class="b-top">1차 핵심</span></td></tr><tr style="background:#fffafa;"><td class="ctr"><b>5</b></td><td><b>양평사업장 (한화리조트 양평)</b></td><td class="ctr">경기 양평군청</td><td class="num">460.50억</td><td class="num">2.25억</td><td class="num">2.51억</td><td class="num">2.80억</td><td class="num green">5.30억</td><td class="num emph">8.10억 <span style="font-size:6.8pt; color:#64748b;">(9.7%)</span></td><td class="ctr"><span class="b-top">1차 핵심</span></td></tr><tr><td class="ctr"><b>6</b></td><td><b>서울 본사 (더 플라자 · 동대문 삼희)</b></td><td class="ctr">서울 중구청 · 동대문구청</td><td class="num">844.01억</td><td class="num">5.28억</td><td class="num">2.09억</td><td class="num">2.75억</td><td class="num green">1.91억</td><td class="num emph">4.67억 <span style="font-size:6.8pt; color:#64748b;">(5.6%)</span></td><td class="ctr"><span class="b-mid">2~3차 전개</span></td></tr><tr><td class="ctr"><b>7</b></td><td><b>경주사업장 (한화리조트 경주)</b></td><td class="ctr">경북 경주시청</td><td class="num">217.77억</td><td class="num">1.04억</td><td class="num">1.25억</td><td class="num">1.75억</td><td class="num green">8,500만</td><td class="num emph">2.60억 <span style="font-size:6.8pt; color:#64748b;">(3.1%)</span></td><td class="ctr"><span class="b-mid">2~3차 전개</span></td></tr><tr><td class="ctr"><b>8</b></td><td><b>가평사업장 (조종면 신상·운악리 토지)</b></td><td class="ctr">경기 가평군청</td><td class="num">48.70억</td><td class="num">2,042만</td><td class="num">9,209만</td><td class="num">2,914만</td><td class="num green">1.53억</td><td class="num emph">1.82억 <span style="font-size:6.8pt; color:#64748b;">(2.2%)</span></td><td class="ctr"><span class="b-mid">2~3차 전개</span></td></tr><tr><td class="ctr"><b>9</b></td><td><b>양양사업장 (브리드호텔 양양 · 강릉 사택)</b></td><td class="ctr">강원 양양군청 · 강릉시청</td><td class="num">79.13억</td><td class="num">5,343만</td><td class="num">6,419만</td><td class="num">8,716만</td><td class="num green">3,432만</td><td class="num emph">1.21억 <span style="font-size:6.8pt; color:#64748b;">(1.5%)</span></td><td class="ctr"><span class="b-mid">2~3차 전개</span></td></tr><tr><td class="ctr"><b>10</b></td><td><b>해운대사업장 (한화리조트 해운대 토지)</b></td><td class="ctr">부산 해운대구청</td><td class="num">232.64억</td><td class="num">1.43억</td><td class="num">5,185만</td><td class="num">6,406만</td><td class="num green">5,260만</td><td class="num emph">1.17억 <span style="font-size:6.8pt; color:#64748b;">(1.4%)</span></td><td class="ctr"><span class="b-mid">2~3차 전개</span></td></tr><tr><td class="ctr"><b>11</b></td><td><b>평창사업장 (한화리조트 평창)</b></td><td class="ctr">강원 평창군청</td><td class="num">223.75억</td><td class="num">1.02억</td><td class="num">5,011만</td><td class="num">1.07억</td><td class="num green">0원</td><td class="num emph">1.07억 <span style="font-size:6.8pt; color:#64748b;">(1.3%)</span></td><td class="ctr"><span class="b-mid">2~3차 전개</span></td></tr><tr><td class="ctr"><b>12</b></td><td><b>여수사업장 (여수 벨메르)</b></td><td class="ctr">전남 여수시청</td><td class="num">196.54억</td><td class="num">8,253만</td><td class="num">2,957만</td><td class="num">9,544만</td><td class="num green">0원</td><td class="num emph">9,544만 <span style="font-size:6.8pt; color:#64748b;">(1.1%)</span></td><td class="ctr"><span class="b-mid">2~3차 전개</span></td></tr><tr><td class="ctr"><b>13</b></td><td><b>백암사업장 (백암온천 · 후포 성산 사택)</b></td><td class="ctr">경북 울진군청</td><td class="num">22.35억</td><td class="num">1,164만</td><td class="num">6,802만</td><td class="num">501만</td><td class="num green">8,096만</td><td class="num emph">8,598만 <span style="font-size:6.8pt; color:#64748b;">(1.0%)</span></td><td class="ctr"><span class="b-mid">2~3차 전개</span></td></tr><tr><td class="ctr"><b>14</b></td><td><b>포천사업장 (산정호수 안시 · 천보 사택)</b></td><td class="ctr">경기 포천시청</td><td class="num">83.15억</td><td class="num">2,331만</td><td class="num">6,134만</td><td class="num">2,133만</td><td class="num green">6,463만</td><td class="num emph">8,595만 <span style="font-size:6.8pt; color:#64748b;">(1.0%)</span></td><td class="ctr"><span class="b-mid">2~3차 전개</span></td></tr><tr><td class="ctr"><b>15</b></td><td><b>대천사업장 (한화리조트 대천파로스)</b></td><td class="ctr">충남 보령시청</td><td class="num">157.70억</td><td class="num">7,416만</td><td class="num">3,500만</td><td class="num">5,031만</td><td class="num green">0원</td><td class="num emph">5,031만 <span style="font-size:6.8pt; color:#64748b;">(0.6%)</span></td><td class="ctr"><span class="b-mid">2~3차 전개</span></td></tr><tr><td class="ctr"><b>16</b></td><td><b>수안보사업장 (충주 온천리 토지)</b></td><td class="ctr">충북 충주시청</td><td class="num">15.59억</td><td class="num">784만</td><td class="num">2,596만</td><td class="num">543만</td><td class="num green">3,305만</td><td class="num emph">3,849만 <span style="font-size:6.8pt; color:#64748b;">(0.5%)</span></td><td class="ctr"><span class="b-mid">2~3차 전개</span></td></tr><tr><td class="ctr"><b>17</b></td><td><b>울주사업장 (삼남읍 신화리 토지)</b></td><td class="ctr">울산 울주군청</td><td class="num">4.91억</td><td class="num">265만</td><td class="num">1,901만</td><td class="num">618만</td><td class="num green">3,070만</td><td class="num emph">3,688만 <span style="font-size:6.8pt; color:#64748b;">(0.4%)</span></td><td class="ctr"><span class="b-mid">2~3차 전개</span></td></tr><tr><td class="ctr"><b>18</b></td><td><b>춘천사업장 (남산면 서천리 토지)</b></td><td class="ctr">강원 춘천시청</td><td class="num">4,621만</td><td class="num">11만</td><td class="num">155만</td><td class="num">33만</td><td class="num green">277만</td><td class="num emph">311만 <span style="font-size:6.8pt; color:#64748b;">(0.0%)</span></td><td class="ctr"><span class="b-mid">2~3차 전개</span></td></tr><tr style="background:#f0fdf4; color:#065f46;"><td class="ctr"><b>19</b></td><td><b>강화사업장 (양사면 교산리 토지)</b></td><td class="ctr">인천 강화군청</td><td class="num">3.70억</td><td class="num">31만</td><td class="num">0원</td><td class="num">155만</td><td class="num green">0원</td><td class="num emph">155만 <span style="font-size:6.8pt; color:#64748b;">(0.0%)</span></td><td class="ctr"><span class="b-ok">적정 종결</span></td></tr><tr style="background:#f0fdf4; color:#065f46;"><td class="ctr"><b>20</b></td><td><b>통영사업장 (도산면 법송·수월리 토지)</b></td><td class="ctr">경남 통영시청</td><td class="num">36.33억</td><td class="num">305만</td><td class="num">0원</td><td class="num">0원</td><td class="num green">0원</td><td class="num emph">0원 <span style="font-size:6.8pt; color:#64748b;">(0.0%)</span></td><td class="ctr"><span class="b-ok">적정 종결</span></td></tr><tr style="background:#f0fdf4; color:#065f46;"><td class="ctr"><b>21</b></td><td><b>완도사업장 (군외면 당인리 토지)</b></td><td class="ctr">전남 완도군청</td><td class="num">8.78억</td><td class="num">74만</td><td class="num">0원</td><td class="num">0원</td><td class="num green">0원</td><td class="num emph">0원 <span style="font-size:6.8pt; color:#64748b;">(0.0%)</span></td><td class="ctr"><span class="b-ok">적정 종결</span></td></tr><tr style="background:#f0fdf4; color:#065f46;"><td class="ctr"><b>22</b></td><td><b>제천사업장 (청풍면 광의리 토지)</b></td><td class="ctr">충북 제천시청</td><td class="num">5.65억</td><td class="num">49만</td><td class="num">0원</td><td class="num">0원</td><td class="num green">0원</td><td class="num emph">0원 <span style="font-size:6.8pt; color:#64748b;">(0.0%)</span></td><td class="ctr"><span class="b-ok">적정 종결</span></td></tr><tr style="background:#f0fdf4; color:#065f46;"><td class="ctr"><b>23</b></td><td><b>부여사업장 (규암면 합정리 토지)</b></td><td class="ctr">충남 부여군청</td><td class="num">2,423만</td><td class="num">6만</td><td class="num">0원</td><td class="num">0원</td><td class="num green">0원</td><td class="num emph">0원 <span style="font-size:6.8pt; color:#64748b;">(0.0%)</span></td><td class="ctr"><span class="b-ok">적정 종결</span></td></tr><tr style="background:#f0fdf4; color:#065f46;"><td class="ctr"><b>24</b></td><td><b>횡성사업장 (우천면 오원리 토지)</b></td><td class="ctr">강원 횡성군청</td><td class="num">670만</td><td class="num">2만</td><td class="num">0원</td><td class="num">0원</td><td class="num green">0원</td><td class="num emph">0원 <span style="font-size:6.8pt; color:#64748b;">(0.0%)</span></td><td class="ctr"><span class="b-ok">적정 종결</span></td></tr><tr style="background:#f0fdf4; color:#065f46;"><td class="ctr"><b>25</b></td><td><b>서귀포사업장 (색달동 토지)</b></td><td class="ctr">제주 서귀포시청</td><td class="num">476만</td><td class="num">2만</td><td class="num">0원</td><td class="num">0원</td><td class="num green">0원</td><td class="num emph">0원 <span style="font-size:6.8pt; color:#64748b;">(0.0%)</span></td><td class="ctr"><span class="b-ok">적정 종결</span></td></tr>
+                    <tr class="tot-row">
+                        <td colspan="3" class="ctr">전사 25개 사업장 총 합계 (환급 추진 18곳 · 적정 종결 7곳)</td>
+                        <td class="num">5,584.8억</td>
+                        <td class="num">77.12억</td>
+                        <td class="num">40.18억</td>
+                        <td class="num">40.52억</td>
+                        <td class="num green">43.14억</td>
+                        <td class="num emph">83.66억 (100%)</td>
+                        <td class="ctr">전수완료</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div style="font-size:7.2pt; color:#475569; margin-top:4px; line-height:1.45;">
+                ※ <b>원 단위 정밀 합계 (환급가산금 별도):</b> 전사 과세표준 <b>558,476,619,234원</b> / 연간 지방세 <b>7,711,719,650원</b> / 5개년 보수적 기준 <b>4,017,877,350원</b> (지방세 1,981,333,330원 + 국세 2,036,544,020원) / 5개년 적극적 목표 <b>8,366,004,580원</b> (지방세 4,052,254,570원 + 국세 4,313,750,010원, 여수 100% 분납 확인 시 84.61억 원).
+            </div>
+
+            <h3 class="sec-h3" style="margin-top:14px;">Ⅳ. 계약 조건 (완전 후불제) 및 본사 의사결정 요청 사항</h3>
+            <div class="terms-box" contenteditable="false">
+                <b>📌 제이디비컨설팅(주) 수행 조건 — 리스크 제로(Risk-Zero) 완전 후불제</b>
+                <ul>
+                    <li><b>착수금 및 사전 진단·현장 실사 비용:</b> <b>전액 무상 (0원)</b> — 기초 증빙 대사, 현장 실측, 도면 구적, 관할 지자체 대면 소명 일체를 당사 비용으로 선행 수행합니다.</li>
+                    <li><b>성공보수 약정 조건:</b> 관할 지자체 및 국세청의 경정결정이 최종 확정되어 <b>환급금이 귀사 법인 계좌로 실제 입금된 금액에 한하여 약정 성공보수(30%, VAT 별도)</b>를 후불 정산합니다. <i>(환급 미발생 시 귀사 비용 부담 0원)</i></li>
+                    <li><b>환급금 수령 안전성:</b> 모든 경정청구서·이의신청서의 환급 계좌는 <b>반드시 한화호텔앤드리조트(주) 명의 법인 계좌</b>로 직접 기재하여 자금 투명성을 100% 보장합니다.</li>
+                    <li><b>세무조사 리스크 차단:</b> 과세관청이 이미 부과한 재산세 과세원장의 명백한 법령·선례 위반 및 과세유형 오류만 정정하는 절차로서, 법인세·부가가치세 등 타 세목 세무조사로 파급되지 않습니다.</li>
+                </ul>
+            </div>
+
+            <table class="data-table" style="font-size:7.9pt;">
+                <thead>
+                    <tr>
+                        <th style="width:16%;">본사 요청 사항</th>
+                        <th style="width:48%;">세부 실행 내용</th>
+                        <th style="width:18%;">소관 부서</th>
+                        <th style="width:18%;">목표 일정</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="ctr emph"><b>1. 착수 승인</b></td>
+                        <td>전사 보유세 경정청구 위임계약 체결 및 1차 3대 거점(용인·설악·거제) 착수 승인</td>
+                        <td class="ctr">본사 경영진·재무실</td>
+                        <td class="ctr">2026년 12월 중</td>
+                    </tr>
+                    <tr>
+                        <td class="ctr blue"><b>2. 기초자료 회신</b></td>
+                        <td>용인·설악·거제 협조전 자료(도면·인허가·5개년 종부세 신고서·위임장 인감 날인)</td>
+                        <td class="ctr">본사 세무·사업장 시설</td>
+                        <td class="ctr">승인 후 7영업일 내</td>
+                    </tr>
+                    <tr>
+                        <td class="ctr green"><b>3. 현장 실사·접수</b></td>
+                        <td>JDB컨설팅 무상 현장 채증 ➔ 처인구·속초·고성·거제 정식 접수 및 대면 소명</td>
+                        <td class="ctr">JDB컨설팅 전담</td>
+                        <td class="ctr">2026.12.~2027.01.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="sign-area">
+                <div class="sign-date" contenteditable="false">2026년 12월 16일</div>
+                <div class="sign-company">
+                    <span>제이디비컨설팅 주식회사 대표이사 이 진 영</span>
+                    <span class="seal-box">제이디비<br>컨설팅<br>대표인</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isEditing = false;
+        function toggleEdit() {
+            isEditing = !isEditing;
+            const root = document.getElementById('documentRoot');
+            const btn = document.getElementById('editBtn');
+            const notice = document.getElementById('editNotice');
+            root.querySelectorAll('[contenteditable]').forEach(el => el.setAttribute('contenteditable', isEditing ? 'true' : 'false'));
+            root.classList.toggle('editable-on', isEditing);
+            btn.classList.toggle('active', isEditing);
+            btn.innerText = isEditing ? '✅ 수정 완료' : '✏️ 내용 직접 수정';
+            notice.style.display = isEditing ? 'block' : 'none';
+        }
+        function exportToWord() {
+            if (isEditing) toggleEdit();
+            const docHtml = document.getElementById('documentRoot').innerHTML;
+            const wordTemplate = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>JDB컨설팅_한화호텔앤드리조트_전사25개사업장_통합제안서</title><style>body{font-family:'Malgun Gothic',sans-serif;font-size:9pt;color:#0f172a;line-height:1.45;}table{width:100%;border-collapse:collapse;margin-bottom:8px;font-size:7.5pt;}th,td{border:1px solid #64748b;padding:3px 5px;}th{background-color:#15284b;color:#fff;font-weight:bold;}.num{text-align:right;}.ctr{text-align:center;}.emph{color:#b91c1c;font-weight:bold;}</style></head><body>${docHtml}</body></html>`;
+            const blob = new Blob(['\ufeff', wordTemplate], { type: 'application/msword;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'JDB컨설팅_한화호텔앤드리조트_전사25개사업장_경영진보고용_통합제안서_A4.doc';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+        }
+        function saveHtml() {
+            const wasEditing = isEditing; if (wasEditing) toggleEdit();
+            const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'JDB컨설팅_한화호텔앤드리조트_전사25개사업장_경영진보고용_통합제안서_A4_수정본.html';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+            if (wasEditing) toggleEdit();
+        }
+    </script>
+</body>
+</html>
