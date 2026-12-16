@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[관할 세무서 제출용] 한화호텔앤드리조트(주) 용인사업본부 종합부동산세 연동 경정청구서</title>
+    <style>
+        :root {
+            --navy: #15284b;
+            --navy-light: #243b67;
+            --gold: #b89328;
+            --gold-bg: #fdfaf0;
+            --border: #94a3b8;
+            --border-dark: #1e293b;
+            --text: #0f172a;
+            --muted: #475569;
+            --bg-soft: #f8fafc;
+            --accent-red: #b91c1c;
+            --accent-green: #047857;
+            --accent-blue: #0369a1;
+        }
+        * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        body { margin: 0; padding: 0; background-color: #cbd5e1; font-family: 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', sans-serif; color: var(--text); line-height: 1.5; font-size: 9pt; }
+        .control-bar { position: sticky; top: 0; z-index: 1000; background-color: var(--navy); color: #ffffff; padding: 11px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        .control-title { font-weight: bold; font-size: 13.5px; color: #facc15; display: flex; align-items: center; gap: 8px; }
+        .control-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+        .ctrl-btn { border: none; border-radius: 5px; padding: 7px 14px; font-size: 12.5px; font-weight: bold; cursor: pointer; font-family: inherit; transition: opacity 0.2s; }
+        .ctrl-btn:hover { opacity: 0.9; }
+        .btn-print { background-color: #0284c7; color: #fff; }
+        .btn-word { background-color: #059669; color: #fff; }
+        .btn-save { background-color: #475569; color: #fff; }
+        .btn-edit { background-color: #d97706; color: #fff; }
+        .btn-edit.active { background-color: #dc2626; }
+        .edit-notice { display: none; background: #fef3c7; color: #92400e; text-align: center; padding: 8px; font-size: 12px; font-weight: bold; border-bottom: 1px solid #fcd34d; }
+        .a4-sheet { width: 210mm; min-height: 297mm; margin: 18px auto 28px auto; background: #ffffff; padding: 14mm 15mm 15mm 15mm; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.2); border-top: 6px solid var(--navy); position: relative; }
+        .page-break { page-break-before: always; border-top: 2px dashed #94a3b8; margin-top: 24px; padding-top: 18px; }
+        .letterhead { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2.5px solid var(--navy); padding-bottom: 9px; margin-bottom: 12px; }
+        .brand-wrap { display: flex; align-items: center; gap: 11px; }
+        .brand-emblem { width: 42px; height: 42px; border-radius: 50%; background-color: var(--navy); border: 2px solid var(--gold); display: flex; flex-direction: column; justify-content: center; align-items: center; color: #facc15; font-weight: 900; font-size: 14px; letter-spacing: -1px; line-height: 1; }
+        .brand-emblem span { font-size: 5px; color: #ffffff; letter-spacing: 0.5px; margin-top: 2px; }
+        .brand-text h1 { margin: 0; font-size: 15.5pt; color: var(--navy); letter-spacing: 0.5px; }
+        .brand-text p { margin: 2px 0 0 0; font-size: 7.6pt; color: var(--muted); }
+        .company-contact { text-align: right; font-size: 7.4pt; color: var(--muted); line-height: 1.45; }
+        .doc-title-box { background-color: var(--navy); color: #ffffff; text-align: center; padding: 10px 14px; margin: 11px 0 13px 0; border-left: 6px solid var(--gold); border-right: 6px solid var(--gold); }
+        .doc-title-box h2 { margin: 0; font-size: 13pt; font-weight: 900; letter-spacing: 0.6px; }
+        .doc-title-box .doc-sub { margin-top: 3px; font-size: 7.9pt; color: #e2e8f0; }
+        .stat-form-meta { font-size: 7.6pt; color: #334155; display: flex; justify-content: space-between; margin-bottom: 4px; }
+        .stat-form-title { border: 2px solid var(--border-dark); background: #f8fafc; text-align: center; padding: 10px 12px; margin-bottom: 10px; }
+        .stat-form-title h1 { margin: 0; font-size: 14.5pt; font-weight: 900; letter-spacing: 2px; color: var(--navy); }
+        .stat-form-title p { margin: 3px 0 0 0; font-size: 7.8pt; color: var(--muted); }
+        h3.sec-h3 { font-size: 10.2pt; color: var(--navy); border-bottom: 1.8px solid var(--navy); padding-bottom: 3px; margin: 13px 0 7px 0; display: flex; align-items: center; gap: 6px; page-break-after: avoid; }
+        h3.sec-h3::before { content: ''; display: inline-block; width: 5px; height: 12px; background-color: var(--gold); }
+        .data-table { width: 100%; border-collapse: collapse; margin: 6px 0 10px 0; font-size: 7.8pt; page-break-inside: avoid; }
+        .data-table th, .data-table td { border: 1px solid var(--border-dark); padding: 4.5px 6px; vertical-align: middle; }
+        .data-table th { background-color: #e2e8f0; color: var(--navy); font-weight: bold; text-align: center; }
+        .data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .data-table td.ctr { text-align: center; }
+        .data-table tr.subtotal td { background-color: #f1f5f9; font-weight: bold; color: var(--navy); border-top: 1.5px solid var(--border-dark); }
+        .emph { color: var(--accent-red); font-weight: bold; }
+        .green { color: var(--accent-green); font-weight: bold; }
+        .blue { color: var(--accent-blue); font-weight: bold; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 11px; }
+        .kpi-card { border: 1px solid #cbd5e1; border-top: 3px solid var(--navy); background: var(--bg-soft); padding: 8px; text-align: center; border-radius: 3px; }
+        .kpi-card.hi { border-top-color: var(--gold); background: var(--gold-bg); }
+        .kpi-card.gr { border-top-color: var(--accent-green); background: #f0fdf4; }
+        .kpi-lbl { font-size: 7.4pt; color: var(--muted); font-weight: bold; }
+        .kpi-val { font-size: 11pt; font-weight: 900; color: var(--navy); margin-top: 2px; }
+        .kpi-card.hi .kpi-val { color: var(--accent-red); }
+        .kpi-card.gr .kpi-val { color: var(--accent-green); }
+        .kpi-sub { font-size: 6.9pt; color: #64748b; margin-top: 2px; }
+        .alert-bar { font-size: 7.8pt; color: #7f1d1d; background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #b91c1c; padding: 7px 10px; margin-bottom: 10px; line-height: 1.5; }
+        .info-bar { font-size: 7.8pt; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; padding: 7px 10px; margin-bottom: 10px; line-height: 1.5; }
+        .qa-card { border: 1px solid #94a3b8; border-radius: 4px; margin-bottom: 9px; overflow: hidden; page-break-inside: avoid; }
+        .qa-q { background: #f1f5f9; padding: 6px 10px; font-weight: 900; font-size: 8.5pt; color: var(--accent-red); border-bottom: 1px solid #cbd5e1; }
+        .qa-a { padding: 7px 10px; font-size: 8.05pt; background: #ffffff; line-height: 1.5; text-align: justify; }
+        .submit-box { border: 1.5px solid var(--border-dark); padding: 11px 14px; margin-top: 10px; background: #ffffff; font-size: 8.4pt; line-height: 1.6; page-break-inside: avoid; }
+        .sign-block { margin-top: 10px; text-align: right; font-size: 9pt; line-height: 1.85; padding-right: 10px; }
+        .receiver-line { margin-top: 10px; font-size: 11.5pt; font-weight: 900; color: var(--navy); letter-spacing: 1.5px; border-top: 1.5px solid var(--border-dark); padding-top: 7px; }
+        .seal-inline { display: inline-block; border: 1.5px solid #dc2626; color: #dc2626; font-size: 7pt; font-weight: 900; padding: 1px 5px; border-radius: 3px; margin-left: 6px; vertical-align: middle; }
+        .chk-box { display: inline-block; width: 11px; height: 11px; border: 1.2px solid #334155; margin-right: 4px; vertical-align: middle; }
+        code { background: #f1f5f9; padding: 0.5px 3.5px; border-radius: 2.5px; font-family: Consolas, 'Malgun Gothic', monospace; font-size: 7.4pt; color: #0f172a; }
+        .editable-on [contenteditable="true"] { outline: 1.5px dashed #f59e0b; background-color: #fffbeb !important; }
+        @page { size: A4 portrait; margin: 11mm 12mm 12mm 12mm; }
+        @media print {
+            body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+            .control-bar, .edit-notice { display: none !important; }
+            .a4-sheet { width: 100% !important; min-height: auto !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; border-top: none !important; }
+            .page-break { border-top: none !important; margin-top: 0 !important; padding-top: 0 !important; }
+        }
+</style>
+</head>
+<body>
+    <div class="control-bar">
+        <div class="control-title">🏛️ JDB컨설팅 국세 제출용 — 한화호텔앤드리조트 용인사업본부 종합부동산세·농어촌특별세 후발적 경정청구서 (2.78억~7.23억)</div>
+        <div class="control-btns">
+            <button type="button" class="ctrl-btn btn-edit" id="editBtn" onclick="toggleEdit()">✏️ 내용 직접 수정</button>
+            <button type="button" class="ctrl-btn btn-word" onclick="exportToWord()">📝 워드(.doc) 저장</button>
+            <button type="button" class="ctrl-btn btn-save" onclick="saveHtml()">💾 편집본 HTML 저장</button>
+            <button type="button" class="ctrl-btn btn-print" onclick="window.print()">🖨️ A4 정식 인쇄 / PDF 저장</button>
+        </div>
+    </div>
+    <div class="edit-notice" id="editNotice">편집 모드가 활성화되었습니다. 관할 세무서·경정결정통지일·계좌번호를 클릭해 바로 수정하세요.</div>
+
+    <div class="a4-sheet" id="documentRoot">
+        <div class="stat-form-meta">
+            <span>■ 국세기본법 시행규칙 [별지 제16호의2서식] 준용 (후발적 사유에 의한 경정청구)</span>
+            <span>문서번호: <b>JDB-261216-YI-JB01</b></span>
+        </div>
+        <div class="stat-form-title">
+            <h1>종합부동산세 및 농어촌특별세 연동 경정청구서</h1>
+            <p>(「국세기본법」 제45조의2 제2항 및 「종합부동산세법」 제21조 제2항 — 용인시 처인구청 재산세 과세유형 경정결정 연동)</p>
+        </div>
+
+        <table class="data-table">
+            <tr>
+                <th style="width:14%;" rowspan="3">청 구 인<br>(납세자)</th>
+                <th style="width:15%;">법 인 명</th><td style="width:31%;" contenteditable="false"><b>한화호텔앤드리조트 주식회사</b></td>
+                <th style="width:15%;">대 표 자 성 명</th><td style="width:25%;" contenteditable="false"><b>김 형 조</b></td>
+            </tr>
+            <tr>
+                <th>사업자등록번호</th><td contenteditable="false">101-81-30747</td>
+                <th>법인등록번호</th><td contenteditable="false">110111-0249709</td>
+            </tr>
+            <tr>
+                <th>본 점 소 재 지</th><td colspan="3" contenteditable="false">서울특별시 중구 소공로 119 (태평로2가) &nbsp;|&nbsp; 관할 세무서: <b>남대문세무서장</b></td>
+            </tr>
+            <tr>
+                <th>대 리 인</th>
+                <th>법인명 / 연락처</th><td colspan="3" contenteditable="false"><b>제이디비컨설팅 주식회사</b> 대표이사 이진영 (383-86-02625 / 010-7765-7790 / 경기 여주시 세종로 255, 102동 902호)</td>
+            </tr>
+            <tr>
+                <th>대상 세목</th>
+                <td colspan="2" contenteditable="false"><b>종합부동산세(토지분: 별도합산 · 종합합산) 및 농어촌특별세(20%)</b></td>
+                <th>귀 속 연 도</th><td contenteditable="false"><b>2022년 ~ 2026년 (5개년)</b></td>
+            </tr>
+            <tr>
+                <th>후발적 사유</th>
+                <td colspan="4" contenteditable="false">용인시 처인구청장의 2022~2026년 귀속 재산세(토지분, 과세번호 <code>072754</code>) 과세유형 감액 경정결정통지서 수령일(2027. __. __.)로부터 <b>3개월 이내</b> 제출하는 「국세기본법」 제45조의2 제2항 후발적 경정청구</td>
+            </tr>
+        </table>
+
+        <h3 class="sec-h3">Ⅰ. 용인사업본부(플라자CC 용인 · 베잔송) 종합부동산세 연동 환급 산출 명세 (5개년)</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width:22%;">경정 쟁점 (토지 과세유형 변경)</th>
+                    <th style="width:15%;">전환 과세표준<br>(보수 ~ 적극)</th>
+                    <th style="width:15%;">적용 종부세율<br>(농특세 포함 순절감)</th>
+                    <th style="width:16%;">종합부동산세 본세<br>(5개년)</th>
+                    <th style="width:14%;">농어촌특별세<br>(본세 20%)</th>
+                    <th style="width:18%;">국세 환급 합계<br>(5개년 · 가산금 별도)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>[3순위] 별도합산 원형보전지 임야</b><br><code>02-98</code> ➔ 분리 <code>03-51</code> (종부 제외)</td>
+                    <td class="num">59.9억 ~ 184.6억</td>
+                    <td class="ctr blue">별도 0.7%×60%×1.2<br><b>(순 연 0.504%↓)</b></td>
+                    <td class="num">125,791,667 ~<br>387,660,000</td>
+                    <td class="num">25,158,333 ~<br>77,532,000</td>
+                    <td class="num green"><b>150,950,000 ~<br>465,192,000</b></td>
+                </tr>
+                <tr>
+                    <td><b>[4순위] 종합합산 토지 47필지</b><br><code>01-XX</code> ➔ 별도 <code>02-01</code>·분리·비과세</td>
+                    <td class="num">12.7억 ~ 25.8억</td>
+                    <td class="ctr blue">종합 3.0%→별도 0.7%<br><b>(순 연 2.00%p↓)</b></td>
+                    <td class="num">105,964,929 ~<br>215,081,354</td>
+                    <td class="num">21,192,986 ~<br>43,016,271</td>
+                    <td class="num green"><b>127,157,915 ~<br>258,097,625</b></td>
+                </tr>
+                <tr class="subtotal">
+                    <td class="ctr"><b>용인사업본부 국세 환급 총계</b></td>
+                    <td class="num">72.6억 ~ 210.4억</td>
+                    <td class="ctr">5개년 소급<br>(2022~2026)</td>
+                    <td class="num">231,756,596 ~<br>602,741,354</td>
+                    <td class="num">46,351,319 ~<br>120,548,271</td>
+                    <td class="num emph"><b>278,107,915 ~<br>723,289,625</b></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="info-bar" contenteditable="false">
+            <b>💡 [연도별 균등 환산 및 국세환급가산금 안내]</b><br>
+            • <b>보수적 기준(5개년):</b> 총 <b>278,107,915원</b> (연평균 약 5,562만 원 = 본세 4,635만 + 농특세 927만) + 국세환급가산금(연 3.5% 수준 별도)<br>
+            • <b>적극적 목표(5개년):</b> 총 <b>723,289,625원</b> (연평균 약 1억 4,466만 원 = 본세 1억 2,055만 + 농특세 2,411만) + 국세환급가산금 별도<br>
+            ※ 실제 청구액은 용인시 처인구청장의 최종 재산세 경정결정통지서상 확정 감액 과세표준과 2022~2026년 본사 종부세 신고서상 연도별 공정시장가액비율·세부담상한을 1원 단위로 대입하여 최종 확정 기재합니다.
+        </div>
+
+        <h3 class="sec-h3">Ⅱ. 국세 종합부동산세 연동 경정청구의 법적 근거 및 진행 절차</h3>
+        <table class="data-table">
+            <tr>
+                <th style="width:18%;">① 종합부동산세법<br>제21조 제2항</th>
+                <td>시장·군수·구청장이 재산세의 부과징수 과정에서 과세유형(종합합산·별도합산·분리과세·비과세)을 변경·경정한 경우, 관할 세무서장은 그 변경된 과세자료에 따라 종합부동산세 과세표준 및 세액을 즉시 경정하여야 합니다.</td>
+            </tr>
+            <tr>
+                <th>② 국세기본법<br>제45조의2 제2항</th>
+                <td>최초의 신고·결정 또는 경정에서 과세표준 및 세액의 계산 근거가 된 거래 또는 행위 등이 그에 관한 소송의 판결 또는 관청의 행정처분(용인시 처인구청의 재산세 경정결정)에 의하여 다른 것으로 확정된 때에는 <b>그 사유가 발생한 것을 안 날(경정결정통지서 수령일)부터 3개월 이내</b>에 후발적 경정청구를 할 수 있습니다. <i>(※ 일반 5년 경정청구 기한이 도과한 연도라도 후발적 경정청구로 구제 가능)</i></td>
+            </tr>
+            <tr>
+                <th>③ 필수 첨부 서류</th>
+                <td>① 용인시 처인구청장 발행 <b>2022~2026년 재산세(토지분) 경정결정통지서</b> 사본 각 1부 &nbsp;② 변경 전·후 토지 과세유형 대비표 &nbsp;③ 2022~2026년 법인 종합부동산세 과세표준 신고서 및 부속명세서 사본 &nbsp;④ 환급계좌 통장 사본 및 위임장</td>
+            </tr>
+            <tr>
+                <th>④ 환급 수령 계좌</th>
+                <td contenteditable="false">은행명: [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 은행 ] &nbsp;|&nbsp; 계좌번호: [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ] &nbsp;|&nbsp; 예금주: <b>한화호텔앤드리조트 주식회사</b></td>
+            </tr>
+        </table>
+
+        <div class="submit-box">
+            위와 같이 「국세기본법」 제45조의2 제2항 및 「종합부동산세법」 제21조 제2항에 따라 용인시 처인구청의 재산세 경정결정에 연동한 종합부동산세 및 농어촌특별세의 감액 경정 및 환급(국세환급가산금 포함)을 청구합니다.
+            <div class="sign-block" contenteditable="false">
+                2027년 &nbsp;&nbsp;&nbsp; 월 &nbsp;&nbsp;&nbsp; 일<br>
+                청 구 인 : <b>한화호텔앤드리조트 주식회사</b> 대표이사 김 형 조 <span class="seal-inline">법인인감</span><br>
+                대 리 인 : <b>제이디비컨설팅 주식회사</b> 대표이사 이 진 영 <span class="seal-inline">대리인인</span>
+            </div>
+            <div class="receiver-line">남대문세무서장 (본점 관할 세무서장) 귀하</div>
+        </div>
+    </div>
+    
+    <script>
+        let isEditing = false;
+        function toggleEdit() {
+            isEditing = !isEditing;
+            const root = document.getElementById('documentRoot');
+            const btn = document.getElementById('editBtn');
+            const notice = document.getElementById('editNotice');
+            root.querySelectorAll('[contenteditable]').forEach(el => el.setAttribute('contenteditable', isEditing ? 'true' : 'false'));
+            root.classList.toggle('editable-on', isEditing);
+            btn.classList.toggle('active', isEditing);
+            btn.innerText = isEditing ? '✅ 수정 완료' : '✏️ 내용 직접 수정';
+            notice.style.display = isEditing ? 'block' : 'none';
+        }
+        function exportToWord() {
+            if (isEditing) toggleEdit();
+            const docHtml = document.getElementById('documentRoot').innerHTML;
+            const wordTemplate = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>JDB컨설팅_용인사업본부_국세_종합부동산세_연동경정청구서</title><style>body{font-family:'Malgun Gothic',sans-serif;font-size:9pt;color:#0f172a;line-height:1.5;}table{width:100%;border-collapse:collapse;margin-bottom:9px;font-size:8pt;}th,td{border:1px solid #334155;padding:4px 6px;}th{background-color:#e2e8f0;color:#15284b;font-weight:bold;}.num{text-align:right;}.ctr{text-align:center;}.emph{color:#b91c1c;font-weight:bold;}</style></head><body>${docHtml}</body></html>`;
+            const blob = new Blob(['\ufeff', wordTemplate], { type: 'application/msword;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'JDB컨설팅_한화호텔앤드리조트_용인사업본부_국세종부세_경정청구서_A4.doc';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+        }
+        function saveHtml() {
+            const wasEditing = isEditing; if (wasEditing) toggleEdit();
+            const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'JDB컨설팅_한화호텔앤드리조트_용인사업본부_국세종부세_경정청구서_A4_수정본.html';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+            if (wasEditing) toggleEdit();
+        }
+    </script>
+
+</body>
+</html>

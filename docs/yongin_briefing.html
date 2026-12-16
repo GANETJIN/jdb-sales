@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[대면 소명용] 용인시 처인구청 세무과 재산세 경정청구 핵심 요약 브리핑 & 예상 Q&A</title>
+    <style>
+        :root {
+            --navy: #15284b;
+            --navy-light: #243b67;
+            --gold: #b89328;
+            --gold-bg: #fdfaf0;
+            --border: #94a3b8;
+            --border-dark: #1e293b;
+            --text: #0f172a;
+            --muted: #475569;
+            --bg-soft: #f8fafc;
+            --accent-red: #b91c1c;
+            --accent-green: #047857;
+            --accent-blue: #0369a1;
+        }
+        * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        body { margin: 0; padding: 0; background-color: #cbd5e1; font-family: 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', sans-serif; color: var(--text); line-height: 1.5; font-size: 9pt; }
+        .control-bar { position: sticky; top: 0; z-index: 1000; background-color: var(--navy); color: #ffffff; padding: 11px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        .control-title { font-weight: bold; font-size: 13.5px; color: #facc15; display: flex; align-items: center; gap: 8px; }
+        .control-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+        .ctrl-btn { border: none; border-radius: 5px; padding: 7px 14px; font-size: 12.5px; font-weight: bold; cursor: pointer; font-family: inherit; transition: opacity 0.2s; }
+        .ctrl-btn:hover { opacity: 0.9; }
+        .btn-print { background-color: #0284c7; color: #fff; }
+        .btn-word { background-color: #059669; color: #fff; }
+        .btn-save { background-color: #475569; color: #fff; }
+        .btn-edit { background-color: #d97706; color: #fff; }
+        .btn-edit.active { background-color: #dc2626; }
+        .edit-notice { display: none; background: #fef3c7; color: #92400e; text-align: center; padding: 8px; font-size: 12px; font-weight: bold; border-bottom: 1px solid #fcd34d; }
+        .a4-sheet { width: 210mm; min-height: 297mm; margin: 18px auto 28px auto; background: #ffffff; padding: 14mm 15mm 15mm 15mm; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.2); border-top: 6px solid var(--navy); position: relative; }
+        .page-break { page-break-before: always; border-top: 2px dashed #94a3b8; margin-top: 24px; padding-top: 18px; }
+        .letterhead { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2.5px solid var(--navy); padding-bottom: 9px; margin-bottom: 12px; }
+        .brand-wrap { display: flex; align-items: center; gap: 11px; }
+        .brand-emblem { width: 42px; height: 42px; border-radius: 50%; background-color: var(--navy); border: 2px solid var(--gold); display: flex; flex-direction: column; justify-content: center; align-items: center; color: #facc15; font-weight: 900; font-size: 14px; letter-spacing: -1px; line-height: 1; }
+        .brand-emblem span { font-size: 5px; color: #ffffff; letter-spacing: 0.5px; margin-top: 2px; }
+        .brand-text h1 { margin: 0; font-size: 15.5pt; color: var(--navy); letter-spacing: 0.5px; }
+        .brand-text p { margin: 2px 0 0 0; font-size: 7.6pt; color: var(--muted); }
+        .company-contact { text-align: right; font-size: 7.4pt; color: var(--muted); line-height: 1.45; }
+        .doc-title-box { background-color: var(--navy); color: #ffffff; text-align: center; padding: 10px 14px; margin: 11px 0 13px 0; border-left: 6px solid var(--gold); border-right: 6px solid var(--gold); }
+        .doc-title-box h2 { margin: 0; font-size: 13pt; font-weight: 900; letter-spacing: 0.6px; }
+        .doc-title-box .doc-sub { margin-top: 3px; font-size: 7.9pt; color: #e2e8f0; }
+        .stat-form-meta { font-size: 7.6pt; color: #334155; display: flex; justify-content: space-between; margin-bottom: 4px; }
+        .stat-form-title { border: 2px solid var(--border-dark); background: #f8fafc; text-align: center; padding: 10px 12px; margin-bottom: 10px; }
+        .stat-form-title h1 { margin: 0; font-size: 14.5pt; font-weight: 900; letter-spacing: 2px; color: var(--navy); }
+        .stat-form-title p { margin: 3px 0 0 0; font-size: 7.8pt; color: var(--muted); }
+        h3.sec-h3 { font-size: 10.2pt; color: var(--navy); border-bottom: 1.8px solid var(--navy); padding-bottom: 3px; margin: 13px 0 7px 0; display: flex; align-items: center; gap: 6px; page-break-after: avoid; }
+        h3.sec-h3::before { content: ''; display: inline-block; width: 5px; height: 12px; background-color: var(--gold); }
+        .data-table { width: 100%; border-collapse: collapse; margin: 6px 0 10px 0; font-size: 7.8pt; page-break-inside: avoid; }
+        .data-table th, .data-table td { border: 1px solid var(--border-dark); padding: 4.5px 6px; vertical-align: middle; }
+        .data-table th { background-color: #e2e8f0; color: var(--navy); font-weight: bold; text-align: center; }
+        .data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .data-table td.ctr { text-align: center; }
+        .data-table tr.subtotal td { background-color: #f1f5f9; font-weight: bold; color: var(--navy); border-top: 1.5px solid var(--border-dark); }
+        .emph { color: var(--accent-red); font-weight: bold; }
+        .green { color: var(--accent-green); font-weight: bold; }
+        .blue { color: var(--accent-blue); font-weight: bold; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 11px; }
+        .kpi-card { border: 1px solid #cbd5e1; border-top: 3px solid var(--navy); background: var(--bg-soft); padding: 8px; text-align: center; border-radius: 3px; }
+        .kpi-card.hi { border-top-color: var(--gold); background: var(--gold-bg); }
+        .kpi-card.gr { border-top-color: var(--accent-green); background: #f0fdf4; }
+        .kpi-lbl { font-size: 7.4pt; color: var(--muted); font-weight: bold; }
+        .kpi-val { font-size: 11pt; font-weight: 900; color: var(--navy); margin-top: 2px; }
+        .kpi-card.hi .kpi-val { color: var(--accent-red); }
+        .kpi-card.gr .kpi-val { color: var(--accent-green); }
+        .kpi-sub { font-size: 6.9pt; color: #64748b; margin-top: 2px; }
+        .alert-bar { font-size: 7.8pt; color: #7f1d1d; background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #b91c1c; padding: 7px 10px; margin-bottom: 10px; line-height: 1.5; }
+        .info-bar { font-size: 7.8pt; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; padding: 7px 10px; margin-bottom: 10px; line-height: 1.5; }
+        .qa-card { border: 1px solid #94a3b8; border-radius: 4px; margin-bottom: 9px; overflow: hidden; page-break-inside: avoid; }
+        .qa-q { background: #f1f5f9; padding: 6px 10px; font-weight: 900; font-size: 8.5pt; color: var(--accent-red); border-bottom: 1px solid #cbd5e1; }
+        .qa-a { padding: 7px 10px; font-size: 8.05pt; background: #ffffff; line-height: 1.5; text-align: justify; }
+        .submit-box { border: 1.5px solid var(--border-dark); padding: 11px 14px; margin-top: 10px; background: #ffffff; font-size: 8.4pt; line-height: 1.6; page-break-inside: avoid; }
+        .sign-block { margin-top: 10px; text-align: right; font-size: 9pt; line-height: 1.85; padding-right: 10px; }
+        .receiver-line { margin-top: 10px; font-size: 11.5pt; font-weight: 900; color: var(--navy); letter-spacing: 1.5px; border-top: 1.5px solid var(--border-dark); padding-top: 7px; }
+        .seal-inline { display: inline-block; border: 1.5px solid #dc2626; color: #dc2626; font-size: 7pt; font-weight: 900; padding: 1px 5px; border-radius: 3px; margin-left: 6px; vertical-align: middle; }
+        .chk-box { display: inline-block; width: 11px; height: 11px; border: 1.2px solid #334155; margin-right: 4px; vertical-align: middle; }
+        code { background: #f1f5f9; padding: 0.5px 3.5px; border-radius: 2.5px; font-family: Consolas, 'Malgun Gothic', monospace; font-size: 7.4pt; color: #0f172a; }
+        .editable-on [contenteditable="true"] { outline: 1.5px dashed #f59e0b; background-color: #fffbeb !important; }
+        @page { size: A4 portrait; margin: 11mm 12mm 12mm 12mm; }
+        @media print {
+            body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+            .control-bar, .edit-notice { display: none !important; }
+            .a4-sheet { width: 100% !important; min-height: auto !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; border-top: none !important; }
+            .page-break { border-top: none !important; margin-top: 0 !important; padding-top: 0 !important; }
+        }
+</style>
+</head>
+<body>
+    <div class="control-bar">
+        <div class="control-title">🎯 JDB컨설팅 대면 소명 브리핑 — 용인시 처인구청 세무과 핵심 요약 & 예상 Q&A (한화호텔앤드리조트 용인사업본부)</div>
+        <div class="control-btns">
+            <button type="button" class="ctrl-btn btn-edit" id="editBtn" onclick="toggleEdit()">✏️ 내용 직접 수정</button>
+            <button type="button" class="ctrl-btn btn-word" onclick="exportToWord()">📝 워드(.doc) 저장</button>
+            <button type="button" class="ctrl-btn btn-save" onclick="saveHtml()">💾 편집본 HTML 저장</button>
+            <button type="button" class="ctrl-btn btn-print" onclick="window.print()">🖨️ A4 정식 인쇄 / PDF 저장</button>
+        </div>
+    </div>
+    <div class="edit-notice" id="editNotice">편집 모드가 활성화되었습니다. 클릭하여 바로 수정한 뒤 인쇄/PDF 저장하세요.</div>
+
+    <div class="a4-sheet" id="documentRoot">
+        
+        <div class="letterhead">
+            <div class="brand-wrap">
+                <div class="brand-emblem">JDB<span>CONSULTING</span></div>
+                <div class="brand-text">
+                    <h1>제이디비컨설팅 주식회사</h1>
+                    <p>지방세·국세 경정청구 및 부동산 조세 컨설팅 전문 법인 (법인: 131211-0067279 / 사업자: 383-86-02625)</p>
+                </div>
+            </div>
+            <div class="company-contact" contenteditable="false">
+                대표이사 : 이진영 | 연락처 : 010-7765-7790 | E-mail : jw3709@naver.com<br>
+                주소 : 경기도 여주시 세종로 255, 102동 902호
+            </div>
+        </div>
+
+        <div class="doc-title-box">
+            <h2>[용인시 처인구청 세무과 대면 소명용] 재산세 경정청구 핵심 요약 브리핑</h2>
+            <div class="doc-sub">납세자: 한화호텔앤드리조트(주) 용인사업본부 (플라자CC 용인 · 베잔송) | 대리인: 제이디비컨설팅(주) | 문서번호: JDB-261216-YI-BR01</div>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-lbl">처인구청 2026년 연간 부과액</div>
+                <div class="kpi-val">42억 1,132만 원</div>
+                <div class="kpi-sub">총 과표 1,497.75억 (골프장 4% 중과 38.43억)</div>
+            </div>
+            <div class="kpi-card hi">
+                <div class="kpi-lbl">지방세 5개년 경정청구 규모</div>
+                <div class="kpi-val">7.13억 ~ 15.84억 원</div>
+                <div class="kpi-sub">1순위 코스관리동 등 2.49~4.86억 즉각 합의 타겟</div>
+            </div>
+            <div class="kpi-card gr">
+                <div class="kpi-lbl">핵심 돌파 카드 (자체 선례)</div>
+                <div class="kpi-val">조심2016지182</div>
+                <div class="kpi-sub">처인구청 원장(029995) 자체 등재 인용 결정</div>
+            </div>
+        </div>
+
+        <div class="alert-bar" contenteditable="false">
+            <b>🎯 [대면 소명 핵심 전략 — 2단계 분리 합의 유도]</b><br>
+            처인구청 세무과 입장에서 5개년 15억 원대 전액 일괄 인용은 감사·세수 부담이 크므로, <b>① 1단계로 원장 자체 선례(<code>조심2016지182</code>)가 명백한 「1순위 코스관리동·송수관·차고 4% 중과 취소(2.49~4.86억)」와 「2순위 03-05 공부 임야·답 16필지(17.43억)」의 선제적 직권/경정 인용</b>을 이끌어내고, <b>② 2단계로 도면·구적 확인이 필요한 「3~4순위 원형보전지·종합합산 토지(종부세 연동 2.78~7.23억 핵심)」의 공동 현장 실사 일정</b>을 확정하는 투트랙 협상을 전개합니다.
+        </div>
+
+        <h3 class="sec-h3">Ⅰ. 세무과 담당 주무관·팀장 브리핑용 1페이지 핵심 요약표</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width:9%;">순위</th>
+                    <th style="width:24%;">쟁점 물건 (과세번호)</th>
+                    <th style="width:24%;">현행 처분 오류 내용</th>
+                    <th style="width:25%;">결정적 법령·판례 근거</th>
+                    <th style="width:18%;">5년 지방세(종부)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="ctr emph"><b>1순위</b><br>(최우선)</td>
+                    <td><b>봉무리 67 코스관리동(4건)<br>통삼리 1-1 송수관·차고(23건)</b><br>(<code>027517</code>·<code>047785</code>·<code>030351</code>)</td>
+                    <td>내장객 출입통제 관리시설에 4% 사치성 중과(16배) 부과<br><i>※ 동일 원장 직원식당은 0.25%</i></td>
+                    <td>지방세법 §111①2가<br><b>대법원 2015두48210</b><br><b>조심2016지182 (자체 선례)</b></td>
+                    <td class="num emph">2.49억~4.86억<br><span class="blue">(즉각 인용 타겟)</span></td>
+                </tr>
+                <tr>
+                    <td class="ctr emph"><b>2순위</b></td>
+                    <td><b>4% 토지 <code>03-05</code></b> (<code>072754</code>)<br>공부 임야 13 · 답 3 (17.43억)<br>및 비골프·관리동 부지</td>
+                    <td>실제 경기 코스 외 원형보전임야·관리동 부지·도로까지 4% 일괄 중과</td>
+                    <td>지방세법 §111①1다<br>시행령 §102⑦<br><b>대법원 2017두51310</b></td>
+                    <td class="num emph">3.33억~7.09억<br><span>(순 3.816%p↓)</span></td>
+                </tr>
+                <tr>
+                    <td class="ctr green"><b>3순위</b></td>
+                    <td><b>별도 임야 <code>02-98</code></b> (205필지)<br>공부·현황 임야 159필지</td>
+                    <td>공익용 산지·보전산지·자연림 원형보전지에 별도합산 과세</td>
+                    <td>지방세법 §106①3<br><b>대법원 2017두51310</b><br>조심2021지0892</td>
+                    <td class="num green">1.19억~3.66억<br><b>(종부 1.51~4.65억)</b></td>
+                </tr>
+                <tr>
+                    <td class="ctr green"><b>4순위</b></td>
+                    <td><b>종합합산 <code>01-XX</code></b> (47필지)<br>체육용지·대지·임야·도로6</td>
+                    <td>골프장·리조트 진입로·주차·완충녹지를 종합합산 과세</td>
+                    <td>지방세법 §106①2 · §109③1<br><b>대법원 2026두30351</b><br>(2026.6.25. 최신 판결)</td>
+                    <td class="num green">764만~1,548만<br><b>(종부 1.27~2.58억)</b></td>
+                </tr>
+                <tr>
+                    <td class="ctr"><b>5순위</b></td>
+                    <td><b>베잔송 콘도</b> (한화프라자 1·2동)</td>
+                    <td>1층 +27% 일괄 할증 및 비숙박·지하(8101호) 소방중과</td>
+                    <td>지방세법 §4② · §146③<br>대법원 2018두36523</td>
+                    <td class="num">570만~795만</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3 class="sec-h3 page-break">Ⅱ. 처인구청 세무과 예상 반론 및 즉답 소명 Q&A (실전 6선)</h3>
+
+        <div class="qa-card" contenteditable="false">
+            <div class="qa-q">Q1. [1순위 반론] "봉무리 67 코스관리동은 건축물대장·과세원장상 용도가 '3A1 골프장'이고 임시사용승인 상태라 4% 중과가 맞지 않나요?"</div>
+            <div class="qa-a"><b>A1. [즉답 반박]</b> 대법원(<code>2015두48210</code>)과 조세심판원은 <b>공부상 용도 명칭이 아닌 '실질적 이용 현황'</b>을 기준으로 4% 사치성 중과 여부를 판단합니다. 코스관리동 4개동(2,823㎡)은 잔디깎이·코스정비장비·비료 보관 및 정비 인력 전용 공간으로 내장객 출입이 원천 통제됩니다. 무엇보다 처인구청 원장 자체(<code>029995</code>, 봉무리 산52-1)에 <b>「조심2016지182 — 골프장 내 직원식당 일반세율(0.25%) 적용」</b> 선례가 명시되어 있으므로, 동일 법리상 코스관리동·송수관·차고 역시 일반세율(0.25%) 경정이 불가피합니다.</div>
+        </div>
+
+        <div class="qa-card" contenteditable="false">
+            <div class="qa-q">Q2. [1순위 반론] "통삼리 1-1 송수관(2.06억)·송유관·수조·차고(2.00억)는 골프장 코스에 물을 대고 카트를 보관하니 골프장 필수 시설 아닌가요?"</div>
+            <div class="qa-a"><b>A2. [즉답 반박]</b> 사치성 재산 4% 중과(16배)는 조세법률주의상 엄격해석 원칙이 적용되며, 「지방세법 시행령」상 <b>회원제 골프장 이용객이 직접 이용하는 클럽하우스·그늘집 등</b>에 한정됩니다. 옥외 배관(송수관·송유관·하수도)과 지하·지상 정비차고(8104호·1동1호)는 코스 유지관리용 지원 설비일 뿐 사치성 소비시설이 아니므로 일반세율(0.25%)이 정당합니다. 특히 1980~90년대 노후 저유조·수조 중 폐쇄·철거된 설비는 과세대상 자체에서 말소되어야 합니다.</div>
+        </div>
+
+        <div class="qa-card" contenteditable="false">
+            <div class="qa-q">Q3. [2순위 반론] "토지 03-05(171필지)는 체육시설업 등록 시 골프장 부지로 일괄 등록되었는데, 그 안의 임야·답을 어떻게 빼줍니까?"</div>
+            <div class="qa-a"><b>A3. [즉답 반박]</b> <b>대법원 2017두51310 판결</b>은 체육시설업 등록 구역 내 토지라 하더라도 <b>실제 페어웨이·티잉그라운드·그린 등 경기 코스로 조성되지 않고 자연림 상태로 보전된 임야, 코스관리동 부지, 공중통행 도로</b>에는 4% 고율 분리과세를 부과할 수 없다고 명확히 판시했습니다. 당사가 제출하는 체육시설업 코스 구적도와 지적중첩도, 현장 사진으로 비골프 면적을 ㎡ 단위로 특정해 드릴 것이므로 공동 현장 확인 후 해당 면적만 안분 경정해 주시면 감사 부담이 전혀 없습니다.</div>
+        </div>
+
+        <div class="qa-card" contenteditable="false">
+            <div class="qa-q">Q4. [3순위 반론] "별도합산 02-98(원형보전지 205필지)은 이미 골프장 원형보전지 특례로 별도합산을 적용 중인데, 왜 03-51 분리과세를 요구하나요?"</div>
+            <div class="qa-a"><b>A4. [즉답 반박]</b> 「지방세법 시행령」 제102조 제2항에 따라 「산지관리법」상 <b>공익용 산지·보전산지(산림경영계획 인가 포함) 및 환경영향평가상 개발금지 자연림</b>에 해당하는 필지는 골프장 원형보전지(02-98 별도합산)보다 우선하여 <b>0.07% 저율 분리과세(03-51)</b> 적용 대상입니다. 205필지 전체를 일괄 요구하는 것이 아니라, 산지이용구분도상 공익·보전산지 요건을 객관적으로 충족하는 필지만 선별 제출하는 것이므로 법령 요건에 정확히 부합합니다.</div>
+        </div>
+
+        <div class="qa-card" contenteditable="false">
+            <div class="qa-q">Q5. [4순위 반론] "종합합산 01-XX(47필지)는 건축물이 없는 나대지·임야·잡종지이거나 별개 필지라 별도합산 부속토지로 인정하기 어렵습니다."</div>
+            <div class="qa-a"><b>A5. [즉답 반박]</b> <b>대법원 2026. 6. 25. 선고 2026두30351(병합) 최신 판결</b>은 건축물이 없는 별개 필지라 하더라도 리조트·골프장과 일단의 토지를 이루어 <b>진입로·주차장·조경·완충녹지 등 실질적인 효용과 편익에 제공되는 경우 별도합산 부속토지</b>로 인정하였습니다. 또한 47필지 중 지목이 도로인 6필지 등 차단기 없이 외부 차량·보행자가 통행하는 구간은 「지방세법」 제109조 제3항 제1호에 따른 당연 비과세(05-02) 대상입니다.</div>
+        </div>
+
+        <div class="qa-card" contenteditable="false">
+            <div class="qa-q">Q6. [절차 반론] "2026년 7월 건축물분은 이의신청 90일 기한이 지났고, 과거 연도(2022~2025년)는 소급이 어렵지 않나요?"</div>
+            <div class="qa-a"><b>A6. [즉답 반박]</b> 「지방세기본법」 제50조에 따른 경정청구(신고세목) 및 <b>제51조·대법원 판례상 부과과세 세목의 직권경정 신청(5년 부과제척기간 내)</b>이 가능하며, 특히 명백한 법령·선례(<code>조심2016지182</code>) 위반 처분은 처분청이 직권으로 감액 경정할 의무가 있습니다. 불필요한 조세심판원 심판청구(인용 시 환급가산금 연 3.5%+ 추가 부담 및 행정력 소모)로 비화되기 전에 처인구청 단계에서 합리적으로 직권경정 합의하시는 것이 상호 최선입니다.</div>
+        </div>
+
+        <div class="info-bar" style="margin-top:10px;" contenteditable="false">
+            <b>🤝 [처인구청 대면 미팅 마무리 멘트 (합의 유도)]</b><br>
+            "팀장님, 저희가 무리하게 전액을 주장하는 것이 아닙니다. 우선 원장에 이미 <code>조심2016지182</code> 선례가 나와 있는 <b>코스관리동·송수관·차고 4% 중과 취소</b>부터 도면과 현장 확인을 거쳐 정리해 주시고, 토지(03-05·02-98·01-XX)는 구적도와 산지이용구분도를 함께 보시면서 감사에 전혀 문제없는 확실한 필지만 선별해 경정해 주시면 됩니다. 현장 실사 일정을 다음 주 중 편하신 날짜로 잡아주시겠습니까?"
+        </div>
+    </div>
+    
+    <script>
+        let isEditing = false;
+        function toggleEdit() {
+            isEditing = !isEditing;
+            const root = document.getElementById('documentRoot');
+            const btn = document.getElementById('editBtn');
+            const notice = document.getElementById('editNotice');
+            root.querySelectorAll('[contenteditable]').forEach(el => el.setAttribute('contenteditable', isEditing ? 'true' : 'false'));
+            root.classList.toggle('editable-on', isEditing);
+            btn.classList.toggle('active', isEditing);
+            btn.innerText = isEditing ? '✅ 수정 완료' : '✏️ 내용 직접 수정';
+            notice.style.display = isEditing ? 'block' : 'none';
+        }
+        function exportToWord() {
+            if (isEditing) toggleEdit();
+            const docHtml = document.getElementById('documentRoot').innerHTML;
+            const wordTemplate = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>JDB컨설팅_용인처인구청_대면소명_브리핑및QA</title><style>body{font-family:'Malgun Gothic',sans-serif;font-size:9pt;color:#0f172a;line-height:1.5;}table{width:100%;border-collapse:collapse;margin-bottom:9px;font-size:8pt;}th,td{border:1px solid #334155;padding:4px 6px;}th{background-color:#e2e8f0;color:#15284b;font-weight:bold;}.num{text-align:right;}.ctr{text-align:center;}.emph{color:#b91c1c;font-weight:bold;}</style></head><body>${docHtml}</body></html>`;
+            const blob = new Blob(['\ufeff', wordTemplate], { type: 'application/msword;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'JDB컨설팅_한화호텔앤드리조트_용인처인구청_대면소명_브리핑_A4.doc';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+        }
+        function saveHtml() {
+            const wasEditing = isEditing; if (wasEditing) toggleEdit();
+            const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'JDB컨설팅_한화호텔앤드리조트_용인처인구청_대면소명_브리핑_A4_수정본.html';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+            if (wasEditing) toggleEdit();
+        }
+    </script>
+
+</body>
+</html>
